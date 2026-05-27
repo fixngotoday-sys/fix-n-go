@@ -1,68 +1,38 @@
 import { useState, useRef, useEffect } from "react";
 
-const SERVICES = [
+const SERVICE_GROUPS = [
   {
-    id: "ceiling_fan",
-    icon: "🔄",
-    name: "Ceiling Fan Installation",
-    desc: "Install or replace ceiling fans in any room.",
-    starting: 120,
+    label: "Installations",
+    color: "bg-blue-50 border-blue-100",
+    labelColor: "text-blue-700",
+    items: [
+      { icon: "🔄", name: "Ceiling Fans" },
+      { icon: "💡", name: "Light Fixtures" },
+      { icon: "📺", name: "TV Mounting" },
+      { icon: "🔑", name: "Door Hardware" },
+    ],
   },
   {
-    id: "light_fixture",
-    icon: "💡",
-    name: "Light Fixtures",
-    desc: "Swap out old fixtures for new ones — safely done right.",
-    starting: 120,
+    label: "Repairs",
+    color: "bg-green-50 border-green-100",
+    labelColor: "text-green-700",
+    items: [
+      { icon: "🖼️", name: "Drywall Patches" },
+      { icon: "🚰", name: "Faucet Repairs" },
+      { icon: "🪵", name: "Flooring Touch-Ups" },
+      { icon: "🔧", name: "Minor Home Repairs" },
+    ],
   },
   {
-    id: "faucet",
-    icon: "🚰",
-    name: "Faucet Replacement",
-    desc: "Kitchen or bathroom faucet swaps and minor plumbing fixes.",
-    starting: 120,
-  },
-  {
-    id: "tv_mounting",
-    icon: "📺",
-    name: "TV Mounting",
-    desc: "Wall-mount your TV securely, any size, any wall type.",
-    starting: 120,
-  },
-  {
-    id: "drywall",
-    icon: "🖼️",
-    name: "Drywall Patches",
-    desc: "Holes, cracks, and small drywall repairs done cleanly.",
-    starting: 120,
-  },
-  {
-    id: "flooring",
-    icon: "🪵",
-    name: "Flooring Repairs",
-    desc: "Loose planks, squeaky floors, small tile or vinyl fixes.",
-    starting: 120,
-  },
-  {
-    id: "door_hardware",
-    icon: "🔑",
-    name: "Door Hardware",
-    desc: "Lock sets, handles, hinges, and door adjustments.",
-    starting: 120,
-  },
-  {
-    id: "furniture",
-    icon: "🪑",
-    name: "Furniture Assembly",
-    desc: "IKEA or flat-pack furniture assembled quickly and correctly.",
-    starting: 120,
-  },
-  {
-    id: "misc",
-    icon: "🔧",
-    name: "Small Home Repairs",
-    desc: "Odd jobs and miscellaneous fixes around the house.",
-    starting: 120,
+    label: "Home Help",
+    color: "bg-amber-50 border-amber-100",
+    labelColor: "text-amber-700",
+    items: [
+      { icon: "🪑", name: "Furniture Assembly" },
+      { icon: "📦", name: "Small Moving Help" },
+      { icon: "🗂️", name: "Shelving & Removal" },
+      { icon: "🧰", name: "Odd Jobs" },
+    ],
   },
 ];
 
@@ -75,12 +45,7 @@ const WHY_POINTS = [
   { icon: "📍", title: "Local Rochester Service", desc: "Rochester-based and focused on your community." },
 ];
 
-function requestSMS(service: string) {
-  const text = encodeURIComponent(
-    `Hi Tony! I'd like to schedule a service visit for: ${service}. What's your availability?`
-  );
-  window.location.href = `sms:+19567713338?body=${text}`;
-}
+
 
 function TopBar() {
   return (
@@ -330,58 +295,137 @@ function SmallJobsWelcome() {
 
 function Services() {
   return (
-    <section id="services" className="py-16 px-4 bg-white">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-12">
+    <section id="services" className="py-12 px-4 bg-white">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-8">
           <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Serving Rochester Homeowners</span>
           <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">Small Home Repairs in Rochester</h2>
-          <p className="text-slate-500 mt-3 max-w-xl mx-auto">
-            All services start with a <strong className="text-blue-900">$120 on-site visit</strong>. Tony evaluates the job, gives you an honest assessment, and gets to work.
+          <p className="text-slate-500 mt-2 max-w-lg mx-auto text-sm">
+            All services start with a <strong className="text-blue-900">$120 on-site visit</strong> — covers travel, evaluation, and minor work when possible.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {SERVICES.map((svc) => (
-            <div
-              key={svc.id}
-              className="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col gap-4 hover:border-blue-200 hover:shadow-sm transition group"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 bg-blue-100 rounded-xl flex items-center justify-center text-2xl shrink-0">
-                  {svc.icon}
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 leading-tight">{svc.name}</h3>
-                  <span className="text-xs text-green-700 font-semibold">Starting at ${svc.starting}</span>
-                </div>
+        {/* Honey-Do Featured Card */}
+        <div className="mb-6 bg-blue-900 text-white rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="text-4xl shrink-0">📋</div>
+          <div className="flex-1">
+            <div className="flex items-center gap-2 mb-1">
+              <h3 className="font-black text-lg leading-tight">Honey-Do List Help</h3>
+              <span className="bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Popular</span>
+            </div>
+            <p className="text-blue-200 text-sm leading-relaxed">
+              Have a list of small things piling up around the house? Tony can work through multiple tasks in a single visit — saving you time and multiple service calls.
+            </p>
+          </div>
+          <a
+            href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20Honey-Do%20list%20I%20need%20help%20with."
+            className="shrink-0 bg-green-500 hover:bg-green-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2"
+          >
+            💬 Ask About This
+          </a>
+        </div>
+
+        {/* Grouped Service Categories */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          {SERVICE_GROUPS.map((group) => (
+            <div key={group.label} className={`rounded-2xl border ${group.color} p-4`}>
+              <div className={`text-xs font-black uppercase tracking-widest mb-3 ${group.labelColor}`}>
+                {group.label}
               </div>
-              <p className="text-slate-500 text-sm leading-relaxed flex-1">{svc.desc}</p>
-              <button
-                onClick={() => requestSMS(svc.name)}
-                className="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 group-hover:bg-green-600"
-              >
-                💬 Request This Service
-              </button>
+              <ul className="space-y-2">
+                {group.items.map((item) => (
+                  <li key={item.name} className="flex items-center gap-2.5 text-slate-700 text-sm font-medium">
+                    <span className="text-base shrink-0">{item.icon}</span>
+                    {item.name}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 text-center">
-          <p className="text-slate-500 text-sm mb-4">Don't see your repair listed? Tony handles most small home jobs.</p>
+        {/* Senior-friendly note */}
+        <p className="text-center text-slate-400 text-xs mb-6">
+          🤝 Senior customers welcome — patient, respectful communication always. Discounts may be available.
+        </p>
+
+        <div className="text-center">
+          <p className="text-slate-500 text-sm mb-4">Don't see your job listed? Just ask — Tony handles most small home tasks.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href="tel:9567713338"
-              className="bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base shadow"
+              className="bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2 text-sm shadow"
             >
               📞 Call Tony — 956-771-3338
             </a>
             <a
               href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20repair%20question."
-              className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base"
+              className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2 text-sm"
             >
               💬 Send a Text
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function QuickRequest() {
+  const [desc, setDesc] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+
+  function handleSend() {
+    const parts = [`Request: ${desc}`];
+    if (name.trim()) parts.push(`Name: ${name.trim()}`);
+    if (phone.trim()) parts.push(`Phone: ${phone.trim()}`);
+    parts.push("Sent via FIX N GO website.");
+    const body = encodeURIComponent(parts.join("\n"));
+    window.location.href = `sms:+19567713338?body=${body}`;
+  }
+
+  return (
+    <section className="py-12 px-4 bg-slate-50 border-t border-slate-100">
+      <div className="max-w-lg mx-auto">
+        <div className="text-center mb-6">
+          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">No Account Needed</span>
+          <h2 className="text-2xl font-black text-blue-900 mt-2">Send Tony a Quick Request</h2>
+          <p className="text-slate-500 text-sm mt-2">Prefer to keep it simple? Just describe what you need — Tony will follow up directly.</p>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+          <textarea
+            rows={3}
+            placeholder="Tell Tony what you need help with…"
+            value={desc}
+            onChange={(e) => setDesc(e.target.value)}
+            className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-900 resize-none"
+          />
+          <div className="grid grid-cols-2 gap-3">
+            <input
+              type="text"
+              placeholder="Your name (optional)"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-900"
+            />
+            <input
+              type="tel"
+              placeholder="Phone (optional)"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-900"
+            />
+          </div>
+          <button
+            onClick={handleSend}
+            disabled={!desc.trim()}
+            className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2"
+          >
+            💬 Send Request to Tony
+          </button>
+          <p className="text-center text-slate-400 text-xs">Opens your text message app — no signup, no forms.</p>
         </div>
       </div>
     </section>
@@ -855,6 +899,7 @@ export default function App() {
       <HowItWorks />
       <SmallJobsWelcome />
       <Services />
+      <QuickRequest />
       <WhyChoose />
       <RecentProjects />
       <ServiceArea />

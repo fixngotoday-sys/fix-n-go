@@ -1,0 +1,147 @@
+Refine and simplify the FIX N GO services section and overall scrolling experience.
+
+IMPORTANT:
+The current website looks great, but it now feels slightly too long and repetitive.
+
+The goal is:
+
+* cleaner flow
+* less scrolling fatigue
+* more breathing room
+* faster understanding for mobile users and older homeowners
+
+DO NOT redesign the site.
+Refine and simplify the current layout.
+
+SERVICE SECTION IMPROVEMENTS:
+
+Reduce the size of the service cards slightly:
+
+* less vertical height
+* tighter spacing
+* more compact buttons
+* cleaner typography
+* maintain mobile readability
+
+The service area should feel:
+
+* organized
+* easy to scan quickly
+* premium
+* not cluttered
+
+IMPORTANT:
+Group services into cleaner categories instead of many separate repeated sections.
+
+Create categories like:
+
+INSTALLATIONS
+
+* Ceiling Fans
+* Light Fixtures
+* TV Mounting
+* Door Hardware
+
+REPAIRS
+
+* Drywall Patches
+* Faucet Repairs
+* Flooring Touch-Ups
+* Minor Home Repairs
+
+HOME HELP
+
+* Furniture Assembly
+* Honey-Do Lists
+* Small Moving Help
+* Small Removal & Demo
+* Odd Jobs
+
+IMPORTANT:
+“Honey-Do List Help” should become a highlighted featured service.
+
+This is important for:
+
+* older homeowners
+* busy families
+* small unfinished tasks
+* customers needing multiple small fixes
+
+The site should communicate:
+“No job too small.”
+
+ADD SERVICES LIKE:
+
+* small moving help
+* furniture moving
+* shelving removal
+* cabinet removal
+* flooring tear-out
+* simple demo prep
+* home setup help
+* small installation help
+
+BUT IMPORTANT:
+Do NOT make the business look like:
+
+* a full remodeling contractor
+* roofing company
+* large construction company
+
+Keep the focus on:
+
+* small jobs
+* local service
+* quick communication
+* organized scheduling
+* clean work
+
+ADD A SIMPLE “WRITE YOUR REQUEST” AREA:
+
+Some customers may not want to use the AI chat.
+
+Create a clean lightweight request box directly on the page.
+
+It should feel:
+
+* simple
+* fast
+* human
+* low pressure
+
+NOT like a corporate form.
+
+Include:
+
+* short text area
+* optional name
+* optional phone number
+* simple “Send Request” button
+
+Example placeholder text:
+“Tell Tony what you need help with…”
+
+IMPORTANT:
+Keep this section visually compact and easy to use on mobile devices.
+
+ADD A SUBTLE TRUST MESSAGE:
+Mention that:
+
+* senior customers are welcome
+* discounts may be available for seniors
+* respectful and patient communication matters
+
+IMPORTANT:
+Do NOT make this feel cheesy or salesy.
+
+The overall visual style should remain:
+
+* clean
+* modern
+* compact
+* calm
+* premium
+* local
+* approachable
+
+Reduce unnecessary scrolling throughout the page while keeping enough breathing room to avoid clutter.
