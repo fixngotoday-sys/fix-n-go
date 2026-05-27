@@ -679,9 +679,10 @@ function Chatbot() {
     addMsg({ sender: "user", text });
     setInput("");
 
-    const detectedLang: Lang = detectSpanish(text) ? "es" : "en";
-    setLang(detectedLang);
-    const r = REPLIES[detectedLang];
+    // Detect language only on the very first message; lock it for the rest of the conversation
+    const activeLang: Lang = step === 0 ? (detectSpanish(text) ? "es" : "en") : lang;
+    if (step === 0) setLang(activeLang);
+    const r = REPLIES[activeLang];
 
     setTimeout(() => {
       if (step === 0) {
@@ -690,7 +691,7 @@ function Chatbot() {
         setStep(1);
       } else if (step === 1) {
         setLead((l) => ({ ...l, nameLocation: text }));
-        const firstName = text.split(/[\s,]+/)[0] || (detectedLang === "es" ? "amigo" : "there");
+        const firstName = text.split(/[\s,]+/)[0] || (activeLang === "es" ? "amigo" : "there");
         addMsg({ sender: "bot", text: r.step1(firstName) });
         setStep(2);
       } else if (step === 2) {
@@ -712,7 +713,7 @@ function Chatbot() {
               type: "action",
               smsHref: `sms:+19567713338?body=${smsBody}`,
               emailHref: `mailto:allmedia2@gmail.com?subject=New%20Service%20Request%20-%20FIX%20N%20GO&body=${emailBody}`,
-              lang: detectedLang,
+              lang: activeLang,
             }),
           200
         );
