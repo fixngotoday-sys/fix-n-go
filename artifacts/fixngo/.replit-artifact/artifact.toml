@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "FIX N GO Handyman"
+version = "1.0.0"
+id = "artifacts/fixngo"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24043
+
+[services.development]
+run = "pnpm --filter @workspace/fixngo run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fixngo", "run", "build" ]
+publicDir = "artifacts/fixngo/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24043"
+BASE_PATH = "/"

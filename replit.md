@@ -1,44 +1,53 @@
-# [Project name]
+# FIX N GO Handyman Services
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A landing page and estimate calculator for FIX N GO, a small home repair service based in Rochester, MN. Customers can select services, get an instant estimate range, and contact Tony via email or SMS.
 
 ## Run & Operate
 
+- `pnpm --filter @workspace/fixngo run dev` — run the frontend (port assigned by workflow)
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite + Tailwind CSS v4
 - API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/fixngo/src/App.tsx` — entire frontend: TopBar, Navbar, Hero, InfoCards, Estimator, Footer, Chatbot
+- `artifacts/fixngo/src/index.css` — Tailwind v4 theme (blue-900 / green-500 brand palette)
+- `artifacts/api-server/src/` — Express API server (health check only for now)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Single-file React app (all components in App.tsx) — app is a landing page, no routing needed
+- No backend needed: email via `mailto:` link, SMS via `sms:` link, all client-side
+- Chatbot is fully local state — no AI API, just a linear conversation flow collecting lead info
+- Estimate calculator uses client-side state — no persistence needed
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+FIX N GO is a handyman service run by Tony in Rochester, MN. The site lets homeowners:
+- Learn about pricing (minimum $120 service call)
+- Select services and get an instant estimate range
+- Send the estimate to Tony via email or SMS
+- Chat with a virtual assistant that collects lead info
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Phone: 956-771-3338
+- Email: allmedia2@gmail.com
+- Contact: Tony
+- Location: Rochester, MN
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Email and SMS links use `mailto:` and `sms:` — they open the device's native app
+- No database provisioned — this is a frontend-only landing page
 
 ## Pointers
 
