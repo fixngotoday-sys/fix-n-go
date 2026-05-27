@@ -85,9 +85,12 @@ function requestSMS(service: string) {
 function TopBar() {
   return (
     <div className="bg-blue-950 text-white py-1.5 px-4 text-xs">
-      <div className="max-w-6xl mx-auto flex justify-between items-center">
+      <div className="max-w-6xl mx-auto flex justify-between items-center gap-2">
         <span className="text-blue-300">📍 Rochester, MN · Local Handyman Service</span>
-        <a href="tel:9567713338" className="text-green-400 font-semibold hover:text-green-300 transition">956-771-3338</a>
+        <div className="flex items-center gap-3">
+          <span className="text-blue-400 hidden sm:inline">Mon–Fri 8:00 AM – 5:00 PM</span>
+          <a href="tel:9567713338" className="text-green-400 font-semibold hover:text-green-300 transition">956-771-3338</a>
+        </div>
       </div>
     </div>
   );
@@ -586,7 +589,10 @@ function Footer() {
             ✉️ allmedia2@gmail.com
           </a>
         </div>
-        <p className="text-xs text-slate-500 pt-4">
+        <p className="text-sm text-slate-400 pt-2">
+          🕐 Monday – Friday &nbsp;·&nbsp; 8:00 AM – 5:00 PM
+        </p>
+        <p className="text-xs text-slate-500 pt-1">
           &copy; 2026 FIX N GO Handyman Services · Rochester, MN
         </p>
       </div>
