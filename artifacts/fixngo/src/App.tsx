@@ -283,42 +283,135 @@ function WhyChoose() {
   );
 }
 
-function Gallery() {
-  const placeholders = [
-    { label: "Ceiling Fan — Before & After", color: "from-slate-200 to-slate-300" },
-    { label: "Drywall Patch — Before & After", color: "from-slate-200 to-slate-300" },
-    { label: "Faucet Replacement — Before & After", color: "from-slate-200 to-slate-300" },
-    { label: "TV Mounting — Finished", color: "from-slate-200 to-slate-300" },
-  ];
+const PROJECTS = [
+  {
+    id: "ceiling_fan",
+    title: "Ceiling Fan Installation",
+    desc: "Old pull-chain fixture swapped for a modern remote-control ceiling fan. Done in under 2 hours.",
+    tag: "Electrical",
+    before: { bg: "from-amber-100 to-orange-100", icon: "💡", label: "Old fixture" },
+    after: { bg: "from-blue-50 to-cyan-100", icon: "🔄", label: "New fan" },
+    accent: "border-amber-200",
+  },
+  {
+    id: "light_fixture",
+    title: "Light Fixture Install",
+    desc: "Builder-grade fixture replaced with a brushed nickel pendant light in the dining area.",
+    tag: "Electrical",
+    before: { bg: "from-yellow-50 to-yellow-100", icon: "🔦", label: "Builder-grade" },
+    after: { bg: "from-blue-50 to-indigo-100", icon: "💡", label: "New pendant" },
+    accent: "border-yellow-200",
+  },
+  {
+    id: "flooring",
+    title: "Flooring Repair",
+    desc: "Squeaky, lifting laminate planks re-secured and a cracked tile replaced in the entryway.",
+    tag: "Flooring",
+    before: { bg: "from-orange-50 to-red-100", icon: "⚠️", label: "Loose planks" },
+    after: { bg: "from-green-50 to-emerald-100", icon: "🪵", label: "Solid & level" },
+    accent: "border-orange-200",
+  },
+  {
+    id: "tv_mount",
+    title: "TV Mounting",
+    desc: "65\" TV wall-mounted on drywall with studs located, cables managed behind the wall.",
+    tag: "Installation",
+    before: { bg: "from-slate-100 to-slate-200", icon: "📦", label: "On the stand" },
+    after: { bg: "from-blue-50 to-blue-100", icon: "📺", label: "Clean wall mount" },
+    accent: "border-slate-200",
+  },
+  {
+    id: "faucet",
+    title: "Faucet Replacement",
+    desc: "Leaking kitchen faucet removed and new pull-down sprayer installed. No mess, no drips.",
+    tag: "Plumbing",
+    before: { bg: "from-red-50 to-rose-100", icon: "💧", label: "Dripping faucet" },
+    after: { bg: "from-teal-50 to-cyan-100", icon: "🚰", label: "New fixture" },
+    accent: "border-red-200",
+  },
+  {
+    id: "drywall",
+    title: "Drywall Patch",
+    desc: "Door handle hole patched, textured, and primed to match the existing wall surface.",
+    tag: "Drywall",
+    before: { bg: "from-stone-100 to-stone-200", icon: "🕳️", label: "Hole in wall" },
+    after: { bg: "from-slate-50 to-blue-50", icon: "🖼️", label: "Smooth finish" },
+    accent: "border-stone-200",
+  },
+];
 
+function RecentProjects() {
   return (
-    <section className="py-16 px-4 bg-slate-50 border-t border-slate-200">
+    <section className="py-16 px-4 bg-slate-50 border-t border-slate-200" id="projects">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Real Work, Real Results</span>
-          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">Before &amp; After</h2>
-          <p className="text-slate-500 mt-3 max-w-md mx-auto text-sm">
-            Tony's work speaks for itself. Photos coming soon — follow along or ask Tony to share recent examples via text.
+          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">Recent Projects</h2>
+          <p className="text-slate-500 mt-3 max-w-md mx-auto text-sm leading-relaxed">
+            Every job — big or small — gets Tony's full attention. Here's a look at recent work around Rochester.
           </p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {placeholders.map((p) => (
+
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+          {PROJECTS.map((p) => (
             <div
-              key={p.label}
-              className={`rounded-2xl bg-gradient-to-br ${p.color} aspect-square flex flex-col items-center justify-center gap-2 border border-slate-200 cursor-pointer hover:border-blue-300 transition p-3`}
+              key={p.id}
+              className={`bg-white rounded-2xl border ${p.accent} shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col`}
             >
-              <span className="text-4xl opacity-40">📷</span>
-              <span className="text-xs text-slate-500 font-semibold text-center leading-tight">{p.label}</span>
+              <div className="flex h-32 md:h-40 shrink-0">
+                <div className={`flex-1 bg-gradient-to-br ${p.before.bg} flex flex-col items-center justify-center gap-1 relative`}>
+                  <span className="text-3xl md:text-4xl">{p.before.icon}</span>
+                  <span className="text-[10px] md:text-xs font-semibold text-slate-500 px-1 text-center leading-tight">
+                    {p.before.label}
+                  </span>
+                  <span className="absolute top-2 left-2 bg-slate-700/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide">
+                    Before
+                  </span>
+                </div>
+                <div className="w-px bg-slate-200 shrink-0" />
+                <div className={`flex-1 bg-gradient-to-br ${p.after.bg} flex flex-col items-center justify-center gap-1 relative`}>
+                  <span className="text-3xl md:text-4xl">{p.after.icon}</span>
+                  <span className="text-[10px] md:text-xs font-semibold text-slate-500 px-1 text-center leading-tight">
+                    {p.after.label}
+                  </span>
+                  <span className="absolute top-2 right-2 bg-green-600/85 text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide">
+                    After
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-3 md:p-4 flex flex-col gap-1.5 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-black text-blue-900 text-sm md:text-base leading-tight">{p.title}</h3>
+                  <span className="shrink-0 bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-100">
+                    {p.tag}
+                  </span>
+                </div>
+                <p className="text-slate-500 text-xs md:text-sm leading-relaxed">{p.desc}</p>
+              </div>
             </div>
           ))}
         </div>
-        <div className="mt-8 text-center">
-          <a
-            href="sms:+19567713338?body=Hi%20Tony!%20Can%20you%20send%20me%20some%20photos%20of%20your%20recent%20work?"
-            className="inline-flex items-center gap-2 text-blue-900 font-bold underline underline-offset-2 text-sm hover:text-green-700 transition"
-          >
-            💬 Text Tony to see recent project photos
-          </a>
+
+        <div className="mt-10 bg-blue-900 rounded-2xl p-6 md:p-8 text-center text-white">
+          <p className="font-bold text-base md:text-lg mb-1">Have a similar project?</p>
+          <p className="text-blue-200 text-sm mb-5">
+            Text Tony a photo of what you need fixed — he'll respond personally and let you know what's involved.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <a
+              href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20project%20I%27d%20like%20your%20help%20with."
+              className="bg-green-500 hover:bg-green-600 text-white font-bold px-7 py-3.5 rounded-xl transition flex items-center justify-center gap-2"
+            >
+              💬 Text Tony a Photo
+            </a>
+            <a
+              href="tel:9567713338"
+              className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-7 py-3.5 rounded-xl transition flex items-center justify-center gap-2"
+            >
+              📞 Call 956-771-3338
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -572,7 +665,7 @@ export default function App() {
       <ServiceVisitBanner />
       <Services />
       <WhyChoose />
-      <Gallery />
+      <RecentProjects />
       <ServiceArea />
       <Footer />
       <Chatbot />
