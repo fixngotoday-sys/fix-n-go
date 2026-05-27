@@ -623,31 +623,31 @@ const REPLIES: Record<Lang, {
   placeholderN: string;
 }> = {
   en: {
-    greeting: "Hi there! I'm Tony's assistant at FIX N GO.\n\nWhat's the repair or home project you need help with? Even a quick description is enough to get started.",
+    greeting: "Hi, I'm Max with FIX N GO.\n\nWhat repair do you need help with?",
     step0: (_svc) =>
-      `Got it — that sounds like something Tony can definitely help with.\n\nIf you have a quick photo or short video of the issue, feel free to text it to Tony at 956-771-3338 after this. It really helps him show up prepared and can speed up scheduling.\n\nWhat's your name, and roughly where are you located in Rochester?`,
+      `Got it. Tony can help with that.\n\nIf you have a photo or short video of the issue, you can text it to 956-771-3338 — it helps Tony come prepared.\n\nWhat's your name and where are you in Rochester?`,
     step1: (name) =>
-      `Thanks, ${name}! Tony personally reviews every request — so you'll hear back from him directly, not an automated system.\n\nWhat day or time works best for Tony to reach you?`,
+      `Thanks, ${name}. Tony reviews every request personally and follows up directly.\n\nWhat day or time works best for a callback?`,
     step2: () =>
-      `Perfect. Here's how it works: Tony does a professional on-site visit starting at $120. That covers travel, a full evaluation, and minor repair work when possible.\n\nIf a bigger job is needed, he'll walk you through all options and costs before anything starts. No surprises.\n\nReady to send your request to Tony?`,
-    step3ready: "Your request is ready to send. Choose how you'd like to reach Tony:",
-    stepDone: "Tony will be in touch soon. You can also call or text him directly at 956-771-3338.",
-    actionSms: "💬 Send as Text to Tony",
-    actionEmail: "✉️ Send as Email",
-    placeholder0: "E.g.: Ceiling fan installation...",
+      `One thing to know: the on-site visit starts at $120. That covers travel, a full evaluation, and minor work when possible. If a bigger job is needed, Tony goes over the cost with you before starting anything.\n\nReady to send this to Tony?`,
+    step3ready: "Your request is ready. How would you like to send it?",
+    stepDone: "Tony will be in touch soon. You can also reach him directly at 956-771-3338.",
+    actionSms: "💬 Text to Tony",
+    actionEmail: "✉️ Send by Email",
+    placeholder0: "E.g.: Install a ceiling fan...",
     placeholderN: "Your answer...",
   },
   es: {
-    greeting: "¡Hola! Soy el asistente de Tony en FIX N GO.\n\n¿Qué reparación o trabajo en tu casa necesitas? Con una descripción corta es suficiente para empezar.",
+    greeting: "Hola, soy Max de FIX N GO.\n\n¿Qué reparación necesitas?",
     step0: (_svc) =>
-      `Entendido — eso es algo con lo que Tony puede ayudarte sin problema.\n\nSi tienes una foto o video corto del problema, puedes enviárselo a Tony al 956-771-3338 después de este chat. Le ayuda mucho llegar bien preparado y a veces acelera el proceso.\n\n¿Cuál es tu nombre y en qué parte de Rochester estás?`,
+      `Entendido. Tony puede ayudarte con eso.\n\nSi tienes una foto o video corto del problema, puedes enviarlo al 956-771-3338 — le ayuda llegar preparado.\n\n¿Cuál es tu nombre y en qué parte de Rochester estás?`,
     step1: (name) =>
-      `¡Gracias, ${name}! Tony revisa cada solicitud personalmente — así que él te contactará directamente, no un sistema automático.\n\n¿Qué día u horario te viene mejor para que Tony te llame o escriba?`,
+      `Gracias, ${name}. Tony revisa cada solicitud personalmente y te contacta directamente.\n\n¿Qué día u horario te viene mejor para que te llame?`,
     step2: () =>
-      `Perfecto. Así funciona el servicio: Tony hace una visita profesional a domicilio a partir de $120. Eso incluye el viaje, una evaluación completa del trabajo y reparaciones menores cuando es posible.\n\nSi el trabajo requiere más tiempo o materiales, Tony te explica todo claramente antes de comenzar. Sin sorpresas.\n\n¿Listo para enviarle tu solicitud a Tony?`,
-    step3ready: "Tu solicitud está lista. ¿Cómo prefieres contactar a Tony?",
-    stepDone: "Tony se pondrá en contacto contigo pronto. También puedes llamarle o escribirle directamente al 956-771-3338.",
-    actionSms: "💬 Enviar mensaje de texto a Tony",
+      `Una cosa importante: la visita a domicilio comienza desde $120. Eso incluye el viaje, una evaluación completa y reparaciones menores cuando es posible. Si el trabajo es mayor, Tony te explica el costo antes de empezar.\n\n¿Listo para enviarle la solicitud a Tony?`,
+    step3ready: "Tu solicitud está lista. ¿Cómo prefieres enviarla?",
+    stepDone: "Tony se pondrá en contacto pronto. También puedes escribirle al 956-771-3338.",
+    actionSms: "💬 Enviar texto a Tony",
     actionEmail: "✉️ Enviar por correo",
     placeholder0: "Ej: Instalar un ventilador...",
     placeholderN: "Tu respuesta...",
@@ -730,13 +730,13 @@ function Chatbot() {
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {!open && (
         <div className="bg-blue-900 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow animate-bounce">
-          Questions? Ask Tony's assistant →
+          Questions? Chat with Max →
         </div>
       )}
       <button
         onClick={() => setOpen((o) => !o)}
         className="bg-green-600 hover:bg-green-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105 text-2xl"
-        title="Chat with Tony's assistant"
+        title="Chat with Max"
       >
         {open ? "✕" : "💬"}
       </button>
@@ -747,8 +747,8 @@ function Chatbot() {
             <div className="flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse" />
               <div>
-                <div className="font-bold text-sm leading-none">Tony's Assistant</div>
-                <div className="text-blue-200 text-xs mt-0.5">FIX N GO · Rochester, MN</div>
+                <div className="font-bold text-sm leading-none">Max — FIX N GO</div>
+                <div className="text-blue-200 text-xs mt-0.5">Rochester, MN · Service Coordinator</div>
               </div>
             </div>
             <button onClick={() => setOpen(false)} className="text-blue-200 hover:text-white text-lg transition leading-none">
