@@ -412,15 +412,16 @@ function QuickRequest() {
             />
             <input
               type="tel"
-              placeholder="Phone (optional)"
+              placeholder="Phone Number*"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               className="px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-900"
             />
           </div>
+          <p className="text-slate-400 text-xs">📷 Photos help speed things up — you can text them to Tony directly after submitting.</p>
           <button
             onClick={handleSend}
-            disabled={!desc.trim()}
+            disabled={!desc.trim() || !phone.trim()}
             className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2"
           >
             💬 Send Request to Tony
