@@ -128,14 +128,14 @@ function Hero() {
     <section className="bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white py-20 px-4 text-center">
       <div className="max-w-3xl mx-auto">
         <span className="inline-block bg-green-600 text-white font-bold py-1.5 px-5 rounded-full text-xs uppercase tracking-widest mb-6">
-          Small Home Repairs — Done Right
+          Local Handyman Services · Rochester, MN
         </span>
         <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 tracking-tight">
-          Your Reliable<br />
-          <span className="text-green-400">Rochester Handyman</span>
+          Fast, Local Home Repairs<br />
+          <span className="text-green-400">in Rochester, MN</span>
         </h1>
         <p className="text-blue-200 text-lg max-w-xl mx-auto mb-8 leading-relaxed">
-          Tony handles the small repairs that matter — quickly, cleanly, and with clear communication every step of the way.
+          Tony handles the small repairs that Rochester homeowners need — quickly, cleanly, and with clear communication every step of the way.
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center items-stretch gap-4 max-w-sm sm:max-w-none mx-auto">
@@ -286,10 +286,10 @@ function SmallJobsWelcome() {
     <section className="py-16 px-4 bg-blue-50 border-t border-blue-100">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-10">
-          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">No Job Too Small</span>
+          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Rochester, MN · Fast Local Service</span>
           <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">Small Jobs Welcome</h2>
           <p className="text-slate-600 mt-3 max-w-lg mx-auto text-sm leading-relaxed">
-            Most handymen skip the small stuff. Tony doesn't. If it needs fixing, it's worth doing right — no matter the size of the job.
+            Most handymen skip the small stuff. Tony doesn't. Rochester homeowners can count on a fast, professional response — no job too minor.
           </p>
         </div>
 
@@ -334,10 +334,10 @@ function Services() {
     <section id="services" className="py-16 px-4 bg-white">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">What Tony Does</span>
-          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">Services</h2>
+          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Serving Rochester Homeowners</span>
+          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">Small Home Repairs in Rochester</h2>
           <p className="text-slate-500 mt-3 max-w-xl mx-auto">
-            All services start with a <strong className="text-blue-900">$120 on-site visit</strong>. Tony will evaluate the job, give you an honest assessment, and get to work.
+            All services start with a <strong className="text-blue-900">$120 on-site visit</strong>. Tony evaluates the job, gives you an honest assessment, and gets to work.
           </p>
         </div>
 
