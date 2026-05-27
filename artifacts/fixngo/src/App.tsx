@@ -598,32 +598,67 @@ function Footer() {
   );
 }
 
+type Lang = "en" | "es";
 type ChatMsg = { sender: "bot" | "user"; text: string };
-type ActionMsg = { type: "action"; smsHref: string; emailHref: string };
+type ActionMsg = { type: "action"; smsHref: string; emailHref: string; lang?: Lang };
 type MsgItem = ChatMsg | ActionMsg;
 
-const CHAT_STEPS = [
-  // 0 → service description
-  (input: string) => ({
-    reply: `Got it — that sounds like something Tony can definitely help with.\n\nIf you have a quick photo or short video of the issue, you can text it to Tony at 956-771-3338 after this. It really helps him show up prepared and sometimes speeds up scheduling too.\n\nWhat's your name, and roughly where are you located in Rochester?`,
-  }),
-  // 1 → name + location
-  (input: string) => ({
-    reply: `Thanks, ${input.split(/[\s,]+/)[0] || "there"}! Tony personally reviews every request — so you'll hear back from him directly, not an automated system.\n\nWhat day or time window works best for Tony to reach you?`,
-  }),
-  // 2 → preferred callback time
-  (_input: string) => ({
-    reply: `Perfect. Here's how it works: Tony does a professional on-site visit starting at $120. That covers his travel, a full evaluation, and any minor repair work he can handle right then.\n\nIf the job needs more time or materials, he'll go over everything with you clearly before any additional work starts. No surprises.\n\nReady to send your request over to Tony?`,
-  }),
-];
+function detectSpanish(text: string): boolean {
+  const lower = text.toLowerCase();
+  const spanishChars = /[áéíóúüñ¿¡]/;
+  const spanishWords = /\b(hola|necesito|quiero|tengo|puedes|puede|ayuda|reparar|reparación|instalar|instalación|arreglar|casa|baño|cocina|pared|techo|piso|gracias|por favor|buenos|buenas|días|tardes|noches|sí|cómo|qué|cuándo|dónde|cuánto|mi|me|es|un|una|hay|esto|ese|esa|necesito|problema|roto|arreglo|favor|nombre|zona|área)\b/;
+  return spanishChars.test(text) || spanishWords.test(lower);
+}
+
+const REPLIES: Record<Lang, {
+  greeting: string;
+  step0: (svc: string) => string;
+  step1: (name: string) => string;
+  step2: () => string;
+  step3ready: string;
+  stepDone: string;
+  actionSms: string;
+  actionEmail: string;
+  placeholder0: string;
+  placeholderN: string;
+}> = {
+  en: {
+    greeting: "Hi there! I'm Tony's assistant at FIX N GO.\n\nWhat's the repair or home project you need help with? Even a quick description is enough to get started.",
+    step0: (_svc) =>
+      `Got it — that sounds like something Tony can definitely help with.\n\nIf you have a quick photo or short video of the issue, feel free to text it to Tony at 956-771-3338 after this. It really helps him show up prepared and can speed up scheduling.\n\nWhat's your name, and roughly where are you located in Rochester?`,
+    step1: (name) =>
+      `Thanks, ${name}! Tony personally reviews every request — so you'll hear back from him directly, not an automated system.\n\nWhat day or time works best for Tony to reach you?`,
+    step2: () =>
+      `Perfect. Here's how it works: Tony does a professional on-site visit starting at $120. That covers travel, a full evaluation, and minor repair work when possible.\n\nIf a bigger job is needed, he'll walk you through all options and costs before anything starts. No surprises.\n\nReady to send your request to Tony?`,
+    step3ready: "Your request is ready to send. Choose how you'd like to reach Tony:",
+    stepDone: "Tony will be in touch soon. You can also call or text him directly at 956-771-3338.",
+    actionSms: "💬 Send as Text to Tony",
+    actionEmail: "✉️ Send as Email",
+    placeholder0: "E.g.: Ceiling fan installation...",
+    placeholderN: "Your answer...",
+  },
+  es: {
+    greeting: "¡Hola! Soy el asistente de Tony en FIX N GO.\n\n¿Qué reparación o trabajo en tu casa necesitas? Con una descripción corta es suficiente para empezar.",
+    step0: (_svc) =>
+      `Entendido — eso es algo con lo que Tony puede ayudarte sin problema.\n\nSi tienes una foto o video corto del problema, puedes enviárselo a Tony al 956-771-3338 después de este chat. Le ayuda mucho llegar bien preparado y a veces acelera el proceso.\n\n¿Cuál es tu nombre y en qué parte de Rochester estás?`,
+    step1: (name) =>
+      `¡Gracias, ${name}! Tony revisa cada solicitud personalmente — así que él te contactará directamente, no un sistema automático.\n\n¿Qué día u horario te viene mejor para que Tony te llame o escriba?`,
+    step2: () =>
+      `Perfecto. Así funciona el servicio: Tony hace una visita profesional a domicilio a partir de $120. Eso incluye el viaje, una evaluación completa del trabajo y reparaciones menores cuando es posible.\n\nSi el trabajo requiere más tiempo o materiales, Tony te explica todo claramente antes de comenzar. Sin sorpresas.\n\n¿Listo para enviarle tu solicitud a Tony?`,
+    step3ready: "Tu solicitud está lista. ¿Cómo prefieres contactar a Tony?",
+    stepDone: "Tony se pondrá en contacto contigo pronto. También puedes llamarle o escribirle directamente al 956-771-3338.",
+    actionSms: "💬 Enviar mensaje de texto a Tony",
+    actionEmail: "✉️ Enviar por correo",
+    placeholder0: "Ej: Instalar un ventilador...",
+    placeholderN: "Tu respuesta...",
+  },
+};
 
 function Chatbot() {
   const [open, setOpen] = useState(false);
+  const [lang, setLang] = useState<Lang>("en");
   const [messages, setMessages] = useState<MsgItem[]>([
-    {
-      sender: "bot",
-      text: "Hi there! I'm Tony's assistant at FIX N GO.\n\nWhat's the repair or home project you need help with? Even a quick description is enough to get started.",
-    },
+    { sender: "bot", text: REPLIES.en.greeting },
   ]);
   const [input, setInput] = useState("");
   const [step, setStep] = useState(0);
@@ -644,19 +679,24 @@ function Chatbot() {
     addMsg({ sender: "user", text });
     setInput("");
 
+    const detectedLang: Lang = detectSpanish(text) ? "es" : "en";
+    setLang(detectedLang);
+    const r = REPLIES[detectedLang];
+
     setTimeout(() => {
       if (step === 0) {
         setLead((l) => ({ ...l, service: text }));
-        addMsg({ sender: "bot", text: CHAT_STEPS[0](text).reply });
+        addMsg({ sender: "bot", text: r.step0(text) });
         setStep(1);
       } else if (step === 1) {
         setLead((l) => ({ ...l, nameLocation: text }));
-        addMsg({ sender: "bot", text: CHAT_STEPS[1](text).reply });
+        const firstName = text.split(/[\s,]+/)[0] || (detectedLang === "es" ? "amigo" : "there");
+        addMsg({ sender: "bot", text: r.step1(firstName) });
         setStep(2);
       } else if (step === 2) {
         const updatedLead = { ...lead, callbackTime: text };
         setLead(updatedLead);
-        addMsg({ sender: "bot", text: CHAT_STEPS[2](text).reply });
+        addMsg({ sender: "bot", text: r.step2() });
         setStep(3);
       } else if (step === 3) {
         const smsBody = encodeURIComponent(
@@ -665,28 +705,25 @@ function Chatbot() {
         const emailBody = encodeURIComponent(
           `Hi Tony,\n\nNew request from the website assistant:\n\nService: ${lead.service}\nContact/Location: ${lead.nameLocation}\nBest callback time: ${lead.callbackTime}\n\nPlease follow up!`
         );
-        addMsg({
-          sender: "bot",
-          text: "Your request is ready to send. Choose how you'd like to reach Tony:",
-        });
+        addMsg({ sender: "bot", text: r.step3ready });
         setTimeout(
           () =>
             addMsg({
               type: "action",
               smsHref: `sms:+19567713338?body=${smsBody}`,
               emailHref: `mailto:allmedia2@gmail.com?subject=New%20Service%20Request%20-%20FIX%20N%20GO&body=${emailBody}`,
+              lang: detectedLang,
             }),
           200
         );
         setStep(4);
       } else {
-        addMsg({
-          sender: "bot",
-          text: "Tony will be in touch soon. You can always call or text directly at 956-771-3338.",
-        });
+        addMsg({ sender: "bot", text: r.stepDone });
       }
     }, 600);
   }
+
+  const r = REPLIES[lang];
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
@@ -721,19 +758,21 @@ function Chatbot() {
           <div ref={scrollRef} className="flex-1 p-4 overflow-y-auto space-y-3 text-sm">
             {messages.map((msg, i) => {
               if ("type" in msg && msg.type === "action") {
+                const btnLang = (msg as ActionMsg).lang ?? "en";
+                const btnR = REPLIES[btnLang];
                 return (
                   <div key={i} className="flex flex-col gap-2 pt-1">
                     <a
                       href={msg.smsHref}
                       className="bg-green-600 hover:bg-green-700 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
                     >
-                      💬 Send as Text to Tony
+                      {btnR.actionSms}
                     </a>
                     <a
                       href={msg.emailHref}
                       className="bg-blue-900 hover:bg-blue-800 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
                     >
-                      ✉️ Send as Email
+                      {btnR.actionEmail}
                     </a>
                   </div>
                 );
@@ -758,7 +797,7 @@ function Chatbot() {
           <div className="p-3 border-t border-slate-100 flex gap-2 bg-slate-50 shrink-0">
             <input
               type="text"
-              placeholder={step === 0 ? "E.g.: Ceiling fan installation..." : "Your answer..."}
+              placeholder={step === 0 ? r.placeholder0 : r.placeholderN}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSend()}
