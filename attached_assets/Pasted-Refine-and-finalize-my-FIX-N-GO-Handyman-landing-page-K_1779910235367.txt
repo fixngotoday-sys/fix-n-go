@@ -1,0 +1,119 @@
+Refine and finalize my FIX N GO Handyman landing page.
+
+Keep the current modern clean design, mobile responsiveness, floating assistant, and existing branding colors.
+
+DO NOT redesign from scratch.
+Only refine and improve the current version.
+
+IMPORTANT:
+This is a premium local handyman/home services business focused on Rochester, Minnesota.
+
+The business model is:
+
+* fast response
+* organized communication
+* small home repairs
+* professional service visits
+* modern communication experience
+
+REMOVE OR REDUCE:
+
+* references to too many surrounding towns or distant service areas
+* wording that feels too corporate
+* anything that feels like ecommerce checkout
+
+FOCUS MAINLY ON:
+
+* Rochester, MN
+* fast local response
+* small jobs welcome
+* professional communication
+* trustworthy and human tone
+
+ADD A NEW SECTION:
+“Small Jobs Welcome”
+
+Include text similar to:
+
+* Ceiling fans
+* Light fixtures
+* Faucet replacements
+* Drywall patches
+* TV mounting
+* Door hardware
+* Assembly
+* Flooring touch-ups
+* Minor home repairs
+
+The tone should feel:
+
+* approachable
+* reliable
+* modern
+* not cheap
+* not corporate
+
+ADD A NEW SECTION:
+“How It Works”
+
+Create a clean 4-step layout:
+
+1. Call, text, or request service
+2. Tony reviews your request personally
+3. Fast scheduling for an on-site visit
+4. Clear pricing before work begins
+
+Mention that:
+
+* photos/videos help speed up the process
+* on-site visits start at $120
+* the visit includes evaluation and troubleshooting
+* if work is approved, the visit may apply toward the project total
+
+IMPORTANT:
+Do NOT make this sound like a “fee just to show up.”
+It should feel professional and fair.
+
+REFINE THE CHAT ASSISTANT:
+Keep the current conversational style because it feels natural and helpful.
+
+Improve the assistant so it:
+
+* sounds more human
+* encourages photos/videos
+* explains the process clearly
+* reassures customers that Tony personally reviews each request
+* avoids exact automatic pricing
+* focuses on responsiveness and communication
+
+ADD TRUST SIGNALS:
+Create a section:
+“Why Customers Choose FIX N GO”
+
+Include:
+
+* Fast response times
+* Small jobs welcome
+* Clean and respectful work
+* Honest communication
+* Modern scheduling & communication
+* Local Rochester service
+
+IMPORTANT DESIGN NOTES:
+
+* Keep the clean spacing and rounded cards
+* Keep large mobile-friendly buttons
+* Improve typography slightly for readability on phones
+* Keep the website lightweight and fast
+* Keep the premium but approachable visual style
+
+DO NOT add:
+
+* login systems
+* accounts
+* dashboards
+* complicated forms
+* ecommerce behavior
+* unnecessary animations
+
+This website should feel simple, modern, trustworthy, local, and highly responsive.

@@ -67,12 +67,12 @@ const SERVICES = [
 ];
 
 const WHY_POINTS = [
-  { icon: "⚡", title: "Fast Response", desc: "Same-day or next-day availability most days." },
-  { icon: "✅", title: "Clean Work", desc: "Tony leaves every job tidy and done right the first time." },
-  { icon: "🤝", title: "Honest Communication", desc: "No surprises. Tony explains everything upfront." },
-  { icon: "🏠", title: "Small Jobs Welcome", desc: "No job too minor. All repairs are taken seriously." },
-  { icon: "📍", title: "Local Rochester Service", desc: "Rochester based and community trusted since day one." },
-  { icon: "📱", title: "Modern Scheduling", desc: "Text, call, or email — respond on your own terms." },
+  { icon: "⚡", title: "Fast Response Times", desc: "Tony responds quickly. Same-day or next-day visits available most days." },
+  { icon: "🏠", title: "Small Jobs Welcome", desc: "No job is too small. Every repair gets the same professional attention." },
+  { icon: "✅", title: "Clean & Respectful Work", desc: "Tony treats your home with care — clean, careful, and professional." },
+  { icon: "🤝", title: "Honest Communication", desc: "Clear pricing before any work begins. No surprises, ever." },
+  { icon: "📱", title: "Modern Scheduling", desc: "Call, text, or email — Tony works around your schedule." },
+  { icon: "📍", title: "Local Rochester Service", desc: "Rochester-based and focused on your community." },
 ];
 
 function requestSMS(service: string) {
@@ -192,6 +192,136 @@ function ServiceVisitBanner() {
                 </li>
               </ul>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HowItWorks() {
+  const steps = [
+    {
+      num: "1",
+      icon: "📲",
+      title: "Call, Text, or Request Online",
+      desc: "Reach out however is easiest for you. A quick text or call is all it takes to get started. Photos or short videos of the issue are always helpful — they let Tony come fully prepared.",
+    },
+    {
+      num: "2",
+      icon: "👤",
+      title: "Tony Reviews Your Request Personally",
+      desc: "No bots, no call centers. Tony looks at every request himself and follows up directly. You'll always know who you're talking to.",
+    },
+    {
+      num: "3",
+      icon: "📅",
+      title: "Fast Scheduling for Your On-Site Visit",
+      desc: "Tony works around your schedule. Same-day or next-day availability is common. He'll confirm the visit time directly with you.",
+    },
+    {
+      num: "4",
+      icon: "✅",
+      title: "Clear Pricing Before Work Begins",
+      desc: "On-site visits start at $120. That covers travel, evaluation, and troubleshooting — plus minor repair work when possible. If a larger job is needed, Tony walks you through the options and cost before anything begins. If you approve the work, the visit fee may apply toward the total.",
+    },
+  ];
+
+  return (
+    <section className="py-16 px-4 bg-white border-t border-slate-100">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-12">
+          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Simple &amp; Transparent</span>
+          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">How It Works</h2>
+          <p className="text-slate-500 mt-3 max-w-md mx-auto text-sm leading-relaxed">
+            Getting a repair done shouldn't be complicated. Here's what to expect when you work with Tony.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {steps.map((s) => (
+            <div key={s.num} className="flex gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 hover:border-blue-200 transition">
+              <div className="shrink-0 flex flex-col items-center gap-1 pt-0.5">
+                <div className="w-9 h-9 bg-blue-900 text-white rounded-full flex items-center justify-center font-black text-sm">
+                  {s.num}
+                </div>
+                <span className="text-2xl">{s.icon}</span>
+              </div>
+              <div>
+                <h3 className="font-bold text-blue-900 text-base leading-snug mb-1.5">{s.title}</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">{s.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 bg-green-50 border border-green-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-4">
+          <span className="text-3xl shrink-0">💡</span>
+          <p className="text-slate-700 text-sm leading-relaxed">
+            <strong className="text-green-800">Pro tip:</strong> A quick photo or video of the issue helps Tony understand the job before he arrives — and often speeds up scheduling. You can text photos directly to{" "}
+            <a href="sms:+19567713338" className="text-green-700 font-bold underline underline-offset-2">
+              956-771-3338
+            </a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SmallJobsWelcome() {
+  const jobs = [
+    { icon: "🔄", label: "Ceiling Fans" },
+    { icon: "💡", label: "Light Fixtures" },
+    { icon: "🚰", label: "Faucet Replacements" },
+    { icon: "🖼️", label: "Drywall Patches" },
+    { icon: "📺", label: "TV Mounting" },
+    { icon: "🔑", label: "Door Hardware" },
+    { icon: "🪑", label: "Furniture Assembly" },
+    { icon: "🪵", label: "Flooring Touch-Ups" },
+    { icon: "🔧", label: "Minor Home Repairs" },
+  ];
+
+  return (
+    <section className="py-16 px-4 bg-blue-50 border-t border-blue-100">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-10">
+          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">No Job Too Small</span>
+          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">Small Jobs Welcome</h2>
+          <p className="text-slate-600 mt-3 max-w-lg mx-auto text-sm leading-relaxed">
+            Most handymen skip the small stuff. Tony doesn't. If it needs fixing, it's worth doing right — no matter the size of the job.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-3 max-w-xl mx-auto">
+          {jobs.map((j) => (
+            <div
+              key={j.label}
+              className="bg-white border border-blue-100 rounded-2xl p-4 flex flex-col items-center gap-2 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+            >
+              <span className="text-3xl">{j.icon}</span>
+              <span className="text-xs font-bold text-blue-900 leading-tight">{j.label}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <p className="text-slate-500 text-sm mb-5">
+            Don't see your repair? Just ask — Tony handles most small home jobs.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <a
+              href="tel:9567713338"
+              className="bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base shadow"
+            >
+              📞 Call Tony — 956-771-3338
+            </a>
+            <a
+              href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20small%20repair%20I%20need%20help%20with."
+              className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base"
+            >
+              💬 Send a Text
+            </a>
           </div>
         </div>
       </div>
@@ -419,23 +549,18 @@ function RecentProjects() {
 }
 
 function ServiceArea() {
-  const areas = ["Rochester", "Byron", "Stewartville", "Kasson", "Mantorville", "Eyota", "Olmsted County"];
   return (
     <section className="py-12 px-4 bg-white border-t border-slate-100">
       <div className="max-w-3xl mx-auto text-center">
-        <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Coverage</span>
-        <h2 className="text-2xl font-black text-blue-900 mt-2 mb-6">Service Areas</h2>
-        <div className="flex flex-wrap justify-center gap-3">
-          {areas.map((a) => (
-            <span
-              key={a}
-              className="bg-blue-50 border border-blue-100 text-blue-900 font-semibold text-sm px-4 py-2 rounded-full"
-            >
-              📍 {a}
-            </span>
-          ))}
+        <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Where Tony Works</span>
+        <h2 className="text-2xl font-black text-blue-900 mt-2 mb-4">Serving Rochester, MN</h2>
+        <p className="text-slate-500 text-sm leading-relaxed max-w-md mx-auto mb-6">
+          FIX N GO is based in Rochester and focused on serving homeowners right here in the community — fast, local, and reliable.
+        </p>
+        <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 text-blue-900 font-semibold text-sm px-6 py-3 rounded-full">
+          📍 Rochester, Minnesota
         </div>
-        <p className="text-slate-400 text-xs mt-5">Not sure if Tony covers your area? Just send a text — he'll let you know.</p>
+        <p className="text-slate-400 text-xs mt-4">Outside Rochester? Just send a text — Tony will let you know if he can help.</p>
       </div>
     </section>
   );
@@ -478,21 +603,17 @@ type ActionMsg = { type: "action"; smsHref: string; emailHref: string };
 type MsgItem = ChatMsg | ActionMsg;
 
 const CHAT_STEPS = [
-  // 0 → waiting for service description
+  // 0 → service description
   (input: string) => ({
-    next: 1,
-    reply: `Got it — "${input}" is something Tony can help with. If you have a photo or short video of the issue, you can text it directly to Tony after we send your request. That really helps him come prepared.\n\nWhat's your name and the best neighborhood or zip code in Rochester?`,
+    reply: `Got it — that sounds like something Tony can definitely help with.\n\nIf you have a quick photo or short video of the issue, you can text it to Tony at 956-771-3338 after this. It really helps him show up prepared and sometimes speeds up scheduling too.\n\nWhat's your name, and roughly where are you located in Rochester?`,
   }),
-  // 1 → waiting for name + location
+  // 1 → name + location
   (input: string) => ({
-    next: 2,
-    reply: `Thanks, ${input.split(" ")[0] || "there"}! What day or time window works best for a callback from Tony?`,
+    reply: `Thanks, ${input.split(/[\s,]+/)[0] || "there"}! Tony personally reviews every request — so you'll hear back from him directly, not an automated system.\n\nWhat day or time window works best for Tony to reach you?`,
   }),
-  // 2 → waiting for preferred time
-  (input: string) => ({
-    next: 3,
-    reply: `Perfect. One thing to know: Tony personally reviews every request. On-site service visits start at $120 — that covers the trip, evaluation, and any minor work he can handle right then.\n\nIf a bigger job is needed, he'll walk you through options before anything is started. Ready to send your request?`,
-    data: { time: input },
+  // 2 → preferred callback time
+  (_input: string) => ({
+    reply: `Perfect. Here's how it works: Tony does a professional on-site visit starting at $120. That covers his travel, a full evaluation, and any minor repair work he can handle right then.\n\nIf the job needs more time or materials, he'll go over everything with you clearly before any additional work starts. No surprises.\n\nReady to send your request over to Tony?`,
   }),
 ];
 
@@ -501,7 +622,7 @@ function Chatbot() {
   const [messages, setMessages] = useState<MsgItem[]>([
     {
       sender: "bot",
-      text: "Hi! I'm Tony's assistant for FIX N GO. What repair or home project can I help you with today?",
+      text: "Hi there! I'm Tony's assistant at FIX N GO.\n\nWhat's the repair or home project you need help with? Even a quick description is enough to get started.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -662,7 +783,8 @@ export default function App() {
       <TopBar />
       <Navbar />
       <Hero />
-      <ServiceVisitBanner />
+      <HowItWorks />
+      <SmallJobsWelcome />
       <Services />
       <WhyChoose />
       <RecentProjects />
