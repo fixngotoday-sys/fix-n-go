@@ -605,6 +605,21 @@ type ChatMsg = { sender: "bot" | "user"; text: string };
 type ActionMsg = { type: "action"; smsHref: string; emailHref: string; lang?: Lang };
 type MsgItem = ChatMsg | ActionMsg;
 
+function isAfterHours(): boolean {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    weekday: "short",
+    hour: "numeric",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const day = parts.find((p) => p.type === "weekday")?.value ?? "";
+  const hour = parseInt(parts.find((p) => p.type === "hour")?.value ?? "12", 10);
+  const isWeekend = day === "Sat" || day === "Sun";
+  const isOutsideHours = hour < 8 || hour >= 17;
+  return isWeekend || isOutsideHours;
+}
+
 function detectSpanish(text: string): boolean {
   const lower = text.toLowerCase();
   const spanishChars = /[áéíóúüñ¿¡]/;
@@ -613,6 +628,7 @@ function detectSpanish(text: string): boolean {
 }
 
 const REPLIES: Record<Lang, {
+  afterHoursNote: string;
   greeting: string;
   step0: (svc: string) => string;
   step1: (name: string) => string;
@@ -625,6 +641,7 @@ const REPLIES: Record<Lang, {
   placeholderN: string;
 }> = {
   en: {
+    afterHoursNote: "Thanks for reaching out to FIX N GO. We're currently outside normal business hours (Mon–Fri, 8 AM–5 PM), but Tony will review your request and follow up as soon as possible. You can still send your details or photos anytime — nothing gets missed.",
     greeting: "Hi, I'm Max with FIX N GO.\n\nWhat repair do you need help with?",
     step0: (_svc) =>
       `Got it. Tony can help with that.\n\nIf you have a photo or short video of the issue, you can text it to 956-771-3338 — it helps Tony come prepared.\n\nWhat's your name and where are you in Rochester?`,
@@ -640,6 +657,7 @@ const REPLIES: Record<Lang, {
     placeholderN: "Your answer...",
   },
   es: {
+    afterHoursNote: "Gracias por contactar FIX N GO. En este momento estamos fuera del horario normal de atención (lunes a viernes, 8 AM–5 PM), pero Tony revisará tu solicitud y dará seguimiento lo antes posible. Puedes enviar fotos o detalles cuando quieras — nada se pasa por alto.",
     greeting: "Hola, soy Max de FIX N GO.\n\n¿Qué reparación necesitas?",
     step0: (_svc) =>
       `Entendido. Tony puede ayudarte con eso.\n\nSi tienes una foto o video corto del problema, puedes enviarlo al 956-771-3338 — le ayuda llegar preparado.\n\n¿Cuál es tu nombre y en qué parte de Rochester estás?`,
@@ -659,9 +677,15 @@ const REPLIES: Record<Lang, {
 function Chatbot() {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
-  const [messages, setMessages] = useState<MsgItem[]>([
-    { sender: "bot", text: REPLIES.en.greeting },
-  ]);
+  const afterHours = isAfterHours();
+  const [messages, setMessages] = useState<MsgItem[]>(
+    afterHours
+      ? [
+          { sender: "bot", text: REPLIES.en.afterHoursNote },
+          { sender: "bot", text: REPLIES.en.greeting },
+        ]
+      : [{ sender: "bot", text: REPLIES.en.greeting }]
+  );
   const [input, setInput] = useState("");
   const [step, setStep] = useState(0);
   const [lead, setLead] = useState({ service: "", nameLocation: "", callbackTime: "" });
@@ -689,7 +713,10 @@ function Chatbot() {
     setTimeout(() => {
       if (step === 0) {
         setLead((l) => ({ ...l, service: text }));
-        addMsg({ sender: "bot", text: r.step0(text) });
+        const afterHoursPrefix = afterHours && activeLang === "es"
+          ? REPLIES.es.afterHoursNote + "\n\n"
+          : "";
+        addMsg({ sender: "bot", text: afterHoursPrefix + r.step0(text) });
         setStep(1);
       } else if (step === 1) {
         setLead((l) => ({ ...l, nameLocation: text }));
