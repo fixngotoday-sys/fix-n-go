@@ -1,0 +1,115 @@
+Refine my FIX N GO Handyman landing page into a clean, premium, modern small home services website optimized for mobile users and older homeowners in Rochester, Minnesota.
+
+DO NOT make it feel corporate or overly techy.
+
+Keep the current branding colors:
+
+* dark navy blue
+* green accents
+* clean white backgrounds
+
+Keep the overall structure but simplify and refine the user flow.
+
+IMPORTANT BUSINESS MODEL:
+
+* This is NOT a free estimate handyman service.
+* The business offers a paid on-site home service visit starting at $120.
+* The visit includes travel, troubleshooting, evaluation, project planning, and minor repair time if applicable.
+* If the customer approves the repair, the service visit fee may be applied toward the final project total.
+
+REMOVE:
+
+* the instant estimate calculator total pricing system
+* shopping-cart style pricing behavior
+* exact automatic totals
+* anything that feels like ecommerce checkout
+
+REPLACE WITH:
+
+* “Services Starting At” pricing
+* cleaner service cards
+* “Request Service” buttons
+* stronger focus on fast response and professional communication
+
+TARGET CUSTOMER:
+
+* homeowners
+* older customers
+* people who want fast response
+* people who prefer calling/texting
+* customers who value reliability and clear communication
+
+TONE:
+
+* calm
+* trustworthy
+* local
+* professional
+* modern
+* human
+
+IMPORTANT:
+The website should feel:
+
+* responsive
+* organized
+* easy to use on phones
+* visually premium
+* but still approachable
+
+FEATURES TO KEEP:
+
+* floating assistant/chat
+* mobile-first layout
+* service categories
+* call/text buttons
+* service areas
+* before/after gallery section
+* strong CTA buttons
+
+UPDATE THE CHATBOT FLOW:
+The assistant should:
+
+* answer immediately
+* ask what service is needed
+* ask for photos/videos if possible
+* ask for customer name and location
+* ask preferred callback time
+* explain that Tony personally reviews each request
+* explain that on-site service visits start at $120
+* never promise exact pricing automatically
+* sound human and helpful
+
+ADD THESE SERVICE TYPES:
+
+* Ceiling Fan Installation
+* Light Fixtures
+* Faucet Replacement
+* TV Mounting
+* Drywall Patches
+* Flooring Repairs
+* Door Hardware
+* Furniture Assembly
+* Small Home Repairs
+
+ADD A SECTION:
+“Why Customers Choose FIX N GO”
+with points like:
+
+* Fast response
+* Clean work
+* Honest communication
+* Small jobs welcome
+* Local Rochester service
+* Modern scheduling & communication
+
+ADD:
+
+* QR-code friendly layout
+* large buttons
+* cleaner typography
+* stronger spacing
+* more premium mobile design
+
+DO NOT overcomplicate the site.
+Keep it simple, fast, and focused on converting leads into calls/texts/service requests.
