@@ -84,14 +84,10 @@ function requestSMS(service: string) {
 
 function TopBar() {
   return (
-    <div className="bg-blue-950 text-white py-2 px-4 text-xs md:text-sm">
-      <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
-        <div className="flex items-center gap-3 flex-wrap">
-          <span>📍 Rochester, MN</span>
-          <span className="hidden sm:inline text-blue-500">|</span>
-          <span className="hidden sm:inline text-blue-200">🛡️ Trusted · Professional · Local</span>
-        </div>
-        <span className="text-green-400 font-semibold">👍 Satisfaction Guaranteed</span>
+    <div className="bg-blue-950 text-white py-1.5 px-4 text-xs">
+      <div className="max-w-6xl mx-auto flex justify-between items-center">
+        <span className="text-blue-300">📍 Rochester, MN · Local Handyman Service</span>
+        <a href="tel:9567713338" className="text-green-400 font-semibold hover:text-green-300 transition">956-771-3338</a>
       </div>
     </div>
   );
@@ -100,9 +96,9 @@ function TopBar() {
 function Navbar() {
   return (
     <header className="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-100">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-        <span className="text-3xl font-black text-blue-900 tracking-tighter">
-          FIX<span className="bg-green-500 text-white px-2 py-0.5 rounded mx-1 text-2xl font-bold">N</span>GO
+      <div className="max-w-6xl mx-auto px-4 py-2 flex justify-between items-center">
+        <span className="text-2xl font-black text-blue-900 tracking-tighter">
+          FIX<span className="bg-green-500 text-white px-1.5 py-0.5 rounded mx-1 text-xl font-bold">N</span>GO
         </span>
         <div className="flex items-center gap-3">
           <a
@@ -113,7 +109,7 @@ function Navbar() {
           </a>
           <a
             href="#services"
-            className="bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition shadow-sm"
+            className="bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-2 rounded-xl text-sm transition shadow-sm"
           >
             Request Service
           </a>
@@ -125,36 +121,36 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section className="bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white py-20 px-4 text-center">
+    <section className="bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white py-12 px-4 text-center">
       <div className="max-w-3xl mx-auto">
-        <span className="inline-block bg-green-600 text-white font-bold py-1.5 px-5 rounded-full text-xs uppercase tracking-widest mb-6">
+        <span className="inline-block bg-green-600 text-white font-bold py-1 px-4 rounded-full text-xs uppercase tracking-widest mb-4">
           Local Handyman Services · Rochester, MN
         </span>
-        <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 tracking-tight">
-          Fast, Local Home Repairs<br />
-          <span className="text-green-400">in Rochester, MN</span>
+        <h1 className="text-4xl md:text-5xl font-black leading-tight mb-3 tracking-tight">
+          Small Home Repairs<br />
+          <span className="text-green-400">Done Right in Rochester</span>
         </h1>
-        <p className="text-blue-200 text-lg max-w-xl mx-auto mb-8 leading-relaxed">
-          Tony handles the small repairs that Rochester homeowners need — quickly, cleanly, and with clear communication every step of the way.
+        <p className="text-blue-200 text-base max-w-xl mx-auto mb-6 leading-relaxed">
+          Tony handles the repairs Rochester homeowners need — professionally, cleanly, and with clear communication every step of the way.
         </p>
 
-        <div className="flex flex-col sm:flex-row justify-center items-stretch gap-4 max-w-sm sm:max-w-none mx-auto">
+        <div className="flex flex-col sm:flex-row justify-center items-stretch gap-3 max-w-sm sm:max-w-none mx-auto">
           <a
             href="tel:9567713338"
-            className="bg-green-500 hover:bg-green-600 text-white font-bold text-lg px-8 py-4 rounded-2xl transition shadow-lg flex items-center justify-center gap-3"
+            className="bg-green-500 hover:bg-green-600 text-white font-bold text-base px-7 py-3.5 rounded-2xl transition shadow-lg flex items-center justify-center gap-2"
           >
-            📞 Call Tony Now
+            📞 Call Tony
           </a>
           <a
             href="sms:+19567713338"
-            className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-lg px-8 py-4 rounded-2xl transition flex items-center justify-center gap-3"
+            className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-base px-7 py-3.5 rounded-2xl transition flex items-center justify-center gap-2"
           >
             💬 Send a Text
           </a>
         </div>
 
-        <p className="text-green-400 font-semibold text-sm mt-6">
-          📅 Same-day or next-day available — call or text to check
+        <p className="text-blue-300 text-sm mt-4">
+          Fast response · Clear pricing · Local Rochester service
         </p>
       </div>
     </section>
