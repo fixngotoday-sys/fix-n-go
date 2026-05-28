@@ -1,0 +1,96 @@
+Upgrade the FIX N GO lead system so ALL customer communication sources automatically create leads inside the Google Sheets CRM.
+
+IMPORTANT:
+The system should centralize ALL incoming customer requests into ONE unified lead database.
+
+CURRENTLY:
+
+* The website form saves correctly to Google Sheets.
+* The AI chat does NOT yet save leads automatically.
+* Email inquiries are NOT yet connected.
+
+GOAL:
+Create a unified intake automation system.
+
+WHENEVER the AI assistant detects:
+
+* customer name
+* phone number
+* requested service
+* message/request
+* area/address if available
+
+AUTOMATICALLY:
+Create a new row in Google Sheets.
+
+IMPORTANT:
+This should work from:
+
+1. Website request form
+2. AI chat assistant
+3. Voice chat input
+4. Incoming email inquiries (if possible)
+
+GOOGLE SHEETS CRM MUST REMAIN THE CENTRAL DATABASE.
+
+ADD LOGIC:
+If a lead already exists with the same phone number or email:
+
+* update notes instead of duplicating excessively
+  OR
+* flag as repeat customer.
+
+AI CHAT FLOW REQUIREMENTS:
+If the customer starts chatting without enough information,
+MAX should naturally ask:
+
+* name
+* phone number
+* neighborhood or address
+* service needed
+
+Example:
+“Sure — what’s the best phone number to reach you and what area are you located in?”
+
+IMPORTANT:
+Keep the interaction:
+
+* conversational
+* short
+* friendly
+* low friction
+
+DO NOT:
+
+* interrogate users
+* ask too many questions at once
+* feel robotic or corporate
+
+EMAIL INTEGRATION:
+If possible:
+
+* monitor incoming Fix N Go Gmail inquiries
+* extract customer information
+* create CRM entries automatically
+
+FIELDS TO SAVE:
+
+* Date
+* Name
+* Phone
+* Email
+* Address / Area
+* Service Requested
+* Message / Notes
+* Preferred Contact Method
+* Source (Form / Chat / Voice / Email)
+* Status
+* Repeat Customer
+
+IMPORTANT:
+The business owner should never lose leads regardless of how customers contact the business.
+
+The final system should feel like:
+A centralized AI-powered front desk for a local service business.
+
+Keep implementation lightweight and manageable inside Replit.

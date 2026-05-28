@@ -802,11 +802,11 @@ const REPLIES: Record<Lang, {
     afterHoursNote: "Thanks for reaching out to FIX N GO. We're currently outside normal business hours (Mon–Fri, 8 AM–5 PM), but Tony will review your request and follow up as soon as possible. You can still send your details or photos anytime — nothing gets missed.",
     greeting: "Hi, I'm Max with FIX N GO.\n\nWhat repair do you need help with?",
     step0: (_svc) =>
-      `Got it. Tony can help with that.\n\nIf you have a photo or short video of the issue, you can text it to 956-771-3338 — it helps Tony come prepared.\n\nWhat's your name and where are you in Rochester?`,
+      `Got it. Tony can help with that.\n\nWhat's your name and the best number to reach you?`,
     step1: (name) =>
-      `Thanks, ${name}. Tony reviews every request personally and follows up directly.\n\nWhat day or time works best for a callback?`,
+      `Thanks, ${name}. Which part of Rochester are you in, and what day or time works best for a callback?`,
     step2: () =>
-      `One thing to know: the on-site visit starts at $120. That covers travel, a full evaluation, and minor work when possible. If a bigger job is needed, Tony goes over the cost with you before starting anything.\n\nReady to send this to Tony?`,
+      `One thing to know: the on-site visit starts at $120. That covers travel, a full evaluation, and minor work when possible. If a bigger job is needed, Tony goes over the cost with you first.\n\nReady to send this to Tony?`,
     step3ready: "Your request is ready. How would you like to send it?",
     stepDone: "Tony will be in touch soon. You can also reach him directly at 956-771-3338.",
     actionSms: "💬 Text to Tony",
@@ -818,9 +818,9 @@ const REPLIES: Record<Lang, {
     afterHoursNote: "Gracias por contactar FIX N GO. En este momento estamos fuera del horario normal de atención (lunes a viernes, 8 AM–5 PM), pero Tony revisará tu solicitud y dará seguimiento lo antes posible. Puedes enviar fotos o detalles cuando quieras — nada se pasa por alto.",
     greeting: "Hola, soy Max de FIX N GO.\n\n¿Qué reparación necesitas?",
     step0: (_svc) =>
-      `Entendido. Tony puede ayudarte con eso.\n\nSi tienes una foto o video corto del problema, puedes enviarlo al 956-771-3338 — le ayuda llegar preparado.\n\n¿Cuál es tu nombre y en qué parte de Rochester estás?`,
+      `Entendido. Tony puede ayudarte con eso.\n\n¿Cuál es tu nombre y el mejor número para contactarte?`,
     step1: (name) =>
-      `Gracias, ${name}. Tony revisa cada solicitud personalmente y te contacta directamente.\n\n¿Qué día u horario te viene mejor para que te llame?`,
+      `Gracias, ${name}. ¿En qué parte de Rochester estás y qué día u horario te viene mejor para que te llame?`,
     step2: () =>
       `Una cosa importante: la visita a domicilio comienza desde $120. Eso incluye el viaje, una evaluación completa y reparaciones menores cuando es posible. Si el trabajo es mayor, Tony te explica el costo antes de empezar.\n\n¿Listo para enviarle la solicitud a Tony?`,
     step3ready: "Tu solicitud está lista. ¿Cómo prefieres enviarla?",
@@ -940,7 +940,7 @@ function Chatbot() {
   );
   const [input, setInput] = useState("");
   const [step, setStep] = useState(0);
-  const [lead, setLead] = useState({ service: "", nameLocation: "", callbackTime: "" });
+  const [lead, setLead] = useState({ service: "", name: "", phone: "", callbackTime: "" });
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const speech = useSpeechOutput();
@@ -984,29 +984,35 @@ function Chatbot() {
         addBotMsg(afterHoursPrefix + r.step0(text), activeLang);
         setStep(1);
       } else if (step === 1) {
-        setLead((l) => ({ ...l, nameLocation: text }));
-        const firstName = text.split(/[\s,]+/)[0] || (activeLang === "es" ? "amigo" : "there");
+        // Extract phone number; everything else is the name
+        const phoneMatch = text.match(/\b(\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/);
+        const phone = phoneMatch ? phoneMatch[0].replace(/\D/g, "").slice(-10) : "";
+        const nameRaw = text
+          .replace(/\b(\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/g, "")
+          .replace(/^[,;\s]+|[,;\s]+$/g, "")
+          .trim();
+        const firstName = nameRaw.split(/[\s,]+/)[0] || (activeLang === "es" ? "amigo" : "there");
+        setLead((l) => ({ ...l, name: nameRaw || text, phone }));
         addBotMsg(r.step1(firstName), activeLang);
         setStep(2);
       } else if (step === 2) {
         const updatedLead = { ...lead, callbackTime: text };
         setLead(updatedLead);
         addBotMsg(r.step2(), activeLang);
-        const firstName = updatedLead.nameLocation.split(/[\s,]+/)[0] || "";
         submitLead({
-          name: firstName || updatedLead.nameLocation,
-          phone: "",
+          name: updatedLead.name,
+          phone: updatedLead.phone,
           service: updatedLead.service,
-          notes: `Contact/Location: ${updatedLead.nameLocation} | Callback: ${text}`,
+          notes: `Area & Callback: ${text}`,
           source: "Chat",
         });
         setStep(3);
       } else if (step === 3) {
         const smsBody = encodeURIComponent(
-          `FIX N GO Lead:\nService: ${lead.service}\nContact/Location: ${lead.nameLocation}\nBest time: ${lead.callbackTime}\n\nSent via website assistant.`
+          `FIX N GO Lead:\nService: ${lead.service}\nName: ${lead.name}\nPhone: ${lead.phone}\nArea & Callback: ${lead.callbackTime}\n\nSent via website assistant.`
         );
         const emailBody = encodeURIComponent(
-          `Hi Tony,\n\nNew request from the website assistant:\n\nService: ${lead.service}\nContact/Location: ${lead.nameLocation}\nBest callback time: ${lead.callbackTime}\n\nPlease follow up!`
+          `Hi Tony,\n\nNew request from the website assistant:\n\nService: ${lead.service}\nName: ${lead.name}\nPhone: ${lead.phone}\nArea & Callback: ${lead.callbackTime}\n\nPlease follow up!`
         );
         addBotMsg(r.step3ready, activeLang);
         setTimeout(

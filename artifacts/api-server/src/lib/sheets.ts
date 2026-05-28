@@ -17,7 +17,7 @@ export const COLUMNS = [
 
 export type LeadRow = {
   name: string;
-  phone: string;
+  phone?: string;
   email?: string;
   service?: string;
   notes?: string;
@@ -26,9 +26,97 @@ export type LeadRow = {
   updatesOptIn?: boolean;
 };
 
+function getConnectors() {
+  return new ReplitConnectors();
+}
+
+function sheetId() {
+  const id = process.env[SHEET_ID_ENV];
+  if (!id) throw new Error(`${SHEET_ID_ENV} env var not set`);
+  return id;
+}
+
+/** Normalise a phone string to its last 10 digits for comparison. */
+function normalizePhone(p: string): string {
+  return p.replace(/\D/g, "").slice(-10);
+}
+
+/**
+ * Read all Phone values (column C) from "All Leads" and return the 1-based
+ * sheet row number of the first match, or null if not found.
+ */
+export async function findExistingLeadRow(phone: string): Promise<number | null> {
+  if (!phone || normalizePhone(phone).length < 10) return null;
+
+  const id = sheetId();
+  const connectors = getConnectors();
+  const range = encodeURIComponent("All Leads!C:C");
+  const res = await connectors.proxy(
+    "google-sheet",
+    `/v4/spreadsheets/${id}/values/${range}`,
+    { method: "GET" },
+  );
+  if (!res.ok) return null;
+
+  const data = (await res.json()) as { values?: string[][] };
+  if (!data.values) return null;
+
+  const needle = normalizePhone(phone);
+  for (let i = 1; i < data.values.length; i++) {
+    const cell = data.values[i]?.[0] ?? "";
+    if (normalizePhone(cell) === needle) {
+      return i + 1; // sheet rows are 1-indexed; row 1 is the header
+    }
+  }
+  return null;
+}
+
+/**
+ * Append a note to the "Message / Notes" cell (column F) of an existing row.
+ */
+export async function appendNoteToExistingLead(
+  rowIndex: number,
+  newNote: string,
+): Promise<void> {
+  const id = sheetId();
+  const connectors = getConnectors();
+
+  // Read current notes
+  const range = encodeURIComponent(`All Leads!F${rowIndex}`);
+  const getRes = await connectors.proxy(
+    "google-sheet",
+    `/v4/spreadsheets/${id}/values/${range}`,
+    { method: "GET" },
+  );
+
+  let current = "";
+  if (getRes.ok) {
+    const data = (await getRes.json()) as { values?: string[][] };
+    current = data.values?.[0]?.[0] ?? "";
+  }
+
+  const now = new Date().toLocaleString("en-US", {
+    timeZone: "America/Chicago",
+    dateStyle: "short",
+    timeStyle: "short",
+  });
+  const updated = current
+    ? `${current}\n[${now}] ${newNote}`
+    : `[${now}] ${newNote}`;
+
+  await connectors.proxy(
+    "google-sheet",
+    `/v4/spreadsheets/${id}/values/${range}?valueInputOption=USER_ENTERED`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ values: [[updated]] }),
+    },
+  );
+}
+
 export async function appendLead(lead: LeadRow): Promise<void> {
-  const sheetId = process.env[SHEET_ID_ENV];
-  if (!sheetId) throw new Error(`${SHEET_ID_ENV} env var not set`);
+  const id = sheetId();
 
   const now = new Date().toLocaleString("en-US", {
     timeZone: "America/Chicago",
@@ -39,7 +127,7 @@ export async function appendLead(lead: LeadRow): Promise<void> {
   const row = [
     now,
     lead.name,
-    lead.phone,
+    lead.phone ?? "",
     lead.email ?? "",
     lead.service ?? "",
     lead.notes ?? "",
@@ -49,11 +137,11 @@ export async function appendLead(lead: LeadRow): Promise<void> {
     lead.updatesOptIn ? "Yes" : "No",
   ];
 
-  const connectors = new ReplitConnectors();
+  const connectors = getConnectors();
   const range = encodeURIComponent("All Leads!A1");
   const res = await connectors.proxy(
     "google-sheet",
-    `/v4/spreadsheets/${sheetId}/values/${range}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
+    `/v4/spreadsheets/${id}/values/${range}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -68,14 +156,14 @@ export async function appendLead(lead: LeadRow): Promise<void> {
 }
 
 export async function ensureHeaderRow(): Promise<void> {
-  const sheetId = process.env[SHEET_ID_ENV];
-  if (!sheetId) return;
+  const id = process.env[SHEET_ID_ENV];
+  if (!id) return;
 
-  const connectors = new ReplitConnectors();
+  const connectors = getConnectors();
   const range = encodeURIComponent("Sheet1!A1:J1");
   const getRes = await connectors.proxy(
     "google-sheet",
-    `/v4/spreadsheets/${sheetId}/values/${range}`,
+    `/v4/spreadsheets/${id}/values/${range}`,
     { method: "GET" },
   );
   if (!getRes.ok) return;
@@ -85,7 +173,7 @@ export async function ensureHeaderRow(): Promise<void> {
   const putRange = encodeURIComponent("All Leads!A1");
   await connectors.proxy(
     "google-sheet",
-    `/v4/spreadsheets/${sheetId}/values/${putRange}?valueInputOption=USER_ENTERED`,
+    `/v4/spreadsheets/${id}/values/${putRange}?valueInputOption=USER_ENTERED`,
     {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
