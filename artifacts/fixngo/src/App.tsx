@@ -1,6 +1,27 @@
 import { useState, useRef, useEffect } from "react";
 import ceilingFanPhoto from "@assets/FIXNGO_ceilingfan_geotagged_rochester_1779990879047.jpg";
 
+async function submitLead(data: {
+  name: string;
+  phone: string;
+  email?: string;
+  service?: string;
+  notes?: string;
+  preferredContact?: string;
+  source: "Chat" | "Form" | "Text" | "Call";
+  updatesOptIn?: boolean;
+}) {
+  try {
+    await fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+  } catch {
+    // Silent — lead capture should never interrupt the user
+  }
+}
+
 const SERVICE_GROUPS = [
   {
     label: "Installations",
@@ -437,11 +458,25 @@ function QuickRequest() {
   const [desc, setDesc] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [updates, setUpdates] = useState(false);
 
   function handleSend() {
-    const parts = [`Request: ${desc}`];
-    if (name.trim()) parts.push(`Name: ${name.trim()}`);
-    if (phone.trim()) parts.push(`Phone: ${phone.trim()}`);
+    const nameTrim = name.trim();
+    const phoneTrim = phone.trim();
+    const descTrim = desc.trim();
+
+    submitLead({
+      name: nameTrim,
+      phone: phoneTrim,
+      service: descTrim,
+      notes: descTrim,
+      source: "Form",
+      updatesOptIn: updates,
+    });
+
+    const parts = [`Request: ${descTrim}`];
+    if (nameTrim) parts.push(`Name: ${nameTrim}`);
+    if (phoneTrim) parts.push(`Phone: ${phoneTrim}`);
     parts.push("Sent via FIX N GO website.");
     const body = encodeURIComponent(parts.join("\n"));
     window.location.href = `sms:+19567713338?body=${body}`;
@@ -480,6 +515,17 @@ function QuickRequest() {
               className="px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-900"
             />
           </div>
+          <label className="flex items-start gap-2.5 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={updates}
+              onChange={(e) => setUpdates(e.target.checked)}
+              className="mt-0.5 w-4 h-4 rounded accent-blue-900 shrink-0"
+            />
+            <span className="text-slate-500 text-xs leading-relaxed">
+              Receive occasional service updates or seasonal specials from FIX N GO.
+            </span>
+          </label>
           <p className="text-slate-400 text-xs">📷 Photos help speed things up — you can text them to Tony directly after submitting.</p>
           <button
             onClick={handleSend}
@@ -840,6 +886,15 @@ function Chatbot() {
         const updatedLead = { ...lead, callbackTime: text };
         setLead(updatedLead);
         addMsg({ sender: "bot", text: r.step2() });
+        // Extract name from nameLocation (first word/token)
+        const firstName = updatedLead.nameLocation.split(/[\s,]+/)[0] || "";
+        submitLead({
+          name: firstName || updatedLead.nameLocation,
+          phone: "",
+          service: updatedLead.service,
+          notes: `Contact/Location: ${updatedLead.nameLocation} | Callback: ${text}`,
+          source: "Chat",
+        });
         setStep(3);
       } else if (step === 3) {
         const smsBody = encodeURIComponent(
