@@ -832,6 +832,100 @@ const REPLIES: Record<Lang, {
   },
 };
 
+// ─── Voice input hook (Web Speech API) ───────────────────────────────────────
+function useSpeechInput(lang: Lang, onResult: (text: string) => void) {
+  const [listening, setListening] = useState(false);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const recRef = useRef<any>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const RecAPI = typeof window !== "undefined" ? ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition) : null;
+  const supported = !!RecAPI;
+
+  function start() {
+    if (!RecAPI) return;
+    try { recRef.current?.abort(); } catch { /* ignore */ }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const rec: any = new RecAPI();
+    rec.lang = lang === "es" ? "es-US" : "en-US";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.continuous = false;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    rec.onresult = (e: any) => {
+      const transcript: string = e.results[0][0].transcript;
+      onResult(transcript);
+      setListening(false);
+    };
+    rec.onend = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    recRef.current = rec;
+    try { rec.start(); setListening(true); } catch { setListening(false); }
+  }
+
+  function stop() {
+    try { recRef.current?.stop(); } catch { /* ignore */ }
+    setListening(false);
+  }
+
+  useEffect(() => {
+    if (recRef.current) recRef.current.lang = lang === "es" ? "es-US" : "en-US";
+  }, [lang]);
+
+  return { listening, start, stop, supported };
+}
+
+// ─── Voice output hook (SpeechSynthesis) ─────────────────────────────────────
+function useSpeechOutput() {
+  const [muted, setMuted] = useState(true); // opt-in: starts muted
+  const supported = typeof window !== "undefined" && "speechSynthesis" in window;
+
+  function speak(text: string, lang: Lang) {
+    if (!supported || muted) return;
+    window.speechSynthesis.cancel();
+    // Keep spoken text short — first sentence only
+    const short = text.split(/[.\n]/)[0]?.trim() ?? text;
+    const utt = new SpeechSynthesisUtterance(short.length > 120 ? short.slice(0, 120) + "…" : short);
+    utt.lang = lang === "es" ? "es-US" : "en-US";
+    utt.rate = 1.0;
+    utt.pitch = 1.0;
+    const voices = window.speechSynthesis.getVoices();
+    const target = lang === "es" ? "es" : "en";
+    const voice = voices.find(v => v.lang.startsWith(target) && v.localService)
+               || voices.find(v => v.lang.startsWith(target));
+    if (voice) utt.voice = voice;
+    window.speechSynthesis.speak(utt);
+  }
+
+  function cancel() { if (supported) window.speechSynthesis.cancel(); }
+
+  return { speak, cancel, muted, setMuted, supported };
+}
+
+// ─── SVG icons ────────────────────────────────────────────────────────────────
+function MicIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+      <line x1="12" y1="19" x2="12" y2="23"/>
+      <line x1="8" y1="23" x2="16" y2="23"/>
+    </svg>
+  );
+}
+function SpeakerIcon({ muted, className }: { muted: boolean; className?: string }) {
+  return muted ? (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+    </svg>
+  ) : (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+    </svg>
+  );
+}
+
 function Chatbot() {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
@@ -849,21 +943,35 @@ function Chatbot() {
   const [lead, setLead] = useState({ service: "", nameLocation: "", callbackTime: "" });
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  const speech = useSpeechOutput();
+  const mic = useSpeechInput(lang, (text) => {
+    setInput(text);
+  });
+
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
   }, [messages]);
+
+  // Close mic when chat closes
+  useEffect(() => { if (!open) mic.stop(); }, [open]);
 
   function addMsg(msg: MsgItem) {
     setMessages((prev) => [...prev, msg]);
   }
 
+  function addBotMsg(text: string, spokenLang: Lang) {
+    addMsg({ sender: "bot", text });
+    speech.speak(text, spokenLang);
+  }
+
   function handleSend() {
     const text = input.trim();
     if (!text) return;
+    mic.stop();
+    speech.cancel();
     addMsg({ sender: "user", text });
     setInput("");
 
-    // Detect language only on the very first message; lock it for the rest of the conversation
     const activeLang: Lang = step === 0 ? (detectSpanish(text) ? "es" : "en") : lang;
     if (step === 0) setLang(activeLang);
     const r = REPLIES[activeLang];
@@ -872,20 +980,18 @@ function Chatbot() {
       if (step === 0) {
         setLead((l) => ({ ...l, service: text }));
         const afterHoursPrefix = afterHours && activeLang === "es"
-          ? REPLIES.es.afterHoursNote + "\n\n"
-          : "";
-        addMsg({ sender: "bot", text: afterHoursPrefix + r.step0(text) });
+          ? REPLIES.es.afterHoursNote + "\n\n" : "";
+        addBotMsg(afterHoursPrefix + r.step0(text), activeLang);
         setStep(1);
       } else if (step === 1) {
         setLead((l) => ({ ...l, nameLocation: text }));
         const firstName = text.split(/[\s,]+/)[0] || (activeLang === "es" ? "amigo" : "there");
-        addMsg({ sender: "bot", text: r.step1(firstName) });
+        addBotMsg(r.step1(firstName), activeLang);
         setStep(2);
       } else if (step === 2) {
         const updatedLead = { ...lead, callbackTime: text };
         setLead(updatedLead);
-        addMsg({ sender: "bot", text: r.step2() });
-        // Extract name from nameLocation (first word/token)
+        addBotMsg(r.step2(), activeLang);
         const firstName = updatedLead.nameLocation.split(/[\s,]+/)[0] || "";
         submitLead({
           name: firstName || updatedLead.nameLocation,
@@ -902,20 +1008,19 @@ function Chatbot() {
         const emailBody = encodeURIComponent(
           `Hi Tony,\n\nNew request from the website assistant:\n\nService: ${lead.service}\nContact/Location: ${lead.nameLocation}\nBest callback time: ${lead.callbackTime}\n\nPlease follow up!`
         );
-        addMsg({ sender: "bot", text: r.step3ready });
+        addBotMsg(r.step3ready, activeLang);
         setTimeout(
-          () =>
-            addMsg({
-              type: "action",
-              smsHref: `sms:+19567713338?body=${smsBody}`,
-              emailHref: `mailto:fixngotoday@gmail.com?subject=New%20Service%20Request%20-%20FIX%20N%20GO&body=${emailBody}`,
-              lang: activeLang,
-            }),
+          () => addMsg({
+            type: "action",
+            smsHref: `sms:+19567713338?body=${smsBody}`,
+            emailHref: `mailto:fixngotoday@gmail.com?subject=New%20Service%20Request%20-%20FIX%20N%20GO&body=${emailBody}`,
+            lang: activeLang,
+          }),
           200
         );
         setStep(4);
       } else {
-        addMsg({ sender: "bot", text: r.stepDone });
+        addBotMsg(r.stepDone, activeLang);
       }
     }, 600);
   }
@@ -939,7 +1044,8 @@ function Chatbot() {
       </button>
 
       {open && (
-        <div className="bg-white w-[320px] md:w-[380px] h-[480px] rounded-2xl shadow-2xl flex flex-col border border-slate-200 absolute bottom-16 right-0 overflow-hidden">
+        <div className="bg-white w-[320px] md:w-[380px] h-[500px] rounded-2xl shadow-2xl flex flex-col border border-slate-200 absolute bottom-16 right-0 overflow-hidden">
+          {/* Header */}
           <div className="bg-blue-900 text-white px-4 py-3.5 flex justify-between items-center shrink-0">
             <div className="flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse" />
@@ -948,11 +1054,24 @@ function Chatbot() {
                 <div className="text-blue-200 text-xs mt-0.5">Rochester, MN · Service Coordinator</div>
               </div>
             </div>
-            <button onClick={() => setOpen(false)} className="text-blue-200 hover:text-white text-lg transition leading-none">
-              ✕
-            </button>
+            <div className="flex items-center gap-2">
+              {/* Voice output toggle */}
+              {speech.supported && (
+                <button
+                  onClick={() => { speech.setMuted(m => !m); speech.cancel(); }}
+                  title={speech.muted ? "Unmute Max's voice" : "Mute Max's voice"}
+                  className="text-blue-300 hover:text-white transition p-1 rounded-lg hover:bg-white/10"
+                >
+                  <SpeakerIcon muted={speech.muted} className="w-4 h-4" />
+                </button>
+              )}
+              <button onClick={() => setOpen(false)} className="text-blue-200 hover:text-white text-lg transition leading-none ml-1">
+                ✕
+              </button>
+            </div>
           </div>
 
+          {/* Messages */}
           <div ref={scrollRef} className="flex-1 p-4 overflow-y-auto space-y-3 text-sm">
             {messages.map((msg, i) => {
               if ("type" in msg && msg.type === "action") {
@@ -960,16 +1079,10 @@ function Chatbot() {
                 const btnR = REPLIES[btnLang];
                 return (
                   <div key={i} className="flex flex-col gap-2 pt-1">
-                    <a
-                      href={msg.smsHref}
-                      className="bg-green-600 hover:bg-green-700 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
-                    >
+                    <a href={msg.smsHref} className="bg-green-600 hover:bg-green-700 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
                       {btnR.actionSms}
                     </a>
-                    <a
-                      href={msg.emailHref}
-                      className="bg-blue-900 hover:bg-blue-800 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
-                    >
+                    <a href={msg.emailHref} className="bg-blue-900 hover:bg-blue-800 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
                       {btnR.actionEmail}
                     </a>
                   </div>
@@ -978,13 +1091,11 @@ function Chatbot() {
               const m = msg as ChatMsg;
               return (
                 <div key={i} className={`flex ${m.sender === "user" ? "justify-end" : "items-start"}`}>
-                  <div
-                    className={`px-4 py-3 rounded-2xl max-w-[85%] leading-relaxed whitespace-pre-line ${
-                      m.sender === "user"
-                        ? "bg-blue-900 text-white rounded-br-sm"
-                        : "bg-slate-100 text-slate-800 rounded-bl-sm"
-                    }`}
-                  >
+                  <div className={`px-4 py-3 rounded-2xl max-w-[85%] leading-relaxed whitespace-pre-line ${
+                    m.sender === "user"
+                      ? "bg-blue-900 text-white rounded-br-sm"
+                      : "bg-slate-100 text-slate-800 rounded-bl-sm"
+                  }`}>
                     {m.text}
                   </div>
                 </div>
@@ -992,15 +1103,34 @@ function Chatbot() {
             })}
           </div>
 
+          {/* Input area */}
           <div className="p-3 border-t border-slate-100 flex gap-2 bg-slate-50 shrink-0">
-            <input
-              type="text"
-              placeholder={step === 0 ? r.placeholder0 : r.placeholderN}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleSend()}
-              className="flex-1 px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 text-sm bg-white"
-            />
+            <div className="flex-1 relative">
+              <input
+                type="text"
+                placeholder={mic.listening ? (lang === "es" ? "Escuchando…" : "Listening…") : (step === 0 ? r.placeholder0 : r.placeholderN)}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSend()}
+                className="w-full pl-3.5 pr-10 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 text-sm bg-white"
+              />
+              {mic.supported && (
+                <button
+                  onPointerDown={(e) => { e.preventDefault(); mic.listening ? mic.stop() : mic.start(); }}
+                  title={mic.listening ? "Stop listening" : "Speak to Max"}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center justify-center"
+                >
+                  {mic.listening ? (
+                    <span className="relative flex items-center justify-center w-6 h-6">
+                      <span className="absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-60 animate-ping" />
+                      <MicIcon className="relative w-4 h-4 text-red-500" />
+                    </span>
+                  ) : (
+                    <MicIcon className="w-4 h-4 text-slate-400 hover:text-blue-900 transition-colors" />
+                  )}
+                </button>
+              )}
+            </div>
             <button
               onClick={handleSend}
               className="bg-blue-900 hover:bg-blue-800 text-white px-4 py-2.5 rounded-xl transition font-bold"
