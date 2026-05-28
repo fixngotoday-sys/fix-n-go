@@ -675,7 +675,6 @@ function RecentProjects() {
                     {p.tag}
                   </span>
                 </div>
-                <p className="text-slate-500 text-xs md:text-sm leading-relaxed">{p.desc}</p>
               </div>
             </div>
           ))}
