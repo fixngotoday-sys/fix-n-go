@@ -608,10 +608,6 @@ function RecentProjects() {
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-black/10" />
-                      <span className="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-[9px] font-bold px-2 py-1 text-center uppercase tracking-wide">
-                        Before
-                      </span>
                     </div>
                     <div className="w-px bg-slate-200 shrink-0" />
                     <div className="flex-1 relative overflow-hidden">
@@ -621,10 +617,6 @@ function RecentProjects() {
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-black/5" />
-                      <span className="absolute bottom-0 left-0 right-0 bg-green-600/80 text-white text-[9px] font-bold px-2 py-1 text-center uppercase tracking-wide">
-                        After
-                      </span>
                     </div>
                   </>
                 )}
