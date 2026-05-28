@@ -785,6 +785,48 @@ function detectSpanish(text: string): boolean {
   return spanishChars.test(text) || spanishWords.test(lower);
 }
 
+// ─── Smart extraction helpers ─────────────────────────────────────────────────
+const PHONE_RE = /\b(\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/g;
+
+function extractPhone(text: string): string {
+  const m = text.match(PHONE_RE);
+  return m ? m[0].replace(/\D/g, "").slice(-10) : "";
+}
+
+// Strips common "my name is …" / "soy …" prefixes then returns up to 2 name words,
+// stopping before prepositions or location words.
+function extractName(text: string, _lang: Lang): string {
+  let s = text.replace(PHONE_RE, "").trim();
+  // EN + ES intro phrases (strip regardless of detected lang — people mix)
+  s = s.replace(/^(hola\s+)?(soy|me llamo|mi nombre es|me dicen)\s+/i, "");
+  s = s.replace(/^(my name is|i'?m\s+(?!from\b|in\b|at\b|near\b|on\b)|i am|call me|it'?s|this is|they call me|name'?s?|hi[,\s]+i'?m|hey[,\s]+i'?m)\s*/i, "");
+  s = s.replace(/^[,;\s.]+|[,;\s.]+$/g, "").trim();
+  if (!s) return "";
+  // Collect name words; stop at prepositions or location indicators
+  const stopWord = /^(from|in|at|near|by|on|off|of|and|next|across|around|the|and|i'm|im|is)$/i;
+  const locationStart = /^(north|south|east|west|ne|nw|se|sw|northwest|northeast|southwest|southeast|downtown|rochester|mn|mayo|near|by)/i;
+  const words = s.split(/\s+/);
+  const nameWords: string[] = [];
+  for (const w of words) {
+    if (stopWord.test(w)) break;
+    if (nameWords.length > 0 && locationStart.test(w)) break;
+    nameWords.push(w);
+    if (nameWords.length >= 2) break;
+  }
+  // If the first "word" looks like a location itself, bail out
+  if (nameWords.length === 1 && locationStart.test(nameWords[0])) return "";
+  return nameWords.join(" ");
+}
+
+// Returns true when the user's answer looks like just a neighbourhood / location
+// with no name — e.g. "SW Rochester", "near Costco", "55902"
+function looksLikeLocationOnly(text: string): boolean {
+  const clean = text.replace(PHONE_RE, "").replace(/^[,;\s.]+|[,;\s.]+$/g, "").trim();
+  if (!clean) return false;
+  const locationLeads = /^(north|south|east|west|ne|nw|se|sw|northwest|northeast|southwest|southeast|downtown|near|by|off|next to|across|around|in |on the|rochester|mn\b|\d{5})/i;
+  return locationLeads.test(clean) && clean.split(/\s+/).length <= 6;
+}
+
 const REPLIES: Record<Lang, {
   afterHoursNote: string;
   greeting: string;
@@ -793,38 +835,41 @@ const REPLIES: Record<Lang, {
   step2: () => string;
   step3ready: string;
   stepDone: string;
+  askName: string;
   actionSms: string;
   actionEmail: string;
   placeholder0: string;
   placeholderN: string;
 }> = {
   en: {
-    afterHoursNote: "Thanks for reaching out to FIX N GO. We're currently outside normal business hours (Mon–Fri, 8 AM–5 PM), but Tony will review your request and follow up as soon as possible. You can still send your details or photos anytime — nothing gets missed.",
-    greeting: "Hi, I'm Max with FIX N GO.\n\nWhat repair do you need help with?",
+    afterHoursNote: "Hey — thanks for reaching out. We're outside normal hours right now (Mon–Fri, 8 AM–5 PM), but Tony checks messages and will follow up as soon as he can. Feel free to send your info or any photos anytime.",
+    greeting: "Hi, I'm Max with FIX N GO.\n\nWhat can Tony help you with today?",
     step0: (_svc) =>
-      `Got it. Tony can help with that.\n\nWhat's your name and the best number to reach you?`,
+      `Got it — Tony handles that kind of job. What's your name and the best number to reach you?`,
     step1: (name) =>
-      `Thanks, ${name}. Which part of Rochester are you in, and what day or time works best for a callback?`,
+      `Thanks, ${name}. What part of Rochester are you in, and when's a good time for Tony to call?`,
     step2: () =>
-      `One thing to know: the on-site visit starts at $120. That covers travel, a full evaluation, and minor work when possible. If a bigger job is needed, Tony goes over the cost with you first.\n\nReady to send this to Tony?`,
-    step3ready: "Your request is ready. How would you like to send it?",
-    stepDone: "Tony will be in touch soon. You can also reach him directly at 956-771-3338.",
+      `One thing to mention: the on-site visit starts at $120. That covers the trip out, a full look at the job, and small fixes when possible. If it turns into a bigger repair, Tony walks you through the cost before starting anything.\n\nReady to send this over to Tony?`,
+    step3ready: "All set. How do you want to send it?",
+    stepDone: "Tony will follow up soon. You can also text him directly at 956-771-3338.",
+    askName: "Got it — what name should Tony put on the request?",
     actionSms: "💬 Text to Tony",
     actionEmail: "✉️ Send by Email",
     placeholder0: "E.g.: Install a ceiling fan...",
     placeholderN: "Your answer...",
   },
   es: {
-    afterHoursNote: "Gracias por contactar FIX N GO. En este momento estamos fuera del horario normal de atención (lunes a viernes, 8 AM–5 PM), pero Tony revisará tu solicitud y dará seguimiento lo antes posible. Puedes enviar fotos o detalles cuando quieras — nada se pasa por alto.",
-    greeting: "Hola, soy Max de FIX N GO.\n\n¿Qué reparación necesitas?",
+    afterHoursNote: "Gracias por escribir. En este momento estamos fuera del horario normal (lunes a viernes, 8 AM–5 PM), pero Tony revisa los mensajes y te dará seguimiento lo antes posible. Puedes mandar tu info o fotos cuando quieras.",
+    greeting: "Hola, soy Max de FIX N GO.\n\n¿Con qué puede ayudarte Tony hoy?",
     step0: (_svc) =>
-      `Entendido. Tony puede ayudarte con eso.\n\n¿Cuál es tu nombre y el mejor número para contactarte?`,
+      `Entendido — Tony se encarga de ese tipo de trabajo. ¿Me das tu nombre y el mejor número para contactarte?`,
     step1: (name) =>
-      `Gracias, ${name}. ¿En qué parte de Rochester estás y qué día u horario te viene mejor para que te llame?`,
+      `Gracias, ${name}. ¿En qué parte de Rochester estás y cuándo es buen momento para que Tony te llame?`,
     step2: () =>
-      `Una cosa importante: la visita a domicilio comienza desde $120. Eso incluye el viaje, una evaluación completa y reparaciones menores cuando es posible. Si el trabajo es mayor, Tony te explica el costo antes de empezar.\n\n¿Listo para enviarle la solicitud a Tony?`,
-    step3ready: "Tu solicitud está lista. ¿Cómo prefieres enviarla?",
-    stepDone: "Tony se pondrá en contacto pronto. También puedes escribirle al 956-771-3338.",
+      `Te comento: la visita a domicilio comienza desde $120. Eso incluye el traslado, una revisión completa y arreglos menores si es posible. Si el trabajo es mayor, Tony te explica el costo antes de empezar.\n\n¿Listo para enviarle todo a Tony?`,
+    step3ready: "Listo. ¿Cómo prefieres enviarlo?",
+    stepDone: "Tony te contactará pronto. También puedes escribirle al 956-771-3338.",
+    askName: "Perfecto. ¿A qué nombre le pongo la solicitud a Tony?",
     actionSms: "💬 Enviar texto a Tony",
     actionEmail: "✉️ Enviar por correo",
     placeholder0: "Ej: Instalar un ventilador...",
@@ -984,17 +1029,21 @@ function Chatbot() {
         addBotMsg(afterHoursPrefix + r.step0(text), activeLang);
         setStep(1);
       } else if (step === 1) {
-        // Extract phone number; everything else is the name
-        const phoneMatch = text.match(/\b(\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/);
-        const phone = phoneMatch ? phoneMatch[0].replace(/\D/g, "").slice(-10) : "";
-        const nameRaw = text
-          .replace(/\b(\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/g, "")
-          .replace(/^[,;\s]+|[,;\s]+$/g, "")
-          .trim();
-        const firstName = nameRaw.split(/[\s,]+/)[0] || (activeLang === "es" ? "amigo" : "there");
-        setLead((l) => ({ ...l, name: nameRaw || text, phone }));
-        addBotMsg(r.step1(firstName), activeLang);
-        setStep(2);
+        const phone = extractPhone(text);
+        const name = extractName(text, activeLang);
+
+        if (!name && !lead.name) {
+          // User gave location/number only — no recognisable name yet
+          setLead((l) => ({ ...l, phone: phone || l.phone }));
+          addBotMsg(r.askName, activeLang);
+          // Stay at step 1; next message will be the name
+        } else {
+          const finalName = name || lead.name;
+          const firstName = finalName.split(/\s+/)[0] || (activeLang === "es" ? "allí" : "there");
+          setLead((l) => ({ ...l, name: finalName, phone: phone || l.phone }));
+          addBotMsg(r.step1(firstName), activeLang);
+          setStep(2);
+        }
       } else if (step === 2) {
         const updatedLead = { ...lead, callbackTime: text };
         setLead(updatedLead);
