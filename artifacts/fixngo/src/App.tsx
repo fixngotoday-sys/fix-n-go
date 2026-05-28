@@ -1035,7 +1035,7 @@ const REPLIES: Record<Lang, {
     step1: "Tony can take care of that. If you want him to follow up directly, drop your name and a good number to reach you.",
     step1Short: "Sure — if you want Tony to call you back, just share your name and best number.",
     step2: (name) => `Got it, ${name}. What part of Rochester are you in, and when's a good time to reach you?`,
-    step3ready: "Quick note: the visit starts at $120 — covers the trip, evaluation, and small work when possible. If it's a bigger repair, Tony walks you through the cost before starting anything.",
+    step3ready: "Got it — I'll pass this along to Tony now. He'll reach out directly to confirm a time and go over the details.",
     stepDone: "Tony will follow up soon. You can also text him directly at 956-771-3338.",
     askName: "Got it — what name should Tony put on the request?",
     pricingInfo: "The visit starts at $120. That covers travel, a full look at the job, and minor work when possible. If the repair is bigger, Tony goes over the cost with you before touching anything.",
@@ -1052,7 +1052,7 @@ const REPLIES: Record<Lang, {
     step1: "Tony puede encargarse de eso. Si quieres que te contacte directo, deja tu nombre y el mejor número para llamarte.",
     step1Short: "Claro — si quieres que Tony te llame, deja tu nombre y número.",
     step2: (name) => `Perfecto, ${name}. ¿En qué parte de Rochester estás y cuándo es buen momento para llamarte?`,
-    step3ready: "Un dato: la visita comienza desde $120 — incluye el traslado, revisión y arreglos menores si es posible. Si es mayor, Tony te explica el costo antes de empezar.",
+    step3ready: "Perfecto — le mando esto a Tony ahora. Él te contactará directamente para confirmar el horario y ver los detalles.",
     stepDone: "Tony te contactará pronto. También puedes escribirle al 956-771-3338.",
     askName: "Perfecto. ¿A qué nombre le pongo la solicitud a Tony?",
     pricingInfo: "La visita comienza desde $120. Eso incluye el traslado, una revisión completa y arreglos menores cuando es posible. Si el trabajo es mayor, Tony te explica el costo antes de empezar.",
@@ -1235,10 +1235,8 @@ function Chatbot() {
             name: silentName || l.name,
             phone: silentPhone || l.phone,
           }));
-          const afterHoursPrefix = afterHours && activeLang === "es"
-            ? REPLIES.es.afterHoursNote + "\n\n" : "";
           // Ask a smart clarifying question about the specific job type
-          addBotMsg(afterHoursPrefix + (isShortAck(text) ? r.step0Short : r.step0(text)), activeLang);
+          addBotMsg(isShortAck(text) ? r.step0Short : r.step0(text), activeLang);
           setStep(1);
         }
 
