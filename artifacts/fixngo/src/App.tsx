@@ -35,11 +35,6 @@ const T = {
         "Materials are not included — Tony can pick them up for you or you can provide them",
       ],
     },
-    maxBanner: {
-      title: "Chat with Max",
-      sub: "Questions? Max can help you get started — fast.",
-      btn: "Start Chat →",
-    },
     howItWorks: {
       badge: "Simple & Transparent",
       title: "How It Works",
@@ -93,15 +88,27 @@ const T = {
     },
     quickRequest: {
       badge: "No Account Needed",
-      title: "Send Tony a Quick Request",
-      sub: "Prefer to keep it simple? Just describe what you need — Tony will follow up directly.",
-      placeholder: "Tell Tony what you need help with…",
+      title: "Tell Tony What You Need Help With",
+      sub: "Describe your project and Tony will follow up directly — usually same or next day.",
+      placeholder: "Describe what you need help with… a few details or measurements go a long way.",
       namePlaceholder: "Your name*",
-      phonePlaceholder: "Phone Number*",
-      checkboxLabel: "Receive occasional service updates or seasonal specials from FIX N GO.",
-      photoNote: "📷 Photos help speed things up — you can text them to Tony directly after submitting.",
-      btn: "💬 Send Request to Tony",
-      footerNote: "Opens your text message app — no signup, no forms.",
+      phonePlaceholder: "Phone number*",
+      areaPlaceholder: "Area or neighborhood (SW Rochester, Byron, NW…)",
+      emailPlaceholder: "Email address (optional)",
+      contactLabel: "Preferred contact method",
+      contactOptions: ["Text", "Call", "Email"] as const,
+      timePlaceholder: "Best time to reach you (optional)",
+      photoLabel: "Attach photos (optional)",
+      photoSelected: "photo(s) selected",
+      photoNote: "Photos help Tony understand the project faster — you can also text them to 956-771-3338 after submitting.",
+      btn: "Send Request to Tony",
+      sending: "Sending…",
+      successTitle: "Request Sent!",
+      successMsg: "Tony will follow up directly. Got photos? Text them to 956-771-3338.",
+      successSub: "Usually responds same or next business day.",
+      textPhotoBtn: "Text Photos to Tony",
+      errorMsg: "Something went wrong — please try again or text Tony at 956-771-3338.",
+      requiredNote: "* Required fields",
     },
     whyChoose: {
       badge: "Trusted by Rochester Homeowners",
@@ -170,11 +177,6 @@ const T = {
         "Los materiales no están incluidos — Tony puede comprarlos o tú los provees",
       ],
     },
-    maxBanner: {
-      title: "Chatea con Max",
-      sub: "¿Preguntas? Max puede ayudarte a comenzar — rápido.",
-      btn: "Iniciar Chat →",
-    },
     howItWorks: {
       badge: "Simple y Transparente",
       title: "Cómo Funciona",
@@ -228,15 +230,27 @@ const T = {
     },
     quickRequest: {
       badge: "Sin Registro Necesario",
-      title: "Envíale a Tony tu Solicitud Rápida",
-      sub: "¿Prefieres algo sencillo? Solo describe lo que necesitas — Tony te responderá directamente.",
-      placeholder: "Dile a Tony con qué necesitas ayuda…",
+      title: "Dile a Tony Con Qué Necesitas Ayuda",
+      sub: "Describe tu proyecto y Tony te responde directamente — normalmente el mismo día o al siguiente.",
+      placeholder: "Describe con qué necesitas ayuda… unos detalles o medidas ayudan mucho.",
       namePlaceholder: "Tu nombre*",
       phonePlaceholder: "Número de teléfono*",
-      checkboxLabel: "Recibir actualizaciones ocasionales de servicio o promociones de FIX N GO.",
-      photoNote: "📷 Las fotos ayudan a agilizar las cosas — puedes enviárselas a Tony directamente después.",
-      btn: "💬 Enviar Solicitud a Tony",
-      footerNote: "Abre tu app de mensajes — sin registro, sin formularios.",
+      areaPlaceholder: "Zona o vecindario (SW Rochester, Byron, NW…)",
+      emailPlaceholder: "Correo electrónico (opcional)",
+      contactLabel: "Método de contacto preferido",
+      contactOptions: ["Mensaje de texto", "Llamada", "Correo"] as const,
+      timePlaceholder: "Mejor hora para llamarte (opcional)",
+      photoLabel: "Adjuntar fotos (opcional)",
+      photoSelected: "foto(s) seleccionada(s)",
+      photoNote: "Las fotos ayudan a Tony a entender el trabajo — también puedes enviárselas al 956-771-3338 después de enviar.",
+      btn: "Enviar Solicitud a Tony",
+      sending: "Enviando…",
+      successTitle: "¡Solicitud Enviada!",
+      successMsg: "Tony te contactará directamente. ¿Tienes fotos? Envíalas al 956-771-3338.",
+      successSub: "Normalmente responde el mismo día o al siguiente día hábil.",
+      textPhotoBtn: "Enviar Fotos a Tony",
+      errorMsg: "Algo salió mal — inténtalo de nuevo o escríbele a Tony al 956-771-3338.",
+      requiredNote: "* Campos requeridos",
     },
     whyChoose: {
       badge: "De Confianza entre Propietarios de Rochester",
@@ -292,62 +306,15 @@ async function submitLead(data: {
   preferredContact?: string;
   source: "Chat" | "Form" | "Text" | "Call";
   updatesOptIn?: boolean;
-}) {
-  try {
-    await fetch("/api/leads", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-  } catch {
-    // Silent — lead capture should never interrupt the user
-  }
+}): Promise<void> {
+  const res = await fetch("/api/leads", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error(`Lead submission failed: ${res.status}`);
 }
 
-const SERVICE_GROUPS = [
-  {
-    label: "Installations",
-    color: "bg-blue-50 border-blue-100",
-    labelColor: "text-blue-700",
-    items: [
-      { icon: "🔄", name: "Ceiling Fans" },
-      { icon: "💡", name: "Light Fixtures" },
-      { icon: "📺", name: "TV Mounting" },
-      { icon: "🔑", name: "Door Hardware" },
-    ],
-  },
-  {
-    label: "Repairs",
-    color: "bg-green-50 border-green-100",
-    labelColor: "text-green-700",
-    items: [
-      { icon: "🖼️", name: "Drywall Patches" },
-      { icon: "🚰", name: "Faucet Repairs" },
-      { icon: "🪵", name: "Flooring Touch-Ups" },
-      { icon: "🔧", name: "Minor Home Repairs" },
-    ],
-  },
-  {
-    label: "Home Help",
-    color: "bg-amber-50 border-amber-100",
-    labelColor: "text-amber-700",
-    items: [
-      { icon: "🪑", name: "Furniture Assembly" },
-      { icon: "📦", name: "Small Moving Help" },
-      { icon: "🗂️", name: "Shelving & Removal" },
-      { icon: "🧰", name: "Odd Jobs" },
-    ],
-  },
-];
-
-const WHY_POINTS = [
-  { icon: "⚡", title: "Fast Response Times", desc: "Tony responds quickly. Same-day or next-day visits available most days." },
-  { icon: "🏠", title: "Small Jobs Welcome", desc: "No job is too small. Every repair gets the same professional attention." },
-  { icon: "✅", title: "Clean & Respectful Work", desc: "Tony treats your home with care — clean, careful, and professional." },
-  { icon: "🤝", title: "Honest Communication", desc: "Clear pricing before any work begins. No surprises, ever." },
-  { icon: "📱", title: "Modern Scheduling", desc: "Call, text, or email — Tony works around your schedule." },
-  { icon: "📍", title: "Local Rochester Service", desc: "Rochester-based and focused on your community." },
-];
 
 
 
@@ -425,7 +392,7 @@ function Navbar() {
             📞 956-771-3338
           </a>
           <a
-            href="#services"
+            href="#request"
             className="bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-2 rounded-xl text-sm transition shadow-sm"
           >
             {t.requestService}
@@ -497,28 +464,6 @@ function ServiceVisitBanner() {
   );
 }
 
-function MaxBanner() {
-  const { lang } = useSiteLang();
-  const t = T[lang].maxBanner;
-  function openChat() {
-    const btn = document.querySelector<HTMLButtonElement>("[data-chat-trigger]");
-    if (btn) btn.click();
-  }
-  return (
-    <div className="bg-orange-500 px-4 py-3">
-      <div className="max-w-3xl mx-auto flex items-center gap-3">
-        <div className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center text-lg shrink-0">💬</div>
-        <div className="flex-1 min-w-0">
-          <p className="text-white font-bold text-sm leading-tight">{t.title}</p>
-          <p className="text-orange-100 text-xs leading-tight">{t.sub}</p>
-        </div>
-        <button onClick={openChat} className="shrink-0 bg-white text-orange-600 font-bold text-xs px-3.5 py-2 rounded-xl hover:bg-orange-50 transition">
-          {t.btn}
-        </button>
-      </div>
-    </div>
-  );
-}
 
 function HowItWorks() {
   const { lang } = useSiteLang();
@@ -668,50 +613,184 @@ function QuickRequest() {
   const [desc, setDesc] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [updates, setUpdates] = useState(false);
+  const [area, setArea] = useState("");
+  const [email, setEmail] = useState("");
+  const [contactPref, setContactPref] = useState("");
+  const [bestTime, setBestTime] = useState("");
+  const [photoNames, setPhotoNames] = useState<string[]>([]);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(false);
 
-  function handleSend() {
-    const nameTrim = name.trim();
-    const phoneTrim = phone.trim();
-    const descTrim = desc.trim();
-    submitLead({ name: nameTrim, phone: phoneTrim, service: descTrim, notes: descTrim, source: "Form", updatesOptIn: updates });
-    const parts = [`Request: ${descTrim}`];
-    if (nameTrim) parts.push(`Name: ${nameTrim}`);
-    if (phoneTrim) parts.push(`Phone: ${phoneTrim}`);
-    parts.push("Sent via FIX N GO website.");
-    const body = encodeURIComponent(parts.join("\n"));
-    window.location.href = `sms:+19567713338?body=${body}`;
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(false);
+    const noteParts: string[] = [];
+    if (area.trim()) noteParts.push(`Area: ${area.trim()}`);
+    if (bestTime.trim()) noteParts.push(`Best time: ${bestTime.trim()}`);
+    if (photoNames.length > 0) noteParts.push(`Photos pending: ${photoNames.join(", ")}`);
+    try {
+      await submitLead({
+        name: name.trim(),
+        phone: phone.trim(),
+        email: email.trim() || undefined,
+        service: desc.trim(),
+        notes: noteParts.join(" | ") || undefined,
+        preferredContact: contactPref || undefined,
+        source: "Form",
+      });
+      setSubmitted(true);
+    } catch {
+      setError(true);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const inputClass = "w-full px-4 py-3 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-900 bg-white";
+  const hasPhotos = photoNames.length > 0;
+
+  if (submitted) {
+    return (
+      <section id="request" className="py-16 px-4 bg-slate-50 border-t border-slate-100">
+        <div className="max-w-lg mx-auto text-center">
+          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5">
+            <span className="text-3xl">✅</span>
+          </div>
+          <h2 className="text-2xl font-black text-blue-900 mb-2">{t.successTitle}</h2>
+          <p className="text-slate-700 leading-relaxed mb-1">{t.successMsg}</p>
+          <p className="text-slate-400 text-sm">{t.successSub}</p>
+          {hasPhotos && (
+            <a
+              href="sms:+19567713338"
+              className="inline-flex items-center gap-2 mt-6 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl transition text-sm"
+            >
+              📷 {t.textPhotoBtn}
+            </a>
+          )}
+        </div>
+      </section>
+    );
   }
 
   return (
-    <section className="py-12 px-4 bg-slate-50 border-t border-slate-100">
+    <section id="request" className="py-16 px-4 bg-slate-50 border-t border-slate-100">
       <div className="max-w-lg mx-auto">
-        <div className="text-center mb-6">
+        <div className="text-center mb-8">
           <span className="text-green-600 font-bold text-xs uppercase tracking-widest">{t.badge}</span>
-          <h2 className="text-2xl font-black text-blue-900 mt-2">{t.title}</h2>
-          <p className="text-slate-500 text-sm mt-2">{t.sub}</p>
+          <h2 className="text-3xl font-black text-blue-900 mt-2">{t.title}</h2>
+          <p className="text-slate-500 text-sm mt-2 max-w-sm mx-auto leading-relaxed">{t.sub}</p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-          <textarea rows={3} placeholder={t.placeholder} value={desc} onChange={(e) => setDesc(e.target.value)} className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-900 resize-none" />
-          <div className="grid grid-cols-2 gap-3">
-            <input type="text" placeholder={t.namePlaceholder} value={name} onChange={(e) => setName(e.target.value)} className="px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-900" />
-            <input type="tel" placeholder={t.phonePlaceholder} value={phone} onChange={(e) => setPhone(e.target.value)} className="px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-900" />
-          </div>
-          <label className="flex items-start gap-2.5 cursor-pointer select-none">
+
+        <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          {/* What do you need help with */}
+          <textarea
+            rows={5}
+            required
+            placeholder={t.placeholder}
+            value={desc}
+            onChange={(e) => setDesc(e.target.value)}
+            className={`${inputClass} resize-none`}
+          />
+
+          {/* Name + Phone */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input
-              type="checkbox"
-              checked={updates}
-              onChange={(e) => setUpdates(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded accent-blue-900 shrink-0"
+              required
+              type="text"
+              placeholder={t.namePlaceholder}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className={inputClass}
             />
-            <span className="text-slate-500 text-xs leading-relaxed">{t.checkboxLabel}</span>
-          </label>
-          <p className="text-slate-400 text-xs">{t.photoNote}</p>
-          <button onClick={handleSend} disabled={!desc.trim() || !name.trim() || !phone.trim()} className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
-            {t.btn}
+            <input
+              required
+              type="tel"
+              placeholder={t.phonePlaceholder}
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+
+          {/* Area / neighborhood */}
+          <input
+            type="text"
+            placeholder={t.areaPlaceholder}
+            value={area}
+            onChange={(e) => setArea(e.target.value)}
+            className={inputClass}
+          />
+
+          {/* Email */}
+          <input
+            type="email"
+            placeholder={t.emailPlaceholder}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={inputClass}
+          />
+
+          {/* Preferred contact + best time */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <select
+              value={contactPref}
+              onChange={(e) => setContactPref(e.target.value)}
+              className={`${inputClass} ${contactPref ? "text-slate-800" : "text-slate-400"}`}
+            >
+              <option value="">{t.contactLabel}</option>
+              {t.contactOptions.map((o) => (
+                <option key={o} value={o} className="text-slate-800">{o}</option>
+              ))}
+            </select>
+            <input
+              type="text"
+              placeholder={t.timePlaceholder}
+              value={bestTime}
+              onChange={(e) => setBestTime(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+
+          {/* Photo attachment */}
+          <div className="space-y-1.5">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <div className="flex items-center gap-2.5 border border-dashed border-slate-300 hover:border-blue-400 rounded-xl px-4 py-3 text-sm transition w-full">
+                <span className="text-lg shrink-0">📷</span>
+                <span className={hasPhotos ? "text-blue-900 font-medium" : "text-slate-400"}>
+                  {hasPhotos ? `${photoNames.length} ${t.photoSelected}` : t.photoLabel}
+                </span>
+              </div>
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={(e) => setPhotoNames(Array.from(e.target.files ?? []).map((f) => f.name))}
+              />
+            </label>
+            <p className="text-slate-400 text-xs leading-relaxed px-1">{t.photoNote}</p>
+          </div>
+
+          {/* Error state */}
+          {error && (
+            <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+              {t.errorMsg}
+            </p>
+          )}
+
+          {/* Submit */}
+          <button
+            type="submit"
+            disabled={submitting || !desc.trim() || !name.trim() || !phone.trim()}
+            className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl text-sm transition"
+          >
+            {submitting ? t.sending : t.btn}
           </button>
-          <p className="text-center text-slate-400 text-xs">{t.footerNote}</p>
-        </div>
+
+          <p className="text-center text-slate-400 text-xs">{t.requiredNote}</p>
+        </form>
       </div>
     </section>
   );
@@ -898,531 +977,7 @@ function Footer() {
   );
 }
 
-type Lang = "en" | "es";
-type ChatMsg = { sender: "bot" | "user"; text: string };
-type ActionMsg = { type: "action"; smsHref: string; emailHref: string; lang?: Lang };
-type MsgItem = ChatMsg | ActionMsg;
 
-function isAfterHours(): boolean {
-  // Convert current time to America/Chicago (Central Time, handles DST automatically)
-  const now = new Date();
-  const chicagoStr = now.toLocaleString("en-US", { timeZone: "America/Chicago" });
-  const chicagoDate = new Date(chicagoStr);
-  const day = chicagoDate.getDay();   // 0 = Sunday … 6 = Saturday
-  const hour = chicagoDate.getHours(); // 0–23
-  const isWeekend = day === 0 || day === 6;
-  const isOutsideHours = hour < 8 || hour >= 17; // before 8 AM or at/after 5 PM
-  return isWeekend || isOutsideHours;
-}
-
-function detectSpanish(text: string): boolean {
-  const lower = text.toLowerCase();
-  const spanishChars = /[áéíóúüñ¿¡]/;
-  const spanishWords = /\b(hola|necesito|quiero|tengo|puedes|puede|ayuda|reparar|reparación|instalar|instalación|arreglar|casa|baño|cocina|pared|techo|piso|gracias|por favor|buenos|buenas|días|tardes|noches|sí|cómo|qué|cuándo|dónde|cuánto|mi|me|es|un|una|hay|esto|ese|esa|necesito|problema|roto|arreglo|favor|nombre|zona|área)\b/;
-  return spanishChars.test(text) || spanishWords.test(lower);
-}
-
-// ─── Smart extraction helpers ─────────────────────────────────────────────────
-const PHONE_RE = /\b(\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/g;
-
-function extractPhone(text: string): string {
-  const m = text.match(PHONE_RE);
-  return m ? m[0].replace(/\D/g, "").slice(-10) : "";
-}
-
-// Strips common "my name is …" / "soy …" prefixes then returns up to 2 name words,
-// stopping before prepositions or location words.
-function extractName(text: string, _lang: Lang): string {
-  let s = text.replace(PHONE_RE, "").trim();
-  // EN + ES intro phrases (strip regardless of detected lang — people mix)
-  s = s.replace(/^(hola\s+)?(soy|me llamo|mi nombre es|me dicen)\s+/i, "");
-  s = s.replace(/^(my name is|i'?m\s+(?!from\b|in\b|at\b|near\b|on\b)|i am|call me|it'?s|this is|they call me|name'?s?|hi[,\s]+i'?m|hey[,\s]+i'?m)\s*/i, "");
-  s = s.replace(/^[,;\s.]+|[,;\s.]+$/g, "").trim();
-  if (!s) return "";
-  // Collect name words; stop at prepositions or location indicators
-  const stopWord = /^(from|in|at|near|by|on|off|of|and|next|across|around|the|and|i'm|im|is)$/i;
-  const locationStart = /^(north|south|east|west|ne|nw|se|sw|northwest|northeast|southwest|southeast|downtown|rochester|mn|mayo|near|by)/i;
-  const words = s.split(/\s+/);
-  const nameWords: string[] = [];
-  for (const w of words) {
-    if (stopWord.test(w)) break;
-    if (nameWords.length > 0 && locationStart.test(w)) break;
-    nameWords.push(w);
-    if (nameWords.length >= 2) break;
-  }
-  // If the first "word" looks like a location itself, bail out
-  if (nameWords.length === 1 && locationStart.test(nameWords[0])) return "";
-  return nameWords.join(" ");
-}
-
-// Returns true when the entire message is just a greeting — no service in it.
-function isGreeting(text: string): boolean {
-  const t = text.trim().toLowerCase().replace(/[!¡?¿.,\s]+$/, "").replace(/^[¡¿]/, "");
-  const greetRe = /^(hi|hey|hello|hola|buenas|buenos|buen día|buen dia|buenos días|buenos dias|good morning|good afternoon|good evening|good day|yo|sup|howdy|hiya|heya|salut|alo|aló)(\s+(there|everyone|all|folks|guys|tony|max))?$/;
-  return greetRe.test(t);
-}
-
-// Returns true when the user's answer looks like just a neighbourhood / location
-// with no name — e.g. "SW Rochester", "near Costco", "55902"
-function looksLikeLocationOnly(text: string): boolean {
-  const clean = text.replace(PHONE_RE, "").replace(/^[,;\s.]+|[,;\s.]+$/g, "").trim();
-  if (!clean) return false;
-  const locationLeads = /^(north|south|east|west|ne|nw|se|sw|northwest|northeast|southwest|southeast|downtown|near|by|off|next to|across|around|in |on the|rochester|mn\b|\d{5})/i;
-  return locationLeads.test(clean) && clean.split(/\s+/).length <= 6;
-}
-
-// Returns true for one-word or very short acknowledgement messages.
-function isShortAck(text: string): boolean {
-  const t = text.trim().toLowerCase().replace(/[!?.,¡¿\s]+$/g, "");
-  if (t.length <= 3) return true;
-  const acks = /^(ok|okay|sure|yes|yeah|yep|yup|alright|great|got it|sounds good|thanks|thank you|sí|si|dale|bueno|claro|listo|perfecto|gracias|mhm|uh huh)$/;
-  return acks.test(t);
-}
-
-// Returns true when the customer is asking about price or cost.
-function isPricingQuestion(text: string): boolean {
-  return /\b(how much|price|cost|fee|charge|rate|estimate|quote|pricing|cuánto|cuanto|costo|precio|cobras?|cobran?|cuesta|vale)\b/i.test(text);
-}
-
-// Returns a smart clarifying question tailored to the service type.
-function getClarifyingQuestion(svc: string, lang: Lang): string {
-  const s = svc.toLowerCase();
-  if (lang === "en") {
-    if (/door|hinge|knob|lock/.test(s))      return "Is it sticking, not closing right, or something with the hardware?";
-    if (/fan|ceiling fan/.test(s))            return "Is it not spinning, making noise, or does it need installing?";
-    if (/faucet|sink|leak|drip|plumb/.test(s)) return "Is it dripping, leaking under the sink, or something else?";
-    if (/drywall|hole|patch|wall/.test(s))    return "Is it a small hole or a larger section that needs work?";
-    if (/tv|mount|hang/.test(s))              return "What size TV, and do you already have a mount?";
-    if (/floor|tile/.test(s))                 return "Is it a few tiles or a larger area?";
-    if (/light|fixture|switch/.test(s))       return "Is it not working, or does it need replacing entirely?";
-    if (/furniture|assembl/.test(s))          return "Something that came in a box, or does it need repair?";
-    return "Can you tell me a bit more about what's going on?";
-  } else {
-    if (/puerta|bisagra|cerradura|manija/.test(s)) return "¿Está atascada, no cierra bien, o es el picaporte?";
-    if (/ventilador|abanico/.test(s))              return "¿No funciona, hace ruido, o hay que instalarlo?";
-    if (/llave|grifo|fuga|gotera|plomería|plomeria/.test(s)) return "¿Está goteando, hay fuga bajo el lavabo, o algo distinto?";
-    if (/pared|drywall|hoyo|hueco/.test(s))        return "¿Es un hoyo pequeño o hay más área afectada?";
-    if (/televisión|television|tv|pantalla/.test(s)) return "¿De qué tamaño es y ya tienes el soporte?";
-    if (/piso|baldosa|azulejo/.test(s))            return "¿Son pocas piezas o un área mayor?";
-    if (/luz|foco|interruptor/.test(s))            return "¿No funciona o hay que reemplazarla?";
-    if (/mueble|closet/.test(s))                   return "¿Hay que armarlo o es una reparación?";
-    return "¿Puedes contarme un poco más sobre el problema?";
-  }
-}
-
-const REPLIES: Record<Lang, {
-  afterHoursNote: string;
-  greeting: string;
-  step0: (svc: string) => string;
-  step0Short: string;
-  step1: string;
-  step1Short: string;
-  step2: (name: string) => string;
-  step3ready: string;
-  stepDone: string;
-  askName: string;
-  pricingInfo: string;
-  actionSms: string;
-  actionEmail: string;
-  placeholder0: string;
-  placeholderN: string;
-}> = {
-  en: {
-    afterHoursNote: "Just a heads-up — Tony's office hours are Mon–Fri, 8 AM–5 PM Central. He still checks messages regularly and will get back to you as soon as he can.",
-    greeting: "Hi, I'm Max with FIX N GO.\n\nWhat can Tony help you with today?",
-    step0: (svc) => getClarifyingQuestion(svc, "en"),
-    step0Short: "Can you tell me a bit more about what's going on?",
-    step1: "Tony can take care of that. If you want him to follow up directly, drop your name and a good number to reach you.",
-    step1Short: "Sure — if you want Tony to call you back, just share your name and best number.",
-    step2: (name) => `Got it, ${name}. What part of Rochester are you in, and when's a good time to reach you?`,
-    step3ready: "Got it — I'll pass this along to Tony now. He'll reach out directly to confirm a time and go over the details.",
-    stepDone: "Tony will follow up soon. You can also text him directly at 956-771-3338.",
-    askName: "Got it — what name should Tony put on the request?",
-    pricingInfo: "The visit starts at $120. That covers travel, a full look at the job, and minor work when possible. If the repair is bigger, Tony goes over the cost with you before touching anything.",
-    actionSms: "💬 Text to Tony",
-    actionEmail: "✉️ Send by Email",
-    placeholder0: "Describe what you need...",
-    placeholderN: "Your answer...",
-  },
-  es: {
-    afterHoursNote: "Solo un aviso — el horario de Tony es lunes a viernes, 8 AM–5 PM hora central. Aun así revisa mensajes y te responde en cuanto pueda.",
-    greeting: "Hola, soy Max de FIX N GO.\n\n¿Con qué puede ayudarte Tony hoy?",
-    step0: (svc) => getClarifyingQuestion(svc, "es"),
-    step0Short: "¿Puedes contarme un poco más sobre el problema?",
-    step1: "Tony puede encargarse de eso. Si quieres que te contacte directo, deja tu nombre y el mejor número para llamarte.",
-    step1Short: "Claro — si quieres que Tony te llame, deja tu nombre y número.",
-    step2: (name) => `Perfecto, ${name}. ¿En qué parte de Rochester estás y cuándo es buen momento para llamarte?`,
-    step3ready: "Perfecto — le mando esto a Tony ahora. Él te contactará directamente para confirmar el horario y ver los detalles.",
-    stepDone: "Tony te contactará pronto. También puedes escribirle al 956-771-3338.",
-    askName: "Perfecto. ¿A qué nombre le pongo la solicitud a Tony?",
-    pricingInfo: "La visita comienza desde $120. Eso incluye el traslado, una revisión completa y arreglos menores cuando es posible. Si el trabajo es mayor, Tony te explica el costo antes de empezar.",
-    actionSms: "💬 Enviar texto a Tony",
-    actionEmail: "✉️ Enviar por correo",
-    placeholder0: "Describe lo que necesitas...",
-    placeholderN: "Tu respuesta...",
-  },
-};
-
-// ─── Voice input hook (Web Speech API) ───────────────────────────────────────
-function useSpeechInput(lang: Lang, onResult: (text: string) => void) {
-  const [listening, setListening] = useState(false);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const recRef = useRef<any>(null);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const RecAPI = typeof window !== "undefined" ? ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition) : null;
-  const supported = !!RecAPI;
-
-  function start() {
-    if (!RecAPI) return;
-    try { recRef.current?.abort(); } catch { /* ignore */ }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const rec: any = new RecAPI();
-    rec.lang = lang === "es" ? "es-US" : "en-US";
-    rec.interimResults = false;
-    rec.maxAlternatives = 1;
-    rec.continuous = false;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    rec.onresult = (e: any) => {
-      const transcript: string = e.results[0][0].transcript;
-      onResult(transcript);
-      setListening(false);
-    };
-    rec.onend = () => setListening(false);
-    rec.onerror = () => setListening(false);
-    recRef.current = rec;
-    try { rec.start(); setListening(true); } catch { setListening(false); }
-  }
-
-  function stop() {
-    try { recRef.current?.stop(); } catch { /* ignore */ }
-    setListening(false);
-  }
-
-  useEffect(() => {
-    if (recRef.current) recRef.current.lang = lang === "es" ? "es-US" : "en-US";
-  }, [lang]);
-
-  return { listening, start, stop, supported };
-}
-
-// ─── Voice output hook (SpeechSynthesis) ─────────────────────────────────────
-function useSpeechOutput() {
-  const [muted, setMuted] = useState(true); // opt-in: starts muted
-  const supported = typeof window !== "undefined" && "speechSynthesis" in window;
-
-  function speak(text: string, lang: Lang) {
-    if (!supported || muted) return;
-    window.speechSynthesis.cancel();
-    // Keep spoken text short — first sentence only
-    const short = text.split(/[.\n]/)[0]?.trim() ?? text;
-    const utt = new SpeechSynthesisUtterance(short.length > 120 ? short.slice(0, 120) + "…" : short);
-    utt.lang = lang === "es" ? "es-US" : "en-US";
-    utt.rate = 1.0;
-    utt.pitch = 1.0;
-    const voices = window.speechSynthesis.getVoices();
-    const target = lang === "es" ? "es" : "en";
-    const voice = voices.find(v => v.lang.startsWith(target) && v.localService)
-               || voices.find(v => v.lang.startsWith(target));
-    if (voice) utt.voice = voice;
-    window.speechSynthesis.speak(utt);
-  }
-
-  function cancel() { if (supported) window.speechSynthesis.cancel(); }
-
-  return { speak, cancel, muted, setMuted, supported };
-}
-
-// ─── SVG icons ────────────────────────────────────────────────────────────────
-function MicIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-      <line x1="12" y1="19" x2="12" y2="23"/>
-      <line x1="8" y1="23" x2="16" y2="23"/>
-    </svg>
-  );
-}
-function SpeakerIcon({ muted, className }: { muted: boolean; className?: string }) {
-  return muted ? (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-      <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
-    </svg>
-  ) : (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-    </svg>
-  );
-}
-
-function Chatbot() {
-  const { lang: siteLang } = useSiteLang();
-  const [open, setOpen] = useState(false);
-  const [lang, setLang] = useState<Lang>(siteLang);
-  const afterHours = isAfterHours();
-  const [messages, setMessages] = useState<MsgItem[]>(() => {
-    const initLang = siteLang;
-    return afterHours
-      ? [
-          { sender: "bot", text: REPLIES[initLang].afterHoursNote },
-          { sender: "bot", text: REPLIES[initLang].greeting },
-        ]
-      : [{ sender: "bot", text: REPLIES[initLang].greeting }];
-  });
-  const [input, setInput] = useState("");
-  const [step, setStep] = useState(0);
-  const [langLocked, setLangLocked] = useState(false);
-  const [lead, setLead] = useState({ service: "", name: "", phone: "", callbackTime: "" });
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  const speech = useSpeechOutput();
-  const mic = useSpeechInput(lang, (text) => {
-    setInput(text);
-  });
-
-  useEffect(() => {
-    if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-  }, [messages]);
-
-  // Close mic when chat closes
-  useEffect(() => { if (!open) mic.stop(); }, [open]);
-
-  function addMsg(msg: MsgItem) {
-    setMessages((prev) => [...prev, msg]);
-  }
-
-  function addBotMsg(text: string, spokenLang: Lang) {
-    addMsg({ sender: "bot", text });
-    speech.speak(text, spokenLang);
-  }
-
-  function handleSend() {
-    const text = input.trim();
-    if (!text) return;
-    mic.stop();
-    speech.cancel();
-    addMsg({ sender: "user", text });
-    setInput("");
-
-    // Detect language on first message; lock it so a later message can't flip it
-    const activeLang: Lang = !langLocked ? (detectSpanish(text) ? "es" : "en") : lang;
-    if (!langLocked) { setLang(activeLang); setLangLocked(true); }
-    const r = REPLIES[activeLang];
-
-    setTimeout(() => {
-      // Pricing question at any point — answer inline and don't advance the step
-      if (step <= 3 && isPricingQuestion(text)) {
-        addBotMsg(r.pricingInfo, activeLang);
-        return;
-      }
-
-      if (step === 0) {
-        if (isGreeting(text)) {
-          const greetBack = activeLang === "es"
-            ? "¡Hola! 👋 ¿Qué tipo de reparación necesitas?"
-            : "Hey! 👋 What can Tony help you with today?";
-          addBotMsg(greetBack, activeLang);
-          // Stay at step 0 — wait for the actual service description
-        } else {
-          // Service received — silently capture any contact info already in the message
-          const silentPhone = extractPhone(text);
-          const silentName = extractName(text, activeLang);
-          setLead(l => ({
-            ...l,
-            service: text,
-            name: silentName || l.name,
-            phone: silentPhone || l.phone,
-          }));
-          // Ask a smart clarifying question about the specific job type
-          addBotMsg(isShortAck(text) ? r.step0Short : r.step0(text), activeLang);
-          setStep(1);
-        }
-
-      } else if (step === 1) {
-        // Job discussion — user answered the clarifying question
-        // Silently capture any contact info they happened to share
-        const phone = extractPhone(text);
-        const name = extractName(text, activeLang);
-        setLead(l => ({
-          ...l,
-          name: name || l.name,
-          phone: phone || l.phone,
-        }));
-        // Acknowledge the job context, then casually invite contact info
-        addBotMsg(isShortAck(text) ? r.step1Short : r.step1, activeLang);
-        setStep(2);
-
-      } else if (step === 2) {
-        // Contact collection — extract name + phone from natural input
-        const phone = extractPhone(text);
-        const name = extractName(text, activeLang);
-
-        if (!name && !lead.name) {
-          // Got location or number only — ask for name specifically
-          setLead(l => ({ ...l, phone: phone || l.phone }));
-          addBotMsg(r.askName, activeLang);
-          // Stay at step 2
-        } else {
-          const finalName = name || lead.name;
-          const firstName = finalName.split(/\s+/)[0] || (activeLang === "es" ? "allí" : "there");
-          setLead(l => ({ ...l, name: finalName, phone: phone || l.phone }));
-          addBotMsg(r.step2(firstName), activeLang);
-          setStep(3);
-        }
-
-      } else if (step === 3) {
-        // Area + callback time received — submit lead, show $120 note, display action buttons
-        const updatedLead = { ...lead, callbackTime: text };
-        setLead(updatedLead);
-        submitLead({
-          name: updatedLead.name,
-          phone: updatedLead.phone,
-          service: updatedLead.service,
-          notes: `Area & Callback: ${text}`,
-          source: "Chat",
-        });
-        const smsBody = encodeURIComponent(
-          `FIX N GO Lead:\nService: ${updatedLead.service}\nName: ${updatedLead.name}\nPhone: ${updatedLead.phone}\nArea & Callback: ${text}\n\nSent via website assistant.`
-        );
-        const emailBody = encodeURIComponent(
-          `Hi Tony,\n\nNew request from the website assistant:\n\nService: ${updatedLead.service}\nName: ${updatedLead.name}\nPhone: ${updatedLead.phone}\nArea & Callback: ${text}\n\nPlease follow up!`
-        );
-        addBotMsg(r.step3ready, activeLang);
-        setTimeout(() => addMsg({
-          type: "action",
-          smsHref: `sms:+19567713338?body=${smsBody}`,
-          emailHref: `mailto:fixngotoday@gmail.com?subject=New%20Service%20Request%20-%20FIX%20N%20GO&body=${emailBody}`,
-          lang: activeLang,
-        }), 300);
-        setStep(4);
-
-      } else {
-        // After action buttons — wrap up
-        addBotMsg(r.stepDone, activeLang);
-      }
-    }, 600);
-  }
-
-  const r = REPLIES[lang];
-
-  return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
-      {!open && (
-        <div className="bg-orange-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow animate-bounce">
-          Questions? Chat with Max →
-        </div>
-      )}
-      <button
-        data-chat-trigger
-        onClick={() => setOpen((o) => !o)}
-        className="bg-orange-500 hover:bg-orange-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105 text-2xl"
-        title="Chat with Max"
-      >
-        {open ? "✕" : "💬"}
-      </button>
-
-      {open && (
-        <div className="bg-white w-[320px] md:w-[380px] h-[500px] rounded-2xl shadow-2xl flex flex-col border border-slate-200 absolute bottom-16 right-0 overflow-hidden">
-          {/* Header */}
-          <div className="bg-blue-900 text-white px-4 py-3.5 flex justify-between items-center shrink-0">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse" />
-              <div>
-                <div className="font-bold text-sm leading-none">Max — FIX N GO</div>
-                <div className="text-blue-200 text-xs mt-0.5">Rochester, MN · Service Coordinator</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              {/* Voice output toggle */}
-              {speech.supported && (
-                <button
-                  onClick={() => { speech.setMuted(m => !m); speech.cancel(); }}
-                  title={speech.muted ? "Unmute Max's voice" : "Mute Max's voice"}
-                  className="text-blue-300 hover:text-white transition p-1 rounded-lg hover:bg-white/10"
-                >
-                  <SpeakerIcon muted={speech.muted} className="w-4 h-4" />
-                </button>
-              )}
-              <button onClick={() => setOpen(false)} className="text-blue-200 hover:text-white text-lg transition leading-none ml-1">
-                ✕
-              </button>
-            </div>
-          </div>
-
-          {/* Messages */}
-          <div ref={scrollRef} className="flex-1 p-4 overflow-y-auto space-y-3 text-sm">
-            {messages.map((msg, i) => {
-              if ("type" in msg && msg.type === "action") {
-                const btnLang = (msg as ActionMsg).lang ?? "en";
-                const btnR = REPLIES[btnLang];
-                return (
-                  <div key={i} className="flex flex-col gap-2 pt-1">
-                    <a href={msg.smsHref} className="bg-green-600 hover:bg-green-700 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
-                      {btnR.actionSms}
-                    </a>
-                    <a href={msg.emailHref} className="bg-blue-900 hover:bg-blue-800 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
-                      {btnR.actionEmail}
-                    </a>
-                  </div>
-                );
-              }
-              const m = msg as ChatMsg;
-              return (
-                <div key={i} className={`flex ${m.sender === "user" ? "justify-end" : "items-start"}`}>
-                  <div className={`px-4 py-3 rounded-2xl max-w-[85%] leading-relaxed whitespace-pre-line ${
-                    m.sender === "user"
-                      ? "bg-blue-900 text-white rounded-br-sm"
-                      : "bg-slate-100 text-slate-800 rounded-bl-sm"
-                  }`}>
-                    {m.text}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Input area */}
-          <div className="p-3 border-t border-slate-100 flex gap-2 bg-slate-50 shrink-0">
-            <div className="flex-1 relative">
-              <input
-                type="text"
-                placeholder={mic.listening ? (lang === "es" ? "Escuchando…" : "Listening…") : (step === 0 ? r.placeholder0 : r.placeholderN)}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSend()}
-                className="w-full pl-3.5 pr-10 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 text-sm bg-white"
-              />
-              {mic.supported && (
-                <button
-                  onPointerDown={(e) => { e.preventDefault(); mic.listening ? mic.stop() : mic.start(); }}
-                  title={mic.listening ? "Stop listening" : "Speak to Max"}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center justify-center"
-                >
-                  {mic.listening ? (
-                    <span className="relative flex items-center justify-center w-6 h-6">
-                      <span className="absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-60 animate-ping" />
-                      <MicIcon className="relative w-4 h-4 text-red-500" />
-                    </span>
-                  ) : (
-                    <MicIcon className="w-4 h-4 text-slate-400 hover:text-blue-900 transition-colors" />
-                  )}
-                </button>
-              )}
-            </div>
-            <button
-              onClick={handleSend}
-              className="bg-blue-900 hover:bg-blue-800 text-white px-4 py-2.5 rounded-xl transition font-bold"
-            >
-              →
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 export default function App() {
   const [siteLang, setSiteLang] = useState<SiteLang>("en");
@@ -1432,7 +987,6 @@ export default function App() {
         <TopBar />
         <Navbar />
         <Hero />
-        <MaxBanner />
         <HowItWorks />
         <SmallJobsWelcome />
         <Services />
@@ -1441,7 +995,6 @@ export default function App() {
         <RecentProjects />
         <ServiceArea />
         <Footer />
-        <Chatbot />
       </div>
     </SiteLangCtx.Provider>
   );

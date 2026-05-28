@@ -1,0 +1,139 @@
+Remove the MAX AI chat assistant completely for now and refocus the website around a cleaner, smarter, and more reliable open request system.
+
+IMPORTANT:
+The current AI chat flow still feels:
+
+* too robotic
+* too scripted
+* too aggressive
+* inconsistent conversationally
+
+The priority now is:
+
+* simplicity
+* trust
+* fast communication
+* better lead capture
+* reliable customer intake
+
+GOAL:
+Replace the AI chat experience with a modern open request form that feels:
+
+* simple
+* conversational
+* mobile friendly
+* low pressure
+* local and human
+
+REMOVE:
+
+* floating AI conversation flow
+* scripted chatbot prompts
+* autoresponder behavior
+* repetitive office-hour messages
+* robotic intake questioning
+
+KEEP:
+
+* fast communication feel
+* modern UI
+* mobile-first design
+* CRM integration
+* Google Sheets automation
+
+NEW SECTION:
+Create a clean “Quick Request” contact section.
+
+HEADLINE IDEAS:
+
+* Tell Tony What You Need Help With
+* Quick Repair Request
+* Need Help Fast?
+* Describe Your Project
+
+MAIN LARGE OPEN TEXTBOX:
+Placeholder example:
+“Describe what you need help with… photos, details, measurements, or anything helpful.”
+
+IMPORTANT:
+The message box should feel open and natural — not like a support ticket.
+
+UNDER THE TEXTBOX:
+Add clean simple fields:
+
+REQUIRED:
+
+* Name
+* Phone Number
+
+RECOMMENDED:
+
+* Area / Neighborhood
+  Placeholder:
+  “SW Rochester, Byron, NW, etc.”
+
+OPTIONAL:
+
+* Email Address
+
+OPTIONAL:
+
+* Preferred Contact Method
+  Dropdown:
+* Text
+* Call
+* Email
+
+OPTIONAL:
+
+* Best Time to Reach You
+
+ADD:
+A simple photo upload option if possible.
+
+HELPER TEXT:
+“Photos help Tony understand the project faster.”
+
+VERY IMPORTANT:
+The form should feel:
+
+* fast
+* easy
+* non-intimidating
+* conversational
+* human
+
+NOT:
+
+* corporate
+* sales-heavy
+* complicated
+
+GOOGLE SHEETS CRM:
+Every request submitted from the form must automatically save into the existing CRM database.
+
+SAVE:
+
+* Date
+* Name
+* Phone
+* Email
+* Area
+* Preferred Contact Method
+* Message
+* Uploaded Photos (if available)
+* Source = Website Form
+
+IMPORTANT:
+Make sure the Google Sheets integration remains reliable and central.
+
+DESIGN STYLE:
+
+* clean
+* minimal
+* easy to scan
+* mobile optimized
+* modern local service vibe
+
+The final experience should feel like:
+A fast, trustworthy local handyman request page — not a chatbot experiment.
