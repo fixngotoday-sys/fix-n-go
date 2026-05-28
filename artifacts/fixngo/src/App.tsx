@@ -524,54 +524,48 @@ const PROJECTS = [
     title: "Ceiling Fan Installation",
     desc: "Old pull-chain fixture swapped for a modern remote-control ceiling fan. Done in under 2 hours.",
     tag: "Electrical",
-    before: { bg: "from-amber-100 to-orange-100", icon: "💡", label: "Old fixture" },
-    after: { bg: "from-blue-50 to-cyan-100", icon: "🔄", label: "New fan" },
-    accent: "border-amber-200",
+    before: { img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75", label: "Old fixture" },
+    after:  { img: "https://images.unsplash.com/photo-1616627561839-074385245ff6?w=400&q=75", label: "New fan" },
   },
   {
     id: "light_fixture",
     title: "Light Fixture Install",
     desc: "Builder-grade fixture replaced with a brushed nickel pendant light in the dining area.",
     tag: "Electrical",
-    before: { bg: "from-yellow-50 to-yellow-100", icon: "🔦", label: "Builder-grade" },
-    after: { bg: "from-blue-50 to-indigo-100", icon: "💡", label: "New pendant" },
-    accent: "border-yellow-200",
+    before: { img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=75", label: "Builder-grade" },
+    after:  { img: "https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=400&q=75", label: "New pendant" },
   },
   {
     id: "flooring",
     title: "Flooring Repair",
     desc: "Squeaky, lifting laminate planks re-secured and a cracked tile replaced in the entryway.",
     tag: "Flooring",
-    before: { bg: "from-orange-50 to-red-100", icon: "⚠️", label: "Loose planks" },
-    after: { bg: "from-green-50 to-emerald-100", icon: "🪵", label: "Solid & level" },
-    accent: "border-orange-200",
+    before: { img: "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=400&q=75", label: "Worn planks" },
+    after:  { img: "https://images.unsplash.com/photo-1515263487990-61b07816b324?w=400&q=75", label: "Solid & level" },
   },
   {
     id: "tv_mount",
     title: "TV Mounting",
     desc: "65\" TV wall-mounted on drywall with studs located, cables managed behind the wall.",
     tag: "Installation",
-    before: { bg: "from-slate-100 to-slate-200", icon: "📦", label: "On the stand" },
-    after: { bg: "from-blue-50 to-blue-100", icon: "📺", label: "Clean wall mount" },
-    accent: "border-slate-200",
+    before: { img: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&q=75", label: "On the stand" },
+    after:  { img: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=75", label: "Wall mounted" },
   },
   {
     id: "faucet",
     title: "Faucet Replacement",
     desc: "Leaking kitchen faucet removed and new pull-down sprayer installed. No mess, no drips.",
     tag: "Plumbing",
-    before: { bg: "from-red-50 to-rose-100", icon: "💧", label: "Dripping faucet" },
-    after: { bg: "from-teal-50 to-cyan-100", icon: "🚰", label: "New fixture" },
-    accent: "border-red-200",
+    before: { img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=75", label: "Old faucet" },
+    after:  { img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&q=75", label: "New fixture" },
   },
   {
     id: "drywall",
     title: "Drywall Patch",
     desc: "Door handle hole patched, textured, and primed to match the existing wall surface.",
     tag: "Drywall",
-    before: { bg: "from-stone-100 to-stone-200", icon: "🕳️", label: "Hole in wall" },
-    after: { bg: "from-slate-50 to-blue-50", icon: "🖼️", label: "Smooth finish" },
-    accent: "border-stone-200",
+    before: { img: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=75", label: "Wall damage" },
+    after:  { img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=75", label: "Smooth finish" },
   },
 ];
 
@@ -591,25 +585,31 @@ function RecentProjects() {
           {PROJECTS.map((p) => (
             <div
               key={p.id}
-              className={`bg-white rounded-2xl border ${p.accent} shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col`}
+              className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col"
             >
-              <div className="flex h-32 md:h-40 shrink-0">
-                <div className={`flex-1 bg-gradient-to-br ${p.before.bg} flex flex-col items-center justify-center gap-1 relative`}>
-                  <span className="text-3xl md:text-4xl">{p.before.icon}</span>
-                  <span className="text-[10px] md:text-xs font-semibold text-slate-500 px-1 text-center leading-tight">
-                    {p.before.label}
-                  </span>
-                  <span className="absolute top-2 left-2 bg-slate-700/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide">
+              <div className="flex h-36 md:h-44 shrink-0">
+                <div className="flex-1 relative overflow-hidden">
+                  <img
+                    src={p.before.img}
+                    alt={p.before.label}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-black/10" />
+                  <span className="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-[9px] font-bold px-2 py-1 text-center uppercase tracking-wide">
                     Before
                   </span>
                 </div>
                 <div className="w-px bg-slate-200 shrink-0" />
-                <div className={`flex-1 bg-gradient-to-br ${p.after.bg} flex flex-col items-center justify-center gap-1 relative`}>
-                  <span className="text-3xl md:text-4xl">{p.after.icon}</span>
-                  <span className="text-[10px] md:text-xs font-semibold text-slate-500 px-1 text-center leading-tight">
-                    {p.after.label}
-                  </span>
-                  <span className="absolute top-2 right-2 bg-green-600/85 text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide">
+                <div className="flex-1 relative overflow-hidden">
+                  <img
+                    src={p.after.img}
+                    alt={p.after.label}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-black/5" />
+                  <span className="absolute bottom-0 left-0 right-0 bg-green-600/80 text-white text-[9px] font-bold px-2 py-1 text-center uppercase tracking-wide">
                     After
                   </span>
                 </div>
