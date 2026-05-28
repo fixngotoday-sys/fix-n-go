@@ -834,52 +834,94 @@ function looksLikeLocationOnly(text: string): boolean {
   return locationLeads.test(clean) && clean.split(/\s+/).length <= 6;
 }
 
+// Returns true for one-word or very short acknowledgement messages.
+function isShortAck(text: string): boolean {
+  const t = text.trim().toLowerCase().replace(/[!?.,¡¿\s]+$/g, "");
+  if (t.length <= 3) return true;
+  const acks = /^(ok|okay|sure|yes|yeah|yep|yup|alright|great|got it|sounds good|thanks|thank you|sí|si|dale|bueno|claro|listo|perfecto|gracias|mhm|uh huh)$/;
+  return acks.test(t);
+}
+
+// Returns true when the customer is asking about price or cost.
+function isPricingQuestion(text: string): boolean {
+  return /\b(how much|price|cost|fee|charge|rate|estimate|quote|pricing|cuánto|cuanto|costo|precio|cobras?|cobran?|cuesta|vale)\b/i.test(text);
+}
+
+// Returns a smart clarifying question tailored to the service type.
+function getClarifyingQuestion(svc: string, lang: Lang): string {
+  const s = svc.toLowerCase();
+  if (lang === "en") {
+    if (/door|hinge|knob|lock/.test(s))      return "Is it sticking, not closing right, or something with the hardware?";
+    if (/fan|ceiling fan/.test(s))            return "Is it not spinning, making noise, or does it need installing?";
+    if (/faucet|sink|leak|drip|plumb/.test(s)) return "Is it dripping, leaking under the sink, or something else?";
+    if (/drywall|hole|patch|wall/.test(s))    return "Is it a small hole or a larger section that needs work?";
+    if (/tv|mount|hang/.test(s))              return "What size TV, and do you already have a mount?";
+    if (/floor|tile/.test(s))                 return "Is it a few tiles or a larger area?";
+    if (/light|fixture|switch/.test(s))       return "Is it not working, or does it need replacing entirely?";
+    if (/furniture|assembl/.test(s))          return "Something that came in a box, or does it need repair?";
+    return "Can you tell me a bit more about what's going on?";
+  } else {
+    if (/puerta|bisagra|cerradura|manija/.test(s)) return "¿Está atascada, no cierra bien, o es el picaporte?";
+    if (/ventilador|abanico/.test(s))              return "¿No funciona, hace ruido, o hay que instalarlo?";
+    if (/llave|grifo|fuga|gotera|plomería|plomeria/.test(s)) return "¿Está goteando, hay fuga bajo el lavabo, o algo distinto?";
+    if (/pared|drywall|hoyo|hueco/.test(s))        return "¿Es un hoyo pequeño o hay más área afectada?";
+    if (/televisión|television|tv|pantalla/.test(s)) return "¿De qué tamaño es y ya tienes el soporte?";
+    if (/piso|baldosa|azulejo/.test(s))            return "¿Son pocas piezas o un área mayor?";
+    if (/luz|foco|interruptor/.test(s))            return "¿No funciona o hay que reemplazarla?";
+    if (/mueble|closet/.test(s))                   return "¿Hay que armarlo o es una reparación?";
+    return "¿Puedes contarme un poco más sobre el problema?";
+  }
+}
+
 const REPLIES: Record<Lang, {
   afterHoursNote: string;
   greeting: string;
   step0: (svc: string) => string;
-  step1: (name: string) => string;
-  step2: () => string;
+  step0Short: string;
+  step1: string;
+  step1Short: string;
+  step2: (name: string) => string;
   step3ready: string;
   stepDone: string;
   askName: string;
+  pricingInfo: string;
   actionSms: string;
   actionEmail: string;
   placeholder0: string;
   placeholderN: string;
 }> = {
   en: {
-    afterHoursNote: "Hey — thanks for reaching out. We're outside normal hours right now (Mon–Fri, 8 AM–5 PM), but Tony checks messages and will follow up as soon as he can. Feel free to send your info or any photos anytime.",
+    afterHoursNote: "Hey — we're outside normal hours (Mon–Fri, 8 AM–5 PM) but Tony checks messages and will follow up as soon as he can.",
     greeting: "Hi, I'm Max with FIX N GO.\n\nWhat can Tony help you with today?",
-    step0: (_svc) =>
-      `Got it — Tony handles that kind of job. What's your name and the best number to reach you?`,
-    step1: (name) =>
-      `Thanks, ${name}. What part of Rochester are you in, and when's a good time for Tony to call?`,
-    step2: () =>
-      `One thing to mention: the on-site visit starts at $120. That covers the trip out, a full look at the job, and small fixes when possible. If it turns into a bigger repair, Tony walks you through the cost before starting anything.\n\nReady to send this over to Tony?`,
-    step3ready: "All set. How do you want to send it?",
+    step0: (svc) => getClarifyingQuestion(svc, "en"),
+    step0Short: "Can you tell me a bit more about what's going on?",
+    step1: "Tony can take care of that. If you want him to follow up directly, drop your name and a good number to reach you.",
+    step1Short: "Sure — if you want Tony to call you back, just share your name and best number.",
+    step2: (name) => `Got it, ${name}. What part of Rochester are you in, and when's a good time to reach you?`,
+    step3ready: "Quick note: the visit starts at $120 — covers the trip, evaluation, and small work when possible. If it's a bigger repair, Tony walks you through the cost before starting anything.",
     stepDone: "Tony will follow up soon. You can also text him directly at 956-771-3338.",
     askName: "Got it — what name should Tony put on the request?",
+    pricingInfo: "The visit starts at $120. That covers travel, a full look at the job, and minor work when possible. If the repair is bigger, Tony goes over the cost with you before touching anything.",
     actionSms: "💬 Text to Tony",
     actionEmail: "✉️ Send by Email",
-    placeholder0: "E.g.: Install a ceiling fan...",
+    placeholder0: "Describe what you need...",
     placeholderN: "Your answer...",
   },
   es: {
-    afterHoursNote: "Gracias por escribir. En este momento estamos fuera del horario normal (lunes a viernes, 8 AM–5 PM), pero Tony revisa los mensajes y te dará seguimiento lo antes posible. Puedes mandar tu info o fotos cuando quieras.",
+    afterHoursNote: "Estamos fuera del horario normal (lunes a viernes, 8 AM–5 PM) pero Tony revisa mensajes y te contacta lo antes posible.",
     greeting: "Hola, soy Max de FIX N GO.\n\n¿Con qué puede ayudarte Tony hoy?",
-    step0: (_svc) =>
-      `Entendido — Tony se encarga de ese tipo de trabajo. ¿Me das tu nombre y el mejor número para contactarte?`,
-    step1: (name) =>
-      `Gracias, ${name}. ¿En qué parte de Rochester estás y cuándo es buen momento para que Tony te llame?`,
-    step2: () =>
-      `Te comento: la visita a domicilio comienza desde $120. Eso incluye el traslado, una revisión completa y arreglos menores si es posible. Si el trabajo es mayor, Tony te explica el costo antes de empezar.\n\n¿Listo para enviarle todo a Tony?`,
-    step3ready: "Listo. ¿Cómo prefieres enviarlo?",
+    step0: (svc) => getClarifyingQuestion(svc, "es"),
+    step0Short: "¿Puedes contarme un poco más sobre el problema?",
+    step1: "Tony puede encargarse de eso. Si quieres que te contacte directo, deja tu nombre y el mejor número para llamarte.",
+    step1Short: "Claro — si quieres que Tony te llame, deja tu nombre y número.",
+    step2: (name) => `Perfecto, ${name}. ¿En qué parte de Rochester estás y cuándo es buen momento para llamarte?`,
+    step3ready: "Un dato: la visita comienza desde $120 — incluye el traslado, revisión y arreglos menores si es posible. Si es mayor, Tony te explica el costo antes de empezar.",
     stepDone: "Tony te contactará pronto. También puedes escribirle al 956-771-3338.",
     askName: "Perfecto. ¿A qué nombre le pongo la solicitud a Tony?",
+    pricingInfo: "La visita comienza desde $120. Eso incluye el traslado, una revisión completa y arreglos menores cuando es posible. Si el trabajo es mayor, Tony te explica el costo antes de empezar.",
     actionSms: "💬 Enviar texto a Tony",
     actionEmail: "✉️ Enviar por correo",
-    placeholder0: "Ej: Instalar un ventilador...",
+    placeholder0: "Describe lo que necesitas...",
     placeholderN: "Tu respuesta...",
   },
 };
@@ -1031,41 +1073,72 @@ function Chatbot() {
     const r = REPLIES[activeLang];
 
     setTimeout(() => {
+      // Pricing question at any point — answer inline and don't advance the step
+      if (step <= 3 && isPricingQuestion(text)) {
+        addBotMsg(r.pricingInfo, activeLang);
+        return;
+      }
+
       if (step === 0) {
         if (isGreeting(text)) {
-          // Pure greeting — respond warmly and wait for the actual service request
           const greetBack = activeLang === "es"
-            ? "¡Hola! 👋 ¿Qué tipo de reparación necesita Tony?"
+            ? "¡Hola! 👋 ¿Qué tipo de reparación necesitas?"
             : "Hey! 👋 What can Tony help you with today?";
           addBotMsg(greetBack, activeLang);
-          // Stay at step 0 — don't advance
+          // Stay at step 0 — wait for the actual service description
         } else {
-          setLead((l) => ({ ...l, service: text }));
+          // Service received — silently capture any contact info already in the message
+          const silentPhone = extractPhone(text);
+          const silentName = extractName(text, activeLang);
+          setLead(l => ({
+            ...l,
+            service: text,
+            name: silentName || l.name,
+            phone: silentPhone || l.phone,
+          }));
           const afterHoursPrefix = afterHours && activeLang === "es"
             ? REPLIES.es.afterHoursNote + "\n\n" : "";
-          addBotMsg(afterHoursPrefix + r.step0(text), activeLang);
+          // Ask a smart clarifying question about the specific job type
+          addBotMsg(afterHoursPrefix + (isShortAck(text) ? r.step0Short : r.step0(text)), activeLang);
           setStep(1);
         }
+
       } else if (step === 1) {
+        // Job discussion — user answered the clarifying question
+        // Silently capture any contact info they happened to share
+        const phone = extractPhone(text);
+        const name = extractName(text, activeLang);
+        setLead(l => ({
+          ...l,
+          name: name || l.name,
+          phone: phone || l.phone,
+        }));
+        // Acknowledge the job context, then casually invite contact info
+        addBotMsg(isShortAck(text) ? r.step1Short : r.step1, activeLang);
+        setStep(2);
+
+      } else if (step === 2) {
+        // Contact collection — extract name + phone from natural input
         const phone = extractPhone(text);
         const name = extractName(text, activeLang);
 
         if (!name && !lead.name) {
-          // User gave location/number only — no recognisable name yet
-          setLead((l) => ({ ...l, phone: phone || l.phone }));
+          // Got location or number only — ask for name specifically
+          setLead(l => ({ ...l, phone: phone || l.phone }));
           addBotMsg(r.askName, activeLang);
-          // Stay at step 1; next message will be the name
+          // Stay at step 2
         } else {
           const finalName = name || lead.name;
           const firstName = finalName.split(/\s+/)[0] || (activeLang === "es" ? "allí" : "there");
-          setLead((l) => ({ ...l, name: finalName, phone: phone || l.phone }));
-          addBotMsg(r.step1(firstName), activeLang);
-          setStep(2);
+          setLead(l => ({ ...l, name: finalName, phone: phone || l.phone }));
+          addBotMsg(r.step2(firstName), activeLang);
+          setStep(3);
         }
-      } else if (step === 2) {
+
+      } else if (step === 3) {
+        // Area + callback time received — submit lead, show $120 note, display action buttons
         const updatedLead = { ...lead, callbackTime: text };
         setLead(updatedLead);
-        addBotMsg(r.step2(), activeLang);
         submitLead({
           name: updatedLead.name,
           phone: updatedLead.phone,
@@ -1073,26 +1146,23 @@ function Chatbot() {
           notes: `Area & Callback: ${text}`,
           source: "Chat",
         });
-        setStep(3);
-      } else if (step === 3) {
         const smsBody = encodeURIComponent(
-          `FIX N GO Lead:\nService: ${lead.service}\nName: ${lead.name}\nPhone: ${lead.phone}\nArea & Callback: ${lead.callbackTime}\n\nSent via website assistant.`
+          `FIX N GO Lead:\nService: ${updatedLead.service}\nName: ${updatedLead.name}\nPhone: ${updatedLead.phone}\nArea & Callback: ${text}\n\nSent via website assistant.`
         );
         const emailBody = encodeURIComponent(
-          `Hi Tony,\n\nNew request from the website assistant:\n\nService: ${lead.service}\nName: ${lead.name}\nPhone: ${lead.phone}\nArea & Callback: ${lead.callbackTime}\n\nPlease follow up!`
+          `Hi Tony,\n\nNew request from the website assistant:\n\nService: ${updatedLead.service}\nName: ${updatedLead.name}\nPhone: ${updatedLead.phone}\nArea & Callback: ${text}\n\nPlease follow up!`
         );
         addBotMsg(r.step3ready, activeLang);
-        setTimeout(
-          () => addMsg({
-            type: "action",
-            smsHref: `sms:+19567713338?body=${smsBody}`,
-            emailHref: `mailto:fixngotoday@gmail.com?subject=New%20Service%20Request%20-%20FIX%20N%20GO&body=${emailBody}`,
-            lang: activeLang,
-          }),
-          200
-        );
+        setTimeout(() => addMsg({
+          type: "action",
+          smsHref: `sms:+19567713338?body=${smsBody}`,
+          emailHref: `mailto:fixngotoday@gmail.com?subject=New%20Service%20Request%20-%20FIX%20N%20GO&body=${emailBody}`,
+          lang: activeLang,
+        }), 300);
         setStep(4);
+
       } else {
+        // After action buttons — wrap up
         addBotMsg(r.stepDone, activeLang);
       }
     }, 600);
