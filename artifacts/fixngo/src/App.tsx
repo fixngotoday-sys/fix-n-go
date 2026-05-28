@@ -818,6 +818,13 @@ function extractName(text: string, _lang: Lang): string {
   return nameWords.join(" ");
 }
 
+// Returns true when the entire message is just a greeting — no service in it.
+function isGreeting(text: string): boolean {
+  const t = text.trim().toLowerCase().replace(/[!¡?¿.,\s]+$/, "").replace(/^[¡¿]/, "");
+  const greetRe = /^(hi|hey|hello|hola|buenas|buenos|buen día|buen dia|buenos días|buenos dias|good morning|good afternoon|good evening|good day|yo|sup|howdy|hiya|heya|salut|alo|aló)(\s+(there|everyone|all|folks|guys|tony|max))?$/;
+  return greetRe.test(t);
+}
+
 // Returns true when the user's answer looks like just a neighbourhood / location
 // with no name — e.g. "SW Rochester", "near Costco", "55902"
 function looksLikeLocationOnly(text: string): boolean {
@@ -985,6 +992,7 @@ function Chatbot() {
   );
   const [input, setInput] = useState("");
   const [step, setStep] = useState(0);
+  const [langLocked, setLangLocked] = useState(false);
   const [lead, setLead] = useState({ service: "", name: "", phone: "", callbackTime: "" });
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -1017,17 +1025,27 @@ function Chatbot() {
     addMsg({ sender: "user", text });
     setInput("");
 
-    const activeLang: Lang = step === 0 ? (detectSpanish(text) ? "es" : "en") : lang;
-    if (step === 0) setLang(activeLang);
+    // Detect language on first message; lock it so a later message can't flip it
+    const activeLang: Lang = !langLocked ? (detectSpanish(text) ? "es" : "en") : lang;
+    if (!langLocked) { setLang(activeLang); setLangLocked(true); }
     const r = REPLIES[activeLang];
 
     setTimeout(() => {
       if (step === 0) {
-        setLead((l) => ({ ...l, service: text }));
-        const afterHoursPrefix = afterHours && activeLang === "es"
-          ? REPLIES.es.afterHoursNote + "\n\n" : "";
-        addBotMsg(afterHoursPrefix + r.step0(text), activeLang);
-        setStep(1);
+        if (isGreeting(text)) {
+          // Pure greeting — respond warmly and wait for the actual service request
+          const greetBack = activeLang === "es"
+            ? "¡Hola! 👋 ¿Qué tipo de reparación necesita Tony?"
+            : "Hey! 👋 What can Tony help you with today?";
+          addBotMsg(greetBack, activeLang);
+          // Stay at step 0 — don't advance
+        } else {
+          setLead((l) => ({ ...l, service: text }));
+          const afterHoursPrefix = afterHours && activeLang === "es"
+            ? REPLIES.es.afterHoursNote + "\n\n" : "";
+          addBotMsg(afterHoursPrefix + r.step0(text), activeLang);
+          setStep(1);
+        }
       } else if (step === 1) {
         const phone = extractPhone(text);
         const name = extractName(text, activeLang);

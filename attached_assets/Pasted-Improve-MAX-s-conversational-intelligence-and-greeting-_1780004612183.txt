@@ -1,0 +1,149 @@
+Improve MAX’s conversational intelligence and greeting behavior so the chat feels natural, context-aware, and human — not like a scripted autoresponder.
+
+CURRENT PROBLEM:
+MAX incorrectly treats simple greetings like:
+
+* “hola”
+* “hello”
+* “hey”
+  as if the customer already requested a service.
+
+This creates awkward responses like:
+“Tony handles that type of work…”
+
+even though the user only said hello.
+
+GOAL:
+Add proper conversational intent detection.
+
+MAX should recognize:
+
+1. Greetings
+2. Service requests
+3. Questions
+4. Small talk
+5. Partial information
+6. Contact information
+7. Scheduling intent
+
+IMPORTANT:
+Do NOT immediately jump into lead intake mode.
+
+BETTER GREETING FLOW:
+
+If user says:
+
+* hola
+* hi
+* hello
+* hey
+* buenas
+
+MAX should respond naturally like:
+
+Spanish:
+“¡Hola! 👋 ¿En qué puede ayudarte Tony hoy?”
+
+or
+
+“Hola 👋 ¿Qué tipo de reparación necesitas?”
+
+English:
+“Hi 👋 What can Tony help you with today?”
+
+or
+
+“Hey there — what kind of repair are you needing help with?”
+
+IMPORTANT:
+The assistant should FIRST understand the request before asking for contact information.
+
+BAD FLOW:
+User:
+“hola”
+MAX:
+“Give me your name and phone number.”
+
+GOOD FLOW:
+User:
+“hola”
+MAX:
+“¡Hola! 👋 ¿Qué tipo de trabajo necesitas?”
+
+User:
+“door repair”
+MAX:
+“Got it — is the door sticking, damaged, or not closing properly?”
+
+THEN later:
+“If you want, send your phone number or area and Tony can follow up faster.”
+
+IMPORTANT:
+The conversation should feel:
+
+* relaxed
+* local
+* conversational
+* helpful
+* intelligent
+* natural
+
+NOT:
+
+* scripted
+* robotic
+* aggressive lead capture
+* corporate support bot
+
+ADD CONTEXT MEMORY:
+MAX should remember prior conversation messages and respond accordingly.
+
+EXAMPLE:
+If the user already mentioned:
+
+* service type
+  MAX should not ask again.
+
+If the user already gave:
+
+* area
+  MAX should not ask again.
+
+SMART NAME EXTRACTION:
+Correctly extract names from natural phrases.
+
+Examples:
+“My name is Tony”
+→ Name = Tony
+
+“I’m John”
+→ Name = John
+
+“Soy Carlos”
+→ Name = Carlos
+
+DO NOT accidentally use:
+
+* “My”
+* “Soy”
+* “I’m”
+  as names.
+
+PARTIAL ANSWER HANDLING:
+If user says:
+“SW Rochester”
+
+MAX should understand that is probably an area, NOT a name.
+
+Response example:
+“Perfect — what name should Tony put on the request?”
+
+IMPORTANT:
+MAX should behave more like:
+
+* texting with a helpful local assistant
+  and less like:
+* filling out a support ticket form.
+
+The goal is:
+Make customers feel comfortable, understood, and naturally guided through the conversation.
