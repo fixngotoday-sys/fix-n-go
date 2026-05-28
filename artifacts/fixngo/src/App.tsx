@@ -87,7 +87,7 @@ const T = {
       ],
     },
     quickRequest: {
-      badge: "No Account Needed",
+      badge: "Fast Local Response · Small Jobs Welcome",
       title: "Tell Tony What You Need Help With",
       sub: "Describe your project and Tony will follow up directly — usually same or next day.",
       placeholder: "Describe what you need help with… a few details or measurements go a long way.",
@@ -229,7 +229,7 @@ const T = {
       ],
     },
     quickRequest: {
-      badge: "Sin Registro Necesario",
+      badge: "Respuesta Local Rápida · Trabajos Pequeños Bienvenidos",
       title: "Dile a Tony Con Qué Necesitas Ayuda",
       sub: "Describe tu proyecto y Tony te responde directamente — normalmente el mismo día o al siguiente.",
       placeholder: "Describe con qué necesitas ayuda… unos detalles o medidas ayudan mucho.",
@@ -407,28 +407,25 @@ function Hero() {
   const { lang } = useSiteLang();
   const t = T[lang].hero;
   return (
-    <section className="bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white py-12 px-4 text-center">
-      <div className="max-w-3xl mx-auto">
-        <div className="flex justify-center mb-4">
-          <BrandIcon size={56} />
-        </div>
-        <span className="inline-block bg-green-600 text-white font-bold py-1 px-4 rounded-full text-xs uppercase tracking-widest mb-4">
+    <section className="bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white py-8 px-4 text-center">
+      <div className="max-w-2xl mx-auto">
+        <span className="inline-block bg-green-600 text-white font-bold py-1 px-4 rounded-full text-xs uppercase tracking-widest mb-3">
           {t.badge}
         </span>
         <h1 className="text-4xl md:text-5xl font-black leading-tight mb-3 tracking-tight">
           {t.h1a}<br />
           <span className="text-green-400">{t.h1b}</span>
         </h1>
-        <p className="text-blue-200 text-base max-w-xl mx-auto mb-6 leading-relaxed">{t.sub}</p>
-        <div className="flex flex-col sm:flex-row justify-center items-stretch gap-3 max-w-sm sm:max-w-none mx-auto">
-          <a href="tel:9567713338" className="bg-green-500 hover:bg-green-600 text-white font-bold text-base px-7 py-3.5 rounded-2xl transition shadow-lg flex items-center justify-center gap-2">
+        <p className="text-blue-200 text-sm max-w-lg mx-auto mb-5 leading-relaxed">{t.sub}</p>
+        <div className="flex flex-col sm:flex-row justify-center items-stretch gap-3 max-w-xs sm:max-w-none mx-auto">
+          <a href="tel:9567713338" className="bg-green-500 hover:bg-green-600 text-white font-bold text-base px-7 py-3 rounded-2xl transition shadow-lg flex items-center justify-center gap-2">
             {t.callBtn}
           </a>
-          <a href="sms:+19567713338" className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-base px-7 py-3.5 rounded-2xl transition flex items-center justify-center gap-2">
+          <a href="sms:+19567713338" className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-base px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2">
             {t.textBtn}
           </a>
         </div>
-        <p className="text-blue-300 text-sm mt-4">{t.tagline}</p>
+        <p className="text-blue-300 text-xs mt-3">{t.tagline}</p>
       </div>
     </section>
   );
@@ -653,7 +650,7 @@ function QuickRequest() {
 
   if (submitted) {
     return (
-      <section id="request" className="py-16 px-4 bg-slate-50 border-t border-slate-100">
+      <section id="request" className="py-12 px-4 bg-white">
         <div className="max-w-lg mx-auto text-center">
           <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5">
             <span className="text-3xl">✅</span>
@@ -675,12 +672,12 @@ function QuickRequest() {
   }
 
   return (
-    <section id="request" className="py-16 px-4 bg-slate-50 border-t border-slate-100">
+    <section id="request" className="py-10 px-4 bg-white border-b border-slate-100">
       <div className="max-w-lg mx-auto">
-        <div className="text-center mb-8">
+        <div className="text-center mb-6">
           <span className="text-green-600 font-bold text-xs uppercase tracking-widest">{t.badge}</span>
-          <h2 className="text-3xl font-black text-blue-900 mt-2">{t.title}</h2>
-          <p className="text-slate-500 text-sm mt-2 max-w-sm mx-auto leading-relaxed">{t.sub}</p>
+          <h2 className="text-2xl font-black text-blue-900 mt-2">{t.title}</h2>
+          <p className="text-slate-500 text-sm mt-1.5 max-w-sm mx-auto leading-relaxed">{t.sub}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
@@ -987,10 +984,10 @@ export default function App() {
         <TopBar />
         <Navbar />
         <Hero />
+        <QuickRequest />
         <HowItWorks />
         <SmallJobsWelcome />
         <Services />
-        <QuickRequest />
         <WhyChoose />
         <RecentProjects />
         <ServiceArea />
