@@ -192,6 +192,30 @@ function ServiceVisitBanner() {
   );
 }
 
+function MaxBanner() {
+  function openChat() {
+    const btn = document.querySelector<HTMLButtonElement>("[data-chat-trigger]");
+    if (btn) btn.click();
+  }
+  return (
+    <div className="bg-orange-500 px-4 py-3">
+      <div className="max-w-3xl mx-auto flex items-center gap-3">
+        <div className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center text-lg shrink-0">💬</div>
+        <div className="flex-1 min-w-0">
+          <p className="text-white font-bold text-sm leading-tight">Chat with Max</p>
+          <p className="text-orange-100 text-xs leading-tight">Questions? Max can help you get started — fast.</p>
+        </div>
+        <button
+          onClick={openChat}
+          className="shrink-0 bg-white text-orange-600 font-bold text-xs px-3.5 py-2 rounded-xl hover:bg-orange-50 transition"
+        >
+          Start Chat →
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function HowItWorks() {
   const steps = [
     {
@@ -840,13 +864,14 @@ function Chatbot() {
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {!open && (
-        <div className="bg-blue-900 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow animate-bounce">
+        <div className="bg-orange-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow animate-bounce">
           Questions? Chat with Max →
         </div>
       )}
       <button
+        data-chat-trigger
         onClick={() => setOpen((o) => !o)}
-        className="bg-green-600 hover:bg-green-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105 text-2xl"
+        className="bg-orange-500 hover:bg-orange-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105 text-2xl"
         title="Chat with Max"
       >
         {open ? "✕" : "💬"}
@@ -934,6 +959,7 @@ export default function App() {
       <TopBar />
       <Navbar />
       <Hero />
+      <MaxBanner />
       <HowItWorks />
       <SmallJobsWelcome />
       <Services />
