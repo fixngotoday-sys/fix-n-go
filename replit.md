@@ -78,7 +78,7 @@ Common services:
 ## User preferences
 
 - Phone: 956-771-3338
-- Email: allmedia2@gmail.com
+- Email: fixngotoday@gmail.com
 - Contact: Tony
 - Location: Rochester, MN
 - Tone: calm, trustworthy, local, professional, human — never corporate

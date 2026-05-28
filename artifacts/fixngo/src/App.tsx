@@ -742,10 +742,10 @@ function Footer() {
             📞 956-771-3338
           </a>
           <a
-            href="mailto:allmedia2@gmail.com"
+            href="mailto:fixngotoday@gmail.com"
             className="bg-white/10 hover:bg-white/15 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base border border-white/10"
           >
-            ✉️ allmedia2@gmail.com
+            ✉️ fixngotoday@gmail.com
           </a>
         </div>
         <p className="text-sm text-slate-400 pt-2">
@@ -909,7 +909,7 @@ function Chatbot() {
             addMsg({
               type: "action",
               smsHref: `sms:+19567713338?body=${smsBody}`,
-              emailHref: `mailto:allmedia2@gmail.com?subject=New%20Service%20Request%20-%20FIX%20N%20GO&body=${emailBody}`,
+              emailHref: `mailto:fixngotoday@gmail.com?subject=New%20Service%20Request%20-%20FIX%20N%20GO&body=${emailBody}`,
               lang: activeLang,
             }),
           200
