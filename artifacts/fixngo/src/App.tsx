@@ -3,8 +3,8 @@ import { useState, useRef, useEffect } from "react";
 const SERVICE_GROUPS = [
   {
     label: "Installations",
-    color: "bg-blue-50 border-blue-100",
-    labelColor: "text-blue-700",
+    color: "bg-zinc-50 border-zinc-100",
+    labelColor: "text-zinc-700",
     items: [
       { icon: "🔄", name: "Ceiling Fans" },
       { icon: "💡", name: "Light Fixtures" },
@@ -14,8 +14,8 @@ const SERVICE_GROUPS = [
   },
   {
     label: "Repairs",
-    color: "bg-green-50 border-green-100",
-    labelColor: "text-green-700",
+    color: "bg-red-50 border-green-100",
+    labelColor: "text-red-700",
     items: [
       { icon: "🖼️", name: "Drywall Patches" },
       { icon: "🚰", name: "Faucet Repairs" },
@@ -50,7 +50,7 @@ const WHY_POINTS = [
 function BrandIcon({ size = 32 }: { size?: number }) {
   return (
     <div
-      className="bg-blue-900 rounded-xl flex items-center justify-center shrink-0"
+      className="bg-zinc-900 rounded-xl flex items-center justify-center shrink-0"
       style={{ width: size, height: size }}
     >
       <svg
@@ -72,12 +72,12 @@ function BrandIcon({ size = 32 }: { size?: number }) {
 
 function TopBar() {
   return (
-    <div className="bg-blue-950 text-white py-1.5 px-4 text-xs">
+    <div className="bg-zinc-950 text-white py-1.5 px-4 text-xs">
       <div className="max-w-6xl mx-auto flex justify-between items-center gap-2">
-        <span className="text-blue-300">📍 Rochester, MN · Local Handyman Service</span>
+        <span className="text-zinc-400">📍 Rochester, MN · Local Handyman Service</span>
         <div className="flex items-center gap-3">
-          <span className="text-blue-400 hidden sm:inline">Mon–Fri 8:00 AM – 5:00 PM · Weekend appts limited</span>
-          <a href="tel:9567713338" className="text-green-400 font-semibold hover:text-green-300 transition">956-771-3338</a>
+          <span className="text-zinc-400 hidden sm:inline">Mon–Fri 8:00 AM – 5:00 PM · Weekend appts limited</span>
+          <a href="tel:9567713338" className="text-red-400 font-semibold hover:text-red-300 transition">956-771-3338</a>
         </div>
       </div>
     </div>
@@ -90,20 +90,20 @@ function Navbar() {
       <div className="max-w-6xl mx-auto px-4 py-2 flex justify-between items-center">
         <div className="flex items-center gap-2">
           <BrandIcon size={34} />
-          <span className="text-2xl font-black text-blue-900 tracking-tighter">
-            FIX<span className="bg-green-500 text-white px-1.5 py-0.5 rounded mx-1 text-xl font-bold">N</span>GO
+          <span className="text-2xl font-black text-zinc-900 tracking-tighter">
+            FIX<span className="bg-red-600 text-white px-1.5 py-0.5 rounded mx-1 text-xl font-bold">N</span>GO
           </span>
         </div>
         <div className="flex items-center gap-3">
           <a
             href="tel:9567713338"
-            className="text-blue-900 font-bold hidden md:flex items-center gap-1.5 hover:text-blue-700 transition text-sm"
+            className="text-zinc-900 font-bold hidden md:flex items-center gap-1.5 hover:text-zinc-700 transition text-sm"
           >
             📞 956-771-3338
           </a>
           <a
             href="#services"
-            className="bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-2 rounded-xl text-sm transition shadow-sm"
+            className="bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2 rounded-xl text-sm transition shadow-sm"
           >
             Request Service
           </a>
@@ -115,26 +115,26 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section className="bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white py-12 px-4 text-center">
+    <section className="bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 text-white py-12 px-4 text-center">
       <div className="max-w-3xl mx-auto">
         <div className="flex justify-center mb-4">
           <BrandIcon size={56} />
         </div>
-        <span className="inline-block bg-green-600 text-white font-bold py-1 px-4 rounded-full text-xs uppercase tracking-widest mb-4">
+        <span className="inline-block bg-red-600 text-white font-bold py-1 px-4 rounded-full text-xs uppercase tracking-widest mb-4">
           Local Handyman Services · Rochester, MN
         </span>
         <h1 className="text-4xl md:text-5xl font-black leading-tight mb-3 tracking-tight">
           Small Home Repairs<br />
-          <span className="text-green-400">Done Right in Rochester</span>
+          <span className="text-red-400">Done Right in Rochester</span>
         </h1>
-        <p className="text-blue-200 text-base max-w-xl mx-auto mb-6 leading-relaxed">
+        <p className="text-zinc-300 text-base max-w-xl mx-auto mb-6 leading-relaxed">
           Tony handles the repairs Rochester homeowners need — professionally, cleanly, and with clear communication every step of the way.
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center items-stretch gap-3 max-w-sm sm:max-w-none mx-auto">
           <a
             href="tel:9567713338"
-            className="bg-green-500 hover:bg-green-600 text-white font-bold text-base px-7 py-3.5 rounded-2xl transition shadow-lg flex items-center justify-center gap-2"
+            className="bg-red-600 hover:bg-red-600 text-white font-bold text-base px-7 py-3.5 rounded-2xl transition shadow-lg flex items-center justify-center gap-2"
           >
             📞 Call Tony
           </a>
@@ -146,7 +146,7 @@ function Hero() {
           </a>
         </div>
 
-        <p className="text-blue-300 text-sm mt-4">
+        <p className="text-zinc-400 text-sm mt-4">
           Fast response · Clear pricing · Local Rochester service
         </p>
       </div>
@@ -156,31 +156,31 @@ function Hero() {
 
 function ServiceVisitBanner() {
   return (
-    <section className="bg-blue-50 border-y border-blue-100 py-8 px-4">
+    <section className="bg-zinc-50 border-y border-zinc-100 py-8 px-4">
       <div className="max-w-3xl mx-auto">
-        <div className="bg-white rounded-2xl border-2 border-blue-900 p-6 md:p-8 shadow-sm">
+        <div className="bg-white rounded-2xl border-2 border-zinc-900 p-6 md:p-8 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center gap-6">
             <div className="shrink-0 text-center">
-              <div className="text-5xl font-black text-blue-900">$120</div>
-              <div className="text-xs font-bold text-blue-700 uppercase tracking-wide mt-1">Service Visit</div>
+              <div className="text-5xl font-black text-zinc-900">$120</div>
+              <div className="text-xs font-bold text-zinc-700 uppercase tracking-wide mt-1">Service Visit</div>
             </div>
-            <div className="border-t md:border-t-0 md:border-l border-blue-100 pt-4 md:pt-0 md:pl-6">
-              <h3 className="text-lg font-black text-blue-900 mb-3">How the service visit works</h3>
+            <div className="border-t md:border-t-0 md:border-l border-zinc-100 pt-4 md:pt-0 md:pl-6">
+              <h3 className="text-lg font-black text-zinc-900 mb-3">How the service visit works</h3>
               <ul className="space-y-2 text-slate-700 text-sm font-medium">
                 <li className="flex items-start gap-2.5">
-                  <span className="text-green-600 mt-0.5 shrink-0">✅</span>
+                  <span className="text-red-600 mt-0.5 shrink-0">✅</span>
                   <span>Tony comes to your home, evaluates the job, and discusses options with you</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="text-green-600 mt-0.5 shrink-0">✅</span>
+                  <span className="text-red-600 mt-0.5 shrink-0">✅</span>
                   <span>Covers travel, troubleshooting, and minor repair work during the visit</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="text-green-600 mt-0.5 shrink-0">✅</span>
+                  <span className="text-red-600 mt-0.5 shrink-0">✅</span>
                   <span>If you approve the repair, this fee may be applied toward your total</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="text-blue-600 mt-0.5 shrink-0">ℹ️</span>
+                  <span className="text-zinc-600 mt-0.5 shrink-0">ℹ️</span>
                   <span>Materials are not included — Tony can pick them up for you or you can provide them</span>
                 </li>
               </ul>
@@ -224,8 +224,8 @@ function HowItWorks() {
     <section className="py-16 px-4 bg-white border-t border-slate-100">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Simple &amp; Transparent</span>
-          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">How It Works</h2>
+          <span className="text-red-600 font-bold text-xs uppercase tracking-widest">Simple &amp; Transparent</span>
+          <h2 className="text-3xl md:text-4xl font-black text-zinc-900 mt-2">How It Works</h2>
           <p className="text-slate-500 mt-3 max-w-md mx-auto text-sm leading-relaxed">
             Getting a repair done shouldn't be complicated. Here's what to expect when you work with Tony.
           </p>
@@ -233,26 +233,26 @@ function HowItWorks() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {steps.map((s) => (
-            <div key={s.num} className="flex gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 hover:border-blue-200 transition">
+            <div key={s.num} className="flex gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 hover:border-zinc-200 transition">
               <div className="shrink-0 flex flex-col items-center gap-1 pt-0.5">
-                <div className="w-9 h-9 bg-blue-900 text-white rounded-full flex items-center justify-center font-black text-sm">
+                <div className="w-9 h-9 bg-zinc-900 text-white rounded-full flex items-center justify-center font-black text-sm">
                   {s.num}
                 </div>
                 <span className="text-2xl">{s.icon}</span>
               </div>
               <div>
-                <h3 className="font-bold text-blue-900 text-base leading-snug mb-1.5">{s.title}</h3>
+                <h3 className="font-bold text-zinc-900 text-base leading-snug mb-1.5">{s.title}</h3>
                 <p className="text-slate-500 text-sm leading-relaxed">{s.desc}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-8 bg-green-50 border border-green-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-4">
+        <div className="mt-8 bg-red-50 border border-red-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-4">
           <span className="text-3xl shrink-0">💡</span>
           <p className="text-slate-700 text-sm leading-relaxed">
-            <strong className="text-green-800">Pro tip:</strong> A quick photo or video of the issue helps Tony understand the job before he arrives — and often speeds up scheduling. You can text photos directly to{" "}
-            <a href="sms:+19567713338" className="text-green-700 font-bold underline underline-offset-2">
+            <strong className="text-red-800">Pro tip:</strong> A quick photo or video of the issue helps Tony understand the job before he arrives — and often speeds up scheduling. You can text photos directly to{" "}
+            <a href="sms:+19567713338" className="text-red-700 font-bold underline underline-offset-2">
               956-771-3338
             </a>.
           </p>
@@ -277,24 +277,24 @@ function SmallJobsWelcome() {
   ];
 
   return (
-    <section className="py-10 px-4 bg-blue-50 border-t border-blue-100">
+    <section className="py-10 px-4 bg-zinc-50 border-t border-zinc-100">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-6">
-          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Rochester, MN · Fast Local Service</span>
-          <h2 className="text-3xl font-black text-blue-900 mt-2">Small Jobs Welcome</h2>
+          <span className="text-red-600 font-bold text-xs uppercase tracking-widest">Rochester, MN · Fast Local Service</span>
+          <h2 className="text-3xl font-black text-zinc-900 mt-2">Small Jobs Welcome</h2>
           <p className="text-slate-500 mt-2 text-sm">
             Most handymen skip the small stuff. Tony doesn't.
           </p>
         </div>
 
         {/* Honey-Do highlight row */}
-        <div className="flex items-center gap-3 bg-blue-900 text-white rounded-xl px-4 py-3 mb-3">
+        <div className="flex items-center gap-3 bg-zinc-900 text-white rounded-xl px-4 py-3 mb-3">
           <span className="text-xl shrink-0">📋</span>
           <div className="flex-1 min-w-0">
             <span className="font-bold text-sm">Honey-Do List Help</span>
-            <span className="text-blue-300 text-xs ml-2">— multiple tasks, one visit</span>
+            <span className="text-zinc-400 text-xs ml-2">— multiple tasks, one visit</span>
           </div>
-          <span className="shrink-0 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Popular</span>
+          <span className="shrink-0 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Popular</span>
         </div>
 
         {/* Compact 2-column job list */}
@@ -302,10 +302,10 @@ function SmallJobsWelcome() {
           {jobs.map((j) => (
             <div
               key={j.label}
-              className="bg-white border border-blue-100 rounded-xl px-3 py-2.5 flex items-center gap-2.5 hover:border-blue-300 hover:shadow-sm transition"
+              className="bg-white border border-zinc-100 rounded-xl px-3 py-2.5 flex items-center gap-2.5 hover:border-zinc-300 hover:shadow-sm transition"
             >
               <span className="text-base shrink-0">{j.icon}</span>
-              <span className="text-sm font-semibold text-blue-900 leading-tight">{j.label}</span>
+              <span className="text-sm font-semibold text-zinc-900 leading-tight">{j.label}</span>
             </div>
           ))}
         </div>
@@ -313,13 +313,13 @@ function SmallJobsWelcome() {
         <div className="mt-5 flex flex-col sm:flex-row gap-2.5 justify-center">
           <a
             href="tel:9567713338"
-            className="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow"
+            className="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow"
           >
             📞 Call Tony
           </a>
           <a
             href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20small%20repair%20I%20need%20help%20with."
-            className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm"
+            className="bg-zinc-900 hover:bg-zinc-800 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm"
           >
             💬 Send a Text
           </a>
@@ -335,28 +335,28 @@ function Services() {
     <section id="services" className="py-12 px-4 bg-white">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
-          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Serving Rochester Homeowners</span>
-          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">Small Home Repairs in Rochester</h2>
+          <span className="text-red-600 font-bold text-xs uppercase tracking-widest">Serving Rochester Homeowners</span>
+          <h2 className="text-3xl md:text-4xl font-black text-zinc-900 mt-2">Small Home Repairs in Rochester</h2>
           <p className="text-slate-500 mt-2 max-w-lg mx-auto text-sm">
-            All services start with a <strong className="text-blue-900">$120 on-site visit</strong> — covers travel, evaluation, and minor work when possible.
+            All services start with a <strong className="text-zinc-900">$120 on-site visit</strong> — covers travel, evaluation, and minor work when possible.
           </p>
         </div>
 
         {/* Honey-Do Featured Card */}
-        <div className="mb-6 bg-blue-900 text-white rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="mb-6 bg-zinc-900 text-white rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="text-4xl shrink-0">📋</div>
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1">
               <h3 className="font-black text-lg leading-tight">Honey-Do List Help</h3>
-              <span className="bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Popular</span>
+              <span className="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Popular</span>
             </div>
-            <p className="text-blue-200 text-sm leading-relaxed">
+            <p className="text-zinc-300 text-sm leading-relaxed">
               Have a list of small things piling up around the house? Tony can work through multiple tasks in a single visit — saving you time and multiple service calls.
             </p>
           </div>
           <a
             href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20Honey-Do%20list%20I%20need%20help%20with."
-            className="shrink-0 bg-green-500 hover:bg-green-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2"
+            className="shrink-0 bg-red-600 hover:bg-red-500 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2"
           >
             💬 Ask About This
           </a>
@@ -391,13 +391,13 @@ function Services() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href="tel:9567713338"
-              className="bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2 text-sm shadow"
+              className="bg-red-600 hover:bg-red-700 text-white font-bold px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2 text-sm shadow"
             >
               📞 Call Tony — 956-771-3338
             </a>
             <a
               href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20repair%20question."
-              className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2 text-sm"
+              className="bg-zinc-900 hover:bg-zinc-800 text-white font-bold px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2 text-sm"
             >
               💬 Send a Text
             </a>
@@ -426,8 +426,8 @@ function QuickRequest() {
     <section className="py-12 px-4 bg-slate-50 border-t border-slate-100">
       <div className="max-w-lg mx-auto">
         <div className="text-center mb-6">
-          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">No Account Needed</span>
-          <h2 className="text-2xl font-black text-blue-900 mt-2">Send Tony a Quick Request</h2>
+          <span className="text-red-600 font-bold text-xs uppercase tracking-widest">No Account Needed</span>
+          <h2 className="text-2xl font-black text-zinc-900 mt-2">Send Tony a Quick Request</h2>
           <p className="text-slate-500 text-sm mt-2">Prefer to keep it simple? Just describe what you need — Tony will follow up directly.</p>
         </div>
 
@@ -437,7 +437,7 @@ function QuickRequest() {
             placeholder="Tell Tony what you need help with…"
             value={desc}
             onChange={(e) => setDesc(e.target.value)}
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-900 resize-none"
+            className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 resize-none"
           />
           <div className="grid grid-cols-2 gap-3">
             <input
@@ -445,21 +445,21 @@ function QuickRequest() {
               placeholder="Your name*"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-900"
+              className="px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
             />
             <input
               type="tel"
               placeholder="Phone Number*"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-900"
+              className="px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
             />
           </div>
           <p className="text-slate-400 text-xs">📷 Photos help speed things up — you can text them to Tony directly after submitting.</p>
           <button
             onClick={handleSend}
             disabled={!desc.trim() || !name.trim() || !phone.trim()}
-            className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2"
+            className="w-full bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2"
           >
             💬 Send Request to Tony
           </button>
@@ -472,10 +472,10 @@ function QuickRequest() {
 
 function WhyChoose() {
   return (
-    <section className="bg-blue-900 py-16 px-4">
+    <section className="bg-zinc-900 py-16 px-4">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <span className="text-green-400 font-bold text-xs uppercase tracking-widest">Trusted by Rochester Homeowners</span>
+          <span className="text-red-400 font-bold text-xs uppercase tracking-widest">Trusted by Rochester Homeowners</span>
           <h2 className="text-3xl md:text-4xl font-black text-white mt-2">Why Customers Choose FIX N GO</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -484,7 +484,7 @@ function WhyChoose() {
               <div className="text-3xl shrink-0">{p.icon}</div>
               <div>
                 <h3 className="font-bold text-white mb-1">{p.title}</h3>
-                <p className="text-blue-200 text-sm leading-relaxed">{p.desc}</p>
+                <p className="text-zinc-300 text-sm leading-relaxed">{p.desc}</p>
               </div>
             </div>
           ))}
@@ -556,8 +556,8 @@ function RecentProjects() {
     <section className="py-16 px-4 bg-slate-50 border-t border-slate-200" id="projects">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Real Work, Real Results</span>
-          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">Recent Projects</h2>
+          <span className="text-red-600 font-bold text-xs uppercase tracking-widest">Real Work, Real Results</span>
+          <h2 className="text-3xl md:text-4xl font-black text-zinc-900 mt-2">Recent Projects</h2>
           <p className="text-slate-500 mt-3 max-w-md mx-auto text-sm leading-relaxed">
             Every job — big or small — gets Tony's full attention. Here's a look at recent work around Rochester.
           </p>
@@ -585,7 +585,7 @@ function RecentProjects() {
                   <span className="text-[10px] md:text-xs font-semibold text-slate-500 px-1 text-center leading-tight">
                     {p.after.label}
                   </span>
-                  <span className="absolute top-2 right-2 bg-green-600/85 text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide">
+                  <span className="absolute top-2 right-2 bg-red-600/85 text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide">
                     After
                   </span>
                 </div>
@@ -593,8 +593,8 @@ function RecentProjects() {
 
               <div className="p-3 md:p-4 flex flex-col gap-1.5 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-black text-blue-900 text-sm md:text-base leading-tight">{p.title}</h3>
-                  <span className="shrink-0 bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-100">
+                  <h3 className="font-black text-zinc-900 text-sm md:text-base leading-tight">{p.title}</h3>
+                  <span className="shrink-0 bg-zinc-50 text-zinc-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-zinc-100">
                     {p.tag}
                   </span>
                 </div>
@@ -604,15 +604,15 @@ function RecentProjects() {
           ))}
         </div>
 
-        <div className="mt-10 bg-blue-900 rounded-2xl p-6 md:p-8 text-center text-white">
+        <div className="mt-10 bg-zinc-900 rounded-2xl p-6 md:p-8 text-center text-white">
           <p className="font-bold text-base md:text-lg mb-1">Have a similar project?</p>
-          <p className="text-blue-200 text-sm mb-5">
+          <p className="text-zinc-300 text-sm mb-5">
             Text Tony a photo of what you need fixed — he'll respond personally and let you know what's involved.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20project%20I%27d%20like%20your%20help%20with."
-              className="bg-green-500 hover:bg-green-600 text-white font-bold px-7 py-3.5 rounded-xl transition flex items-center justify-center gap-2"
+              className="bg-red-600 hover:bg-red-600 text-white font-bold px-7 py-3.5 rounded-xl transition flex items-center justify-center gap-2"
             >
               💬 Text Tony a Photo
             </a>
@@ -633,12 +633,12 @@ function ServiceArea() {
   return (
     <section className="py-12 px-4 bg-white border-t border-slate-100">
       <div className="max-w-3xl mx-auto text-center">
-        <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Where Tony Works</span>
-        <h2 className="text-2xl font-black text-blue-900 mt-2 mb-4">Serving Rochester, MN</h2>
+        <span className="text-red-600 font-bold text-xs uppercase tracking-widest">Where Tony Works</span>
+        <h2 className="text-2xl font-black text-zinc-900 mt-2 mb-4">Serving Rochester, MN</h2>
         <p className="text-slate-500 text-sm leading-relaxed max-w-md mx-auto mb-6">
           FIX N GO is based in Rochester and focused on serving homeowners right here in the community — fast, local, and reliable.
         </p>
-        <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 text-blue-900 font-semibold text-sm px-6 py-3 rounded-full">
+        <div className="inline-flex items-center gap-2 bg-zinc-50 border border-zinc-100 text-zinc-900 font-semibold text-sm px-6 py-3 rounded-full">
           📍 Rochester, Minnesota
         </div>
         <p className="text-slate-400 text-xs mt-4">Outside Rochester? Just send a text — Tony will let you know if he can help.</p>
@@ -649,10 +649,10 @@ function ServiceArea() {
 
 function Footer() {
   return (
-    <footer className="bg-blue-950 text-slate-400 py-14 px-4 border-t border-blue-900">
+    <footer className="bg-zinc-950 text-slate-400 py-14 px-4 border-t border-zinc-900">
       <div className="max-w-4xl mx-auto text-center space-y-5">
         <span className="text-3xl font-black text-white tracking-tighter">
-          FIX<span className="bg-green-500 text-white px-2 py-0.5 rounded mx-1 text-2xl font-bold">N</span>GO
+          FIX<span className="bg-red-600 text-white px-2 py-0.5 rounded mx-1 text-2xl font-bold">N</span>GO
         </span>
         <p className="text-white text-lg font-semibold">
           "I take care of the small things — so you don't have to."
@@ -660,7 +660,7 @@ function Footer() {
         <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
           <a
             href="tel:9567713338"
-            className="bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base"
+            className="bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base"
           >
             📞 956-771-3338
           </a>
@@ -840,13 +840,13 @@ function Chatbot() {
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {!open && (
-        <div className="bg-blue-900 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow animate-bounce">
+        <div className="bg-zinc-900 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow animate-bounce">
           Questions? Chat with Max →
         </div>
       )}
       <button
         onClick={() => setOpen((o) => !o)}
-        className="bg-green-600 hover:bg-green-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105 text-2xl"
+        className="bg-red-600 hover:bg-red-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105 text-2xl"
         title="Chat with Max"
       >
         {open ? "✕" : "💬"}
@@ -854,15 +854,15 @@ function Chatbot() {
 
       {open && (
         <div className="bg-white w-[320px] md:w-[380px] h-[480px] rounded-2xl shadow-2xl flex flex-col border border-slate-200 absolute bottom-16 right-0 overflow-hidden">
-          <div className="bg-blue-900 text-white px-4 py-3.5 flex justify-between items-center shrink-0">
+          <div className="bg-zinc-900 text-white px-4 py-3.5 flex justify-between items-center shrink-0">
             <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse" />
+              <span className="w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse" />
               <div>
                 <div className="font-bold text-sm leading-none">Max — FIX N GO</div>
-                <div className="text-blue-200 text-xs mt-0.5">Rochester, MN · Service Coordinator</div>
+                <div className="text-zinc-300 text-xs mt-0.5">Rochester, MN · Service Coordinator</div>
               </div>
             </div>
-            <button onClick={() => setOpen(false)} className="text-blue-200 hover:text-white text-lg transition leading-none">
+            <button onClick={() => setOpen(false)} className="text-zinc-300 hover:text-white text-lg transition leading-none">
               ✕
             </button>
           </div>
@@ -876,13 +876,13 @@ function Chatbot() {
                   <div key={i} className="flex flex-col gap-2 pt-1">
                     <a
                       href={msg.smsHref}
-                      className="bg-green-600 hover:bg-green-700 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
+                      className="bg-red-600 hover:bg-red-700 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
                     >
                       {btnR.actionSms}
                     </a>
                     <a
                       href={msg.emailHref}
-                      className="bg-blue-900 hover:bg-blue-800 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
+                      className="bg-zinc-900 hover:bg-zinc-800 text-white text-center py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
                     >
                       {btnR.actionEmail}
                     </a>
@@ -895,7 +895,7 @@ function Chatbot() {
                   <div
                     className={`px-4 py-3 rounded-2xl max-w-[85%] leading-relaxed whitespace-pre-line ${
                       m.sender === "user"
-                        ? "bg-blue-900 text-white rounded-br-sm"
+                        ? "bg-zinc-900 text-white rounded-br-sm"
                         : "bg-slate-100 text-slate-800 rounded-bl-sm"
                     }`}
                   >
@@ -913,11 +913,11 @@ function Chatbot() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSend()}
-              className="flex-1 px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 text-sm bg-white"
+              className="flex-1 px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-900 text-sm bg-white"
             />
             <button
               onClick={handleSend}
-              className="bg-blue-900 hover:bg-blue-800 text-white px-4 py-2.5 rounded-xl transition font-bold"
+              className="bg-zinc-900 hover:bg-zinc-800 text-white px-4 py-2.5 rounded-xl transition font-bold"
             >
               →
             </button>
