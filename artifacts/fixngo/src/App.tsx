@@ -47,6 +47,28 @@ const WHY_POINTS = [
 
 
 
+function BrandIcon({ size = 32 }: { size?: number }) {
+  return (
+    <div
+      className="bg-blue-900 rounded-xl flex items-center justify-center shrink-0"
+      style={{ width: size, height: size }}
+    >
+      <svg
+        width={size * 0.58}
+        height={size * 0.58}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="white"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+      </svg>
+    </div>
+  );
+}
+
 function TopBar() {
   return (
     <div className="bg-blue-950 text-white py-1.5 px-4 text-xs">
@@ -65,9 +87,12 @@ function Navbar() {
   return (
     <header className="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-100">
       <div className="max-w-6xl mx-auto px-4 py-2 flex justify-between items-center">
-        <span className="text-2xl font-black text-blue-900 tracking-tighter">
-          FIX<span className="bg-green-500 text-white px-1.5 py-0.5 rounded mx-1 text-xl font-bold">N</span>GO
-        </span>
+        <div className="flex items-center gap-2">
+          <BrandIcon size={34} />
+          <span className="text-2xl font-black text-blue-900 tracking-tighter">
+            FIX<span className="bg-green-500 text-white px-1.5 py-0.5 rounded mx-1 text-xl font-bold">N</span>GO
+          </span>
+        </div>
         <div className="flex items-center gap-3">
           <a
             href="tel:9567713338"
@@ -91,6 +116,9 @@ function Hero() {
   return (
     <section className="bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white py-12 px-4 text-center">
       <div className="max-w-3xl mx-auto">
+        <div className="flex justify-center mb-4">
+          <BrandIcon size={56} />
+        </div>
         <span className="inline-block bg-green-600 text-white font-bold py-1 px-4 rounded-full text-xs uppercase tracking-widest mb-4">
           Local Handyman Services · Rochester, MN
         </span>
