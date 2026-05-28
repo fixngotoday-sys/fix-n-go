@@ -50,7 +50,7 @@ export async function appendLead(lead: LeadRow): Promise<void> {
   ];
 
   const connectors = new ReplitConnectors();
-  const range = encodeURIComponent("Sheet1!A1");
+  const range = encodeURIComponent("All Leads!A1");
   const res = await connectors.proxy(
     "google-sheet",
     `/v4/spreadsheets/${sheetId}/values/${range}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
@@ -82,7 +82,7 @@ export async function ensureHeaderRow(): Promise<void> {
   const data = (await getRes.json()) as { values?: string[][] };
   if (data.values && data.values.length > 0) return;
 
-  const putRange = encodeURIComponent("Sheet1!A1");
+  const putRange = encodeURIComponent("All Leads!A1");
   await connectors.proxy(
     "google-sheet",
     `/v4/spreadsheets/${sheetId}/values/${putRange}?valueInputOption=USER_ENTERED`,
