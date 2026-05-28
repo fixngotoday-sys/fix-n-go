@@ -904,17 +904,14 @@ type ActionMsg = { type: "action"; smsHref: string; emailHref: string; lang?: La
 type MsgItem = ChatMsg | ActionMsg;
 
 function isAfterHours(): boolean {
+  // Convert current time to America/Chicago (Central Time, handles DST automatically)
   const now = new Date();
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Chicago",
-    weekday: "short",
-    hour: "numeric",
-    hourCycle: "h23",
-  }).formatToParts(now);
-  const day = parts.find((p) => p.type === "weekday")?.value ?? "";
-  const hour = parseInt(parts.find((p) => p.type === "hour")?.value ?? "12", 10);
-  const isWeekend = day === "Sat" || day === "Sun";
-  const isOutsideHours = hour < 8 || hour >= 17;
+  const chicagoStr = now.toLocaleString("en-US", { timeZone: "America/Chicago" });
+  const chicagoDate = new Date(chicagoStr);
+  const day = chicagoDate.getDay();   // 0 = Sunday … 6 = Saturday
+  const hour = chicagoDate.getHours(); // 0–23
+  const isWeekend = day === 0 || day === 6;
+  const isOutsideHours = hour < 8 || hour >= 17; // before 8 AM or at/after 5 PM
   return isWeekend || isOutsideHours;
 }
 
@@ -1031,7 +1028,7 @@ const REPLIES: Record<Lang, {
   placeholderN: string;
 }> = {
   en: {
-    afterHoursNote: "Hey — we're outside normal hours (Mon–Fri, 8 AM–5 PM) but Tony checks messages and will follow up as soon as he can.",
+    afterHoursNote: "Just a heads-up — Tony's office hours are Mon–Fri, 8 AM–5 PM Central. He still checks messages regularly and will get back to you as soon as he can.",
     greeting: "Hi, I'm Max with FIX N GO.\n\nWhat can Tony help you with today?",
     step0: (svc) => getClarifyingQuestion(svc, "en"),
     step0Short: "Can you tell me a bit more about what's going on?",
@@ -1048,7 +1045,7 @@ const REPLIES: Record<Lang, {
     placeholderN: "Your answer...",
   },
   es: {
-    afterHoursNote: "Estamos fuera del horario normal (lunes a viernes, 8 AM–5 PM) pero Tony revisa mensajes y te contacta lo antes posible.",
+    afterHoursNote: "Solo un aviso — el horario de Tony es lunes a viernes, 8 AM–5 PM hora central. Aun así revisa mensajes y te responde en cuanto pueda.",
     greeting: "Hola, soy Max de FIX N GO.\n\n¿Con qué puede ayudarte Tony hoy?",
     step0: (svc) => getClarifyingQuestion(svc, "es"),
     step0Short: "¿Puedes contarme un poco más sobre el problema?",
