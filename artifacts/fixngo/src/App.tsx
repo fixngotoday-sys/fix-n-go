@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import ceilingFanPhoto from "@assets/FIXNGO_ceilingfan_geotagged_rochester_1779990879047.jpg";
 
 const SERVICE_GROUPS = [
   {
@@ -524,8 +525,9 @@ const PROJECTS = [
     title: "Ceiling Fan Installation",
     desc: "Old pull-chain fixture swapped for a modern remote-control ceiling fan. Done in under 2 hours.",
     tag: "Electrical",
-    before: { img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75", label: "Old fixture" },
-    after:  { img: "https://images.unsplash.com/photo-1616627561839-074385245ff6?w=400&q=75", label: "New fan" },
+    compositeImg: ceilingFanPhoto,
+    before: { img: "", label: "" },
+    after:  { img: "", label: "" },
   },
   {
     id: "light_fixture",
@@ -588,31 +590,44 @@ function RecentProjects() {
               className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col"
             >
               <div className="flex h-36 md:h-44 shrink-0">
-                <div className="flex-1 relative overflow-hidden">
-                  <img
-                    src={p.before.img}
-                    alt={p.before.label}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-black/10" />
-                  <span className="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-[9px] font-bold px-2 py-1 text-center uppercase tracking-wide">
-                    Before
-                  </span>
-                </div>
-                <div className="w-px bg-slate-200 shrink-0" />
-                <div className="flex-1 relative overflow-hidden">
-                  <img
-                    src={p.after.img}
-                    alt={p.after.label}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-black/5" />
-                  <span className="absolute bottom-0 left-0 right-0 bg-green-600/80 text-white text-[9px] font-bold px-2 py-1 text-center uppercase tracking-wide">
-                    After
-                  </span>
-                </div>
+                {p.compositeImg ? (
+                  <div className="flex-1 relative overflow-hidden">
+                    <img
+                      src={p.compositeImg}
+                      alt={p.title}
+                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex-1 relative overflow-hidden">
+                      <img
+                        src={p.before.img}
+                        alt={p.before.label}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-black/10" />
+                      <span className="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-[9px] font-bold px-2 py-1 text-center uppercase tracking-wide">
+                        Before
+                      </span>
+                    </div>
+                    <div className="w-px bg-slate-200 shrink-0" />
+                    <div className="flex-1 relative overflow-hidden">
+                      <img
+                        src={p.after.img}
+                        alt={p.after.label}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-black/5" />
+                      <span className="absolute bottom-0 left-0 right-0 bg-green-600/80 text-white text-[9px] font-bold px-2 py-1 text-center uppercase tracking-wide">
+                        After
+                      </span>
+                    </div>
+                  </>
+                )}
               </div>
 
               <div className="p-3 md:p-4 flex flex-col gap-1.5 flex-1">
