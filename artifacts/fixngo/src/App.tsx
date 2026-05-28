@@ -237,57 +237,65 @@ function SmallJobsWelcome() {
   const jobs = [
     { icon: "🔄", label: "Ceiling Fans" },
     { icon: "💡", label: "Light Fixtures" },
-    { icon: "🚰", label: "Faucet Replacements" },
-    { icon: "🖼️", label: "Drywall Patches" },
     { icon: "📺", label: "TV Mounting" },
     { icon: "🔑", label: "Door Hardware" },
-    { icon: "🪑", label: "Furniture Assembly" },
+    { icon: "🚰", label: "Faucet Repairs" },
+    { icon: "🖼️", label: "Drywall Patches" },
     { icon: "🪵", label: "Flooring Touch-Ups" },
+    { icon: "🪑", label: "Furniture Assembly" },
+    { icon: "📦", label: "Small Moving Help" },
     { icon: "🔧", label: "Minor Home Repairs" },
   ];
 
   return (
-    <section className="py-16 px-4 bg-blue-50 border-t border-blue-100">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-10">
+    <section className="py-10 px-4 bg-blue-50 border-t border-blue-100">
+      <div className="max-w-2xl mx-auto">
+        <div className="text-center mb-6">
           <span className="text-green-600 font-bold text-xs uppercase tracking-widest">Rochester, MN · Fast Local Service</span>
-          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">Small Jobs Welcome</h2>
-          <p className="text-slate-600 mt-3 max-w-lg mx-auto text-sm leading-relaxed">
-            Most handymen skip the small stuff. Tony doesn't. Rochester homeowners can count on a fast, professional response — no job too minor.
+          <h2 className="text-3xl font-black text-blue-900 mt-2">Small Jobs Welcome</h2>
+          <p className="text-slate-500 mt-2 text-sm">
+            Most handymen skip the small stuff. Tony doesn't.
           </p>
         </div>
 
-        <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-3 max-w-xl mx-auto">
+        {/* Honey-Do highlight row */}
+        <div className="flex items-center gap-3 bg-blue-900 text-white rounded-xl px-4 py-3 mb-3">
+          <span className="text-xl shrink-0">📋</span>
+          <div className="flex-1 min-w-0">
+            <span className="font-bold text-sm">Honey-Do List Help</span>
+            <span className="text-blue-300 text-xs ml-2">— multiple tasks, one visit</span>
+          </div>
+          <span className="shrink-0 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Popular</span>
+        </div>
+
+        {/* Compact 2-column job list */}
+        <div className="grid grid-cols-2 gap-1.5">
           {jobs.map((j) => (
             <div
               key={j.label}
-              className="bg-white border border-blue-100 rounded-2xl p-4 flex flex-col items-center gap-2 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+              className="bg-white border border-blue-100 rounded-xl px-3 py-2.5 flex items-center gap-2.5 hover:border-blue-300 hover:shadow-sm transition"
             >
-              <span className="text-3xl">{j.icon}</span>
-              <span className="text-xs font-bold text-blue-900 leading-tight">{j.label}</span>
+              <span className="text-base shrink-0">{j.icon}</span>
+              <span className="text-sm font-semibold text-blue-900 leading-tight">{j.label}</span>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 text-center">
-          <p className="text-slate-500 text-sm mb-5">
-            Don't see your repair? Just ask — Tony handles most small home jobs.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href="tel:9567713338"
-              className="bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base shadow"
-            >
-              📞 Call Tony — 956-771-3338
-            </a>
-            <a
-              href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20small%20repair%20I%20need%20help%20with."
-              className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base"
-            >
-              💬 Send a Text
-            </a>
-          </div>
+        <div className="mt-5 flex flex-col sm:flex-row gap-2.5 justify-center">
+          <a
+            href="tel:9567713338"
+            className="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow"
+          >
+            📞 Call Tony
+          </a>
+          <a
+            href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20small%20repair%20I%20need%20help%20with."
+            className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm"
+          >
+            💬 Send a Text
+          </a>
         </div>
+        <p className="text-center text-slate-400 text-xs mt-3">Don't see your job? Just ask — Tony handles most small home tasks.</p>
       </div>
     </section>
   );
