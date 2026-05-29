@@ -34,6 +34,7 @@ const T = {
       formBtn: "Get My Estimate",
       sending: "Sending…",
       requiredNote: "* Required fields",
+      pricingNote: "Most service calls start with a $120 on-site visit. This covers travel, evaluation, and minor work when possible.",
       errorMsg: "Something went wrong — please try again or call 507-580-5815.",
       successTitle: "Request Sent!",
       successMsg: "Tony will follow up after reviewing your request.",
@@ -189,6 +190,7 @@ const T = {
       formBtn: "Solicitar Presupuesto",
       sending: "Enviando…",
       requiredNote: "* Campos requeridos",
+      pricingNote: "La mayoría de las visitas comienzan con $120. Esto cubre el viaje, la evaluación y el trabajo menor cuando es posible.",
       errorMsg: "Algo salió mal — inténtalo de nuevo o llama al 507-580-5815.",
       successTitle: "¡Solicitud Enviada!",
       successMsg: "Tony revisará tu solicitud y te contactará pronto.",
@@ -531,6 +533,7 @@ function Hero() {
                   <button type="submit" disabled={submitting || !name.trim() || !phone.trim() || !email.trim() || !area.trim() || !desc.trim()} className="w-full bg-orange-500 hover:bg-orange-600 active:bg-orange-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg">
                     {submitting ? t.sending : t.formBtn}
                   </button>
+                  <p className="text-slate-500 text-xs leading-relaxed">{t.pricingNote}</p>
                   <p className="text-center text-slate-400 text-xs">{t.requiredNote}</p>
                 </form>
               </>
