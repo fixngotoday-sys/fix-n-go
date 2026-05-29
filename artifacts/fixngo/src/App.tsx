@@ -20,10 +20,22 @@ const T = {
       badge: "Local Handyman Services · Rochester, MN",
       h1a: "Small Home Repairs",
       h1b: "Done Right in Rochester",
-      sub: "Tony handles the repairs Rochester homeowners need — professionally, cleanly, and with clear communication every step of the way.",
-      callBtn: "📞 Call Tony",
-      textBtn: "💬 Send a Text",
-      tagline: "Fast response · Clear pricing · Local Rochester service",
+      bullets: ["Fast Response", "Fair Pricing", "Small Jobs Welcome"] as const,
+      callLine: "Or call Tony directly:",
+      formTitle: "Request Service",
+      formSub: "Tell us what you need and we'll get back to you.",
+      namePlaceholder: "Your name*",
+      phonePlaceholder: "Phone number*",
+      emailPlaceholder: "Email (optional)",
+      descPlaceholder: "Describe your project…",
+      photoLabel: "Attach photos (optional)",
+      photoSelected: "photo(s) selected",
+      formBtn: "Get My Estimate",
+      sending: "Sending…",
+      requiredNote: "* Required fields",
+      errorMsg: "Something went wrong — please try again or call 507-580-5815.",
+      successTitle: "Request Sent!",
+      successMsg: "Tony will follow up after reviewing your request.",
     },
     serviceVisit: {
       priceLabel: "Service Visit",
@@ -162,10 +174,22 @@ const T = {
       badge: "Servicios de Mantenimiento · Rochester, MN",
       h1a: "Reparaciones del Hogar",
       h1b: "Bien Hechas en Rochester",
-      sub: "Tony se encarga de las reparaciones que los propietarios de Rochester necesitan — con profesionalismo, limpieza y comunicación clara en cada paso.",
-      callBtn: "📞 Llamar a Tony",
-      textBtn: "💬 Enviar Mensaje",
-      tagline: "Respuesta rápida · Precios claros · Servicio local en Rochester",
+      bullets: ["Respuesta Rápida", "Precios Justos", "Trabajos Pequeños Bienvenidos"] as const,
+      callLine: "O llama a Tony directamente:",
+      formTitle: "Solicitar Servicio",
+      formSub: "Cuéntanos qué necesitas y te responderemos pronto.",
+      namePlaceholder: "Tu nombre*",
+      phonePlaceholder: "Teléfono*",
+      emailPlaceholder: "Correo electrónico (opcional)",
+      descPlaceholder: "Describe tu proyecto…",
+      photoLabel: "Adjuntar fotos (opcional)",
+      photoSelected: "foto(s) seleccionada(s)",
+      formBtn: "Solicitar Presupuesto",
+      sending: "Enviando…",
+      requiredNote: "* Campos requeridos",
+      errorMsg: "Algo salió mal — inténtalo de nuevo o llama al 507-580-5815.",
+      successTitle: "¡Solicitud Enviada!",
+      successMsg: "Tony revisará tu solicitud y te contactará pronto.",
     },
     serviceVisit: {
       priceLabel: "Visita de Servicio",
@@ -365,7 +389,7 @@ function Navbar() {
     <header className="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-100">
       <div className="max-w-6xl mx-auto px-4 py-2 flex justify-between items-center">
         <div className="flex items-center">
-          <img src={officialLogo} alt="FIX N GO Handyman" className="h-16 w-auto" />
+          <img src={officialLogo} alt="FIX N GO Handyman" className="h-20 w-auto" />
         </div>
         <div className="flex items-center gap-3">
           {/* Language toggle */}
@@ -404,26 +428,114 @@ function Navbar() {
 function Hero() {
   const { lang } = useSiteLang();
   const t = T[lang].hero;
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [desc, setDesc] = useState("");
+  const [photoNames, setPhotoNames] = useState<string[]>([]);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(false);
+    try {
+      await submitLead({
+        name: name.trim(),
+        phone: phone.trim(),
+        email: email.trim() || undefined,
+        service: desc.trim(),
+        source: "Form",
+      });
+      setSubmitted(true);
+    } catch {
+      setError(true);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const inputClass = "w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-900 bg-white";
+
   return (
-    <section className="bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white py-8 px-4 text-center">
-      <div className="max-w-2xl mx-auto">
-        <span className="inline-block bg-green-600 text-white font-bold py-1 px-4 rounded-full text-xs uppercase tracking-widest mb-3">
-          {t.badge}
-        </span>
-        <h1 className="text-4xl md:text-5xl font-black leading-tight mb-3 tracking-tight">
-          {t.h1a}<br />
-          <span className="text-green-400">{t.h1b}</span>
-        </h1>
-        <p className="text-blue-200 text-sm max-w-lg mx-auto mb-5 leading-relaxed">{t.sub}</p>
-        <div className="flex flex-col sm:flex-row justify-center items-stretch gap-3 max-w-xs sm:max-w-none mx-auto">
-          <a href="tel:5075805815" className="bg-green-500 hover:bg-green-600 text-white font-bold text-base px-7 py-3 rounded-2xl transition shadow-lg flex items-center justify-center gap-2">
-            {t.callBtn}
-          </a>
-          <a href="sms:+15075805815" className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-base px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2">
-            {t.textBtn}
-          </a>
+    <section id="request" className="bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white py-10 md:py-14 px-4">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+
+          {/* ── LEFT: headline + bullets ── */}
+          <div className="text-center lg:text-left">
+            <span className="inline-block bg-green-600 text-white font-bold py-1 px-4 rounded-full text-xs uppercase tracking-widest mb-5">
+              {t.badge}
+            </span>
+            <h1 className="text-4xl md:text-5xl font-black leading-tight tracking-tight mb-1">
+              {t.h1a}
+            </h1>
+            <p className="text-3xl md:text-4xl font-black text-green-400 leading-tight tracking-tight mb-7">
+              {t.h1b}
+            </p>
+            <ul className="space-y-3 mb-8 inline-block text-left">
+              {(t.bullets as readonly string[]).map((b) => (
+                <li key={b} className="flex items-center gap-3 text-base font-semibold text-white">
+                  <span className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center shrink-0 text-white text-[11px] font-black">✓</span>
+                  {b}
+                </li>
+              ))}
+            </ul>
+            <div>
+              <a href="tel:5075805815" className="inline-flex items-center gap-2 text-blue-300 hover:text-white transition text-sm font-medium">
+                📞 {t.callLine} <span className="text-green-400 font-bold">507-580-5815</span>
+              </a>
+            </div>
+          </div>
+
+          {/* ── RIGHT: form card ── */}
+          <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8">
+            {submitted ? (
+              <div className="text-center py-6">
+                <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl">✅</span>
+                </div>
+                <h3 className="text-xl font-black text-blue-900 mb-1">{t.successTitle}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{t.successMsg}</p>
+                {photoNames.length > 0 && (
+                  <a href="sms:+15075805815" className="inline-flex items-center gap-2 mt-5 bg-green-600 hover:bg-green-700 text-white font-bold px-5 py-2.5 rounded-xl transition text-sm">
+                    📷 Text Photos to Tony
+                  </a>
+                )}
+              </div>
+            ) : (
+              <>
+                <h2 className="text-lg font-black text-blue-900 mb-0.5">{t.formTitle}</h2>
+                <p className="text-slate-500 text-xs mb-4 leading-relaxed">{t.formSub}</p>
+                <form onSubmit={handleSubmit} className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <input required type="text" placeholder={t.namePlaceholder} value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
+                    <input required type="tel" placeholder={t.phonePlaceholder} value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} />
+                  </div>
+                  <input type="email" placeholder={t.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+                  <textarea required rows={3} placeholder={t.descPlaceholder} value={desc} onChange={(e) => setDesc(e.target.value)} className={`${inputClass} resize-none`} />
+                  <label className="flex items-center gap-2.5 border border-dashed border-slate-300 hover:border-blue-400 rounded-xl px-4 py-2.5 cursor-pointer transition w-full">
+                    <span className="text-base shrink-0">📷</span>
+                    <span className={`text-sm ${photoNames.length > 0 ? "text-blue-900 font-medium" : "text-slate-400"}`}>
+                      {photoNames.length > 0 ? `${photoNames.length} ${t.photoSelected}` : t.photoLabel}
+                    </span>
+                    <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => setPhotoNames(Array.from(e.target.files ?? []).map((f) => f.name))} />
+                  </label>
+                  {error && (
+                    <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-xl px-4 py-2.5">{t.errorMsg}</p>
+                  )}
+                  <button type="submit" disabled={submitting || !desc.trim() || !name.trim() || !phone.trim()} className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md">
+                    {submitting ? t.sending : t.formBtn}
+                  </button>
+                  <p className="text-center text-slate-400 text-xs">{t.requiredNote}</p>
+                </form>
+              </>
+            )}
+          </div>
+
         </div>
-        <p className="text-blue-300 text-xs mt-3">{t.tagline}</p>
       </div>
     </section>
   );
@@ -991,7 +1103,6 @@ export default function App() {
         <TopBar />
         <Navbar />
         <Hero />
-        <QuickRequest />
         <HowItWorks />
         <SmallJobsWelcome />
         <Services />
