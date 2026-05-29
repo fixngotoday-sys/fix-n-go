@@ -612,49 +612,6 @@ function HowItWorks() {
   );
 }
 
-function SmallJobsWelcome() {
-  const { lang } = useSiteLang();
-  const t = T[lang].smallJobs;
-  return (
-    <section className="py-10 px-4 bg-blue-50 border-t border-blue-100">
-      <div className="max-w-2xl mx-auto">
-        <div className="text-center mb-6">
-          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">{t.badge}</span>
-          <h2 className="text-3xl font-black text-blue-900 mt-2">
-            {t.title.split(' ').slice(0, -1).join(' ')}{' '}
-            <span className="text-orange-500">{t.title.split(' ').slice(-1)[0]}</span>
-          </h2>
-          <p className="text-slate-500 mt-2 text-sm">{t.sub}</p>
-        </div>
-        <div className="flex items-center gap-3 bg-blue-900 text-white rounded-xl px-4 py-3 mb-3">
-          <span className="text-xl shrink-0">📋</span>
-          <div className="flex-1 min-w-0">
-            <span className="font-bold text-sm">{t.highlightTitle}</span>
-            <span className="text-blue-300 text-xs ml-2">{t.highlightSub}</span>
-          </div>
-          <span className="shrink-0 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">{t.highlightBadge}</span>
-        </div>
-        <div className="grid grid-cols-2 gap-1.5">
-          {t.jobs.map((j) => (
-            <div key={j.label} className="bg-white border border-blue-100 rounded-xl px-3 py-2.5 flex items-center gap-2.5 hover:border-blue-300 hover:shadow-sm transition">
-              <span className="text-base shrink-0">{j.icon}</span>
-              <span className="text-sm font-semibold text-blue-900 leading-tight">{j.label}</span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-5 flex flex-col sm:flex-row gap-2.5 justify-center">
-          <a href="tel:5075805815" className="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow">
-            {t.callBtn}
-          </a>
-          <a href="sms:+15075805815?body=Hi%20Tony!%20I%20have%20a%20small%20repair%20I%20need%20help%20with." className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm">
-            {t.textBtn}
-          </a>
-        </div>
-        <p className="text-center text-slate-400 text-xs mt-3">{t.footerNote}</p>
-      </div>
-    </section>
-  );
-}
 
 function Services() {
   const { lang } = useSiteLang();
@@ -1106,7 +1063,6 @@ export default function App() {
         <Navbar />
         <Hero />
         <HowItWorks />
-        <SmallJobsWelcome />
         <Services />
         <WhyChoose />
         <RecentProjects />
