@@ -1,0 +1,109 @@
+Review the entire website and remove any language that creates unrealistic expectations, overpromises response times, guarantees availability, or conflicts with how the business actually operates.
+
+GOAL:
+The website should feel:
+
+* honest
+* professional
+* trustworthy
+* realistic
+* transparent
+
+IMPORTANT:
+Tony wants to personally review incoming requests before deciding:
+
+* scheduling
+* priority
+* fit for the project
+
+The website should support that workflow.
+
+DO NOT imply:
+
+* immediate responses
+* guaranteed same-day service
+* guaranteed next-day service
+* guaranteed acceptance of every project
+* that Tony is always available
+* that every call is answered live
+
+IMPORTANT:
+The system (forms, text messages, future AI tools, voice assistant, CRM, etc.) is intended to collect information first so Tony can review requests and respond intelligently.
+
+UPDATE SECTION 2:
+
+CURRENT MESSAGE:
+"No bots, no call centers. Tony looks at every request himself and follows up directly."
+
+Replace with something more accurate.
+
+Suggested direction:
+
+Headline:
+"Every Request Gets Personal Review"
+
+Body:
+"Photos, texts, calls, and online requests help gather project details. Tony personally reviews requests before scheduling so he can better understand the job and arrive prepared."
+
+OR
+
+Headline:
+"Smart Intake, Personal Service"
+
+Body:
+"Requests are reviewed before scheduling so Tony can understand the project, gather details when needed, and provide the best next step."
+
+IMPORTANT:
+Do not mention:
+
+* bots
+* AI
+* call centers
+  unless absolutely necessary.
+
+FOCUS ON:
+
+* personal review
+* preparation
+* communication
+* professionalism
+
+UPDATE SCHEDULING LANGUAGE:
+
+Remove phrases like:
+
+* "Same-day availability is common"
+* "Next-day availability is common"
+
+Replace with more realistic language such as:
+
+"Scheduling depends on workload, project size, and availability."
+
+or
+
+"Tony works to schedule projects as quickly as possible and will discuss available appointment times after reviewing the request."
+
+IMPORTANT:
+The website should never create expectations that may later cause frustration or negative reviews.
+
+ADD A SHORT MESSAGE SOMEWHERE NEAR THE REQUEST FORM:
+
+"The fastest way to get help is to include photos and project details. Tony reviews requests throughout the day and follows up after reviewing the information."
+
+This is important because:
+
+* it encourages better leads
+* reduces unnecessary calls
+* supports the review process
+* sets expectations properly
+
+OVERALL PHILOSOPHY:
+
+The website should communicate:
+
+"We make it easy to contact us.
+We review every request carefully.
+We communicate clearly.
+We do not make promises we cannot keep."
+
+Prioritize trust, clarity, and realistic expectations over aggressive marketing language.
