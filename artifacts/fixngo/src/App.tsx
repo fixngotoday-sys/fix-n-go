@@ -490,7 +490,7 @@ function Hero() {
                 </li>
               ))}
             </ul>
-            <p className="text-blue-300/80 text-xs font-medium tracking-wide">{t.callLine}</p>
+            <p className="text-blue-300/80 text-sm font-medium tracking-wide">{t.callLine}</p>
           </div>
 
           {/* ── RIGHT: form card ── */}
