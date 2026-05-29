@@ -12,6 +12,7 @@ const LeadSchema = z.object({
   name: z.string().min(1),
   phone: z.string().optional().default(""),
   email: z.string().email().optional().or(z.literal("")),
+  area: z.string().optional(),
   service: z.string().optional(),
   notes: z.string().optional(),
   preferredContact: z.string().optional(),

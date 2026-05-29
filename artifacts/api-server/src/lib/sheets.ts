@@ -7,6 +7,7 @@ export const COLUMNS = [
   "Name",
   "Phone",
   "Email",
+  "Area",
   "Service Requested",
   "Message / Notes",
   "Preferred Contact",
@@ -19,6 +20,7 @@ export type LeadRow = {
   name: string;
   phone?: string;
   email?: string;
+  area?: string;
   service?: string;
   notes?: string;
   preferredContact?: string;
@@ -129,6 +131,7 @@ export async function appendLead(lead: LeadRow): Promise<void> {
     lead.name,
     lead.phone ?? "",
     lead.email ?? "",
+    lead.area ?? "",
     lead.service ?? "",
     lead.notes ?? "",
     lead.preferredContact ?? "",

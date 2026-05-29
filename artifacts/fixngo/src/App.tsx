@@ -26,7 +26,8 @@ const T = {
       formSub: "Tell us what you need and we'll get back to you.",
       namePlaceholder: "Your name*",
       phonePlaceholder: "Phone number*",
-      emailPlaceholder: "Email (optional)",
+      emailPlaceholder: "Email address*",
+      areaPlaceholder: "Your neighborhood or area*",
       descPlaceholder: "Describe your project…",
       photoLabel: "Attach photos (optional)",
       photoSelected: "photo(s) selected",
@@ -180,7 +181,8 @@ const T = {
       formSub: "Cuéntanos qué necesitas y te responderemos pronto.",
       namePlaceholder: "Tu nombre*",
       phonePlaceholder: "Teléfono*",
-      emailPlaceholder: "Correo electrónico (opcional)",
+      emailPlaceholder: "Correo electrónico*",
+      areaPlaceholder: "Tu colonia o área*",
       descPlaceholder: "Describe tu proyecto…",
       photoLabel: "Adjuntar fotos (opcional)",
       photoSelected: "foto(s) seleccionada(s)",
@@ -326,6 +328,7 @@ async function submitLead(data: {
   name: string;
   phone: string;
   email?: string;
+  area?: string;
   service?: string;
   notes?: string;
   preferredContact?: string;
@@ -431,6 +434,7 @@ function Hero() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [area, setArea] = useState("");
   const [desc, setDesc] = useState("");
   const [photoNames, setPhotoNames] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
@@ -445,7 +449,8 @@ function Hero() {
       await submitLead({
         name: name.trim(),
         phone: phone.trim(),
-        email: email.trim() || undefined,
+        email: email.trim(),
+        area: area.trim(),
         service: desc.trim(),
         source: "Form",
       });
@@ -510,7 +515,8 @@ function Hero() {
                     <input required type="text" placeholder={t.namePlaceholder} value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
                     <input required type="tel" placeholder={t.phonePlaceholder} value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} />
                   </div>
-                  <input type="email" placeholder={t.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+                  <input required type="email" placeholder={t.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+                  <input required type="text" placeholder={t.areaPlaceholder} value={area} onChange={(e) => setArea(e.target.value)} className={inputClass} />
                   <textarea required rows={2} placeholder={t.descPlaceholder} value={desc} onChange={(e) => setDesc(e.target.value)} className={`${inputClass} resize-none`} />
                   <label className="flex items-center gap-2 border border-dashed border-slate-300 hover:border-blue-400 rounded-xl px-3 py-2 cursor-pointer transition w-full">
                     <span className="text-sm shrink-0">📷</span>
@@ -522,7 +528,7 @@ function Hero() {
                   {error && (
                     <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-xl px-3 py-2">{t.errorMsg}</p>
                   )}
-                  <button type="submit" disabled={submitting || !desc.trim() || !name.trim() || !phone.trim()} className="w-full bg-orange-500 hover:bg-orange-600 active:bg-orange-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg">
+                  <button type="submit" disabled={submitting || !name.trim() || !phone.trim() || !email.trim() || !area.trim() || !desc.trim()} className="w-full bg-orange-500 hover:bg-orange-600 active:bg-orange-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg">
                     {submitting ? t.sending : t.formBtn}
                   </button>
                   <p className="text-center text-slate-400 text-xs">{t.requiredNote}</p>
