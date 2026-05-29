@@ -29,8 +29,11 @@ const T = {
       emailPlaceholder: "Email address*",
       areaPlaceholder: "Your neighborhood or area*",
       descPlaceholder: "Describe your project…",
-      photoLabel: "Attach photos (optional)",
-      photoSelected: "photo(s) selected",
+      photoLabel: "Attach photos — .jpg or .png, max 5 (optional)",
+      photoSelected: "photo(s) attached",
+      photoErrorType: "Only .jpg and .png images are allowed.",
+      photoErrorCount: "Maximum 5 photos at a time.",
+      photoErrorSize: "Each photo must be under 10 MB.",
       formBtn: "Get My Estimate",
       sending: "Sending…",
       requiredNote: "* Required fields",
@@ -185,8 +188,11 @@ const T = {
       emailPlaceholder: "Correo electrónico*",
       areaPlaceholder: "Tu colonia o área*",
       descPlaceholder: "Describe tu proyecto…",
-      photoLabel: "Adjuntar fotos (opcional)",
-      photoSelected: "foto(s) seleccionada(s)",
+      photoLabel: "Adjuntar fotos — .jpg o .png, máx 5 (opcional)",
+      photoSelected: "foto(s) adjunta(s)",
+      photoErrorType: "Solo se permiten imágenes .jpg y .png.",
+      photoErrorCount: "Máximo 5 fotos a la vez.",
+      photoErrorSize: "Cada foto debe ser menor a 10 MB.",
       formBtn: "Solicitar Presupuesto",
       sending: "Enviando…",
       requiredNote: "* Campos requeridos",
@@ -439,9 +445,42 @@ function Hero() {
   const [area, setArea] = useState("");
   const [desc, setDesc] = useState("");
   const [photoNames, setPhotoNames] = useState<string[]>([]);
+  const [photoError, setPhotoError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
+
+  const ALLOWED_MIME = ["image/jpeg", "image/png"];
+  const ALLOWED_EXT = [".jpg", ".jpeg", ".png"];
+  const MAX_FILES = 5;
+  const MAX_BYTES = 10 * 1024 * 1024;
+
+  function handlePhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setPhotoError(null);
+    const files = Array.from(e.target.files ?? []);
+    if (files.length > MAX_FILES) {
+      setPhotoNames([]);
+      e.target.value = "";
+      setPhotoError(t.photoErrorCount);
+      return;
+    }
+    for (const file of files) {
+      const ext = "." + file.name.split(".").pop()?.toLowerCase();
+      if (!ALLOWED_MIME.includes(file.type) || !ALLOWED_EXT.includes(ext)) {
+        setPhotoNames([]);
+        e.target.value = "";
+        setPhotoError(t.photoErrorType);
+        return;
+      }
+      if (file.size > MAX_BYTES) {
+        setPhotoNames([]);
+        e.target.value = "";
+        setPhotoError(t.photoErrorSize);
+        return;
+      }
+    }
+    setPhotoNames(files.map((f) => f.name));
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -525,8 +564,11 @@ function Hero() {
                     <span className={`text-sm ${photoNames.length > 0 ? "text-blue-900 font-medium" : "text-slate-400"}`}>
                       {photoNames.length > 0 ? `${photoNames.length} ${t.photoSelected}` : t.photoLabel}
                     </span>
-                    <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => setPhotoNames(Array.from(e.target.files ?? []).map((f) => f.name))} />
+                    <input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple className="hidden" onChange={handlePhotoChange} />
                   </label>
+                  {photoError && (
+                    <p className="text-amber-700 text-xs bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">{photoError}</p>
+                  )}
                   {error && (
                     <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-xl px-3 py-2">{t.errorMsg}</p>
                   )}
