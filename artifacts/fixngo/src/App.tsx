@@ -78,7 +78,7 @@ const T = {
       honeyDoBtn: "💬 Ask About This",
       seniorNote: "🤝 Senior customers welcome — patient, respectful communication always. Discounts may be available.",
       footerNote: "Don't see your job listed? Just ask — Tony handles most small home tasks.",
-      callBtn: "📞 Call Tony — 956-771-3338",
+      callBtn: "📞 Call Tony — 507-580-5815",
       textBtn: "💬 Send a Text",
       groups: [
         { label: "Installations", items: [{ icon: "🔄", name: "Ceiling Fans" }, { icon: "💡", name: "Light Fixtures" }, { icon: "📺", name: "TV Mounting" }, { icon: "🔑", name: "Door Hardware" }] },
@@ -100,14 +100,14 @@ const T = {
       timePlaceholder: "Best time to reach you (optional)",
       photoLabel: "Attach photos (optional)",
       photoSelected: "photo(s) selected",
-      photoNote: "Photos help Tony understand the project faster — you can also text them to 956-771-3338 after submitting.",
+      photoNote: "Photos help Tony understand the project faster — you can also text them to 507-580-5815 after submitting.",
       btn: "Send Request to Tony",
       sending: "Sending…",
       successTitle: "Request Sent!",
-      successMsg: "Tony will follow up directly. Got photos? Text them to 956-771-3338.",
+      successMsg: "Tony will follow up directly. Got photos? Text them to 507-580-5815.",
       successSub: "Tony reviews requests and follows up as soon as possible.",
       textPhotoBtn: "Text Photos to Tony",
-      errorMsg: "Something went wrong — please try again or text Tony at 956-771-3338.",
+      errorMsg: "Something went wrong — please try again or text Tony at 507-580-5815.",
       requiredNote: "* Required fields",
     },
     whyChoose: {
@@ -129,7 +129,7 @@ const T = {
       ctaTitle: "Have a similar project?",
       ctaSub: "Text Tony a photo of what you need fixed — he'll respond personally and let you know what's involved.",
       ctaTextBtn: "💬 Text Tony a Photo",
-      ctaCallBtn: "📞 Call 956-771-3338",
+      ctaCallBtn: "📞 Call 507-580-5815",
       items: [
         { title: "Ceiling Fan Installation", tag: "Electrical" },
         { title: "Light Fixture Install", tag: "Electrical" },
@@ -220,7 +220,7 @@ const T = {
       honeyDoBtn: "💬 Preguntar sobre esto",
       seniorNote: "🤝 Clientes mayores bienvenidos — comunicación siempre paciente y respetuosa. Descuentos pueden estar disponibles.",
       footerNote: "¿No ves tu trabajo? Solo pregunta — Tony se encarga de la mayoría de las tareas del hogar.",
-      callBtn: "📞 Llamar a Tony — 956-771-3338",
+      callBtn: "📞 Llamar a Tony — 507-580-5815",
       textBtn: "💬 Enviar Mensaje",
       groups: [
         { label: "Instalaciones", items: [{ icon: "🔄", name: "Ventiladores de Techo" }, { icon: "💡", name: "Lámparas y Luces" }, { icon: "📺", name: "Montaje de TV" }, { icon: "🔑", name: "Cerraduras y Manijas" }] },
@@ -242,14 +242,14 @@ const T = {
       timePlaceholder: "Mejor hora para llamarte (opcional)",
       photoLabel: "Adjuntar fotos (opcional)",
       photoSelected: "foto(s) seleccionada(s)",
-      photoNote: "Las fotos ayudan a Tony a entender el trabajo — también puedes enviárselas al 956-771-3338 después de enviar.",
+      photoNote: "Las fotos ayudan a Tony a entender el trabajo — también puedes enviárselas al 507-580-5815 después de enviar.",
       btn: "Enviar Solicitud a Tony",
       sending: "Enviando…",
       successTitle: "¡Solicitud Enviada!",
-      successMsg: "Tony te contactará directamente. ¿Tienes fotos? Envíalas al 956-771-3338.",
+      successMsg: "Tony te contactará directamente. ¿Tienes fotos? Envíalas al 507-580-5815.",
       successSub: "Tony revisa las solicitudes y responde tan pronto como sea posible.",
       textPhotoBtn: "Enviar Fotos a Tony",
-      errorMsg: "Algo salió mal — inténtalo de nuevo o escríbele a Tony al 956-771-3338.",
+      errorMsg: "Algo salió mal — inténtalo de nuevo o escríbele a Tony al 507-580-5815.",
       requiredNote: "* Campos requeridos",
     },
     whyChoose: {
@@ -271,7 +271,7 @@ const T = {
       ctaTitle: "¿Tienes un proyecto similar?",
       ctaSub: "Envíale a Tony una foto de lo que necesitas arreglar — él responderá personalmente y te dirá qué implica.",
       ctaTextBtn: "💬 Enviarle una Foto a Tony",
-      ctaCallBtn: "📞 Llamar al 956-771-3338",
+      ctaCallBtn: "📞 Llamar al 507-580-5815",
       items: [
         { title: "Instalación de Ventilador de Techo", tag: "Eléctrico" },
         { title: "Instalación de Lámpara", tag: "Eléctrico" },
@@ -350,7 +350,7 @@ function TopBar() {
         <span className="text-blue-300">{t.location}</span>
         <div className="flex items-center gap-3">
           <span className="text-blue-400 hidden sm:inline">{t.hours}</span>
-          <a href="tel:9567713338" className="text-green-400 font-semibold hover:text-green-300 transition">956-771-3338</a>
+          <a href="tel:5075805815" className="text-green-400 font-semibold hover:text-green-300 transition">507-580-5815</a>
         </div>
       </div>
     </div>
@@ -386,10 +386,10 @@ function Navbar() {
             </button>
           </div>
           <a
-            href="tel:9567713338"
+            href="tel:5075805815"
             className="text-blue-900 font-bold hidden md:flex items-center gap-1.5 hover:text-blue-700 transition text-sm"
           >
-            📞 956-771-3338
+            📞 507-580-5815
           </a>
           <a
             href="#request"
@@ -418,10 +418,10 @@ function Hero() {
         </h1>
         <p className="text-blue-200 text-sm max-w-lg mx-auto mb-5 leading-relaxed">{t.sub}</p>
         <div className="flex flex-col sm:flex-row justify-center items-stretch gap-3 max-w-xs sm:max-w-none mx-auto">
-          <a href="tel:9567713338" className="bg-green-500 hover:bg-green-600 text-white font-bold text-base px-7 py-3 rounded-2xl transition shadow-lg flex items-center justify-center gap-2">
+          <a href="tel:5075805815" className="bg-green-500 hover:bg-green-600 text-white font-bold text-base px-7 py-3 rounded-2xl transition shadow-lg flex items-center justify-center gap-2">
             {t.callBtn}
           </a>
-          <a href="sms:+19567713338" className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-base px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2">
+          <a href="sms:+15075805815" className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-base px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2">
             {t.textBtn}
           </a>
         </div>
@@ -492,7 +492,7 @@ function HowItWorks() {
           <span className="text-3xl shrink-0">💡</span>
           <p className="text-slate-700 text-sm leading-relaxed">
             <strong className="text-green-800">{t.proTipLabel}</strong>{" "}{t.proTip}{" "}
-            <a href="sms:+19567713338" className="text-green-700 font-bold underline underline-offset-2">956-771-3338</a>.
+            <a href="sms:+15075805815" className="text-green-700 font-bold underline underline-offset-2">507-580-5815</a>.
           </p>
         </div>
       </div>
@@ -528,10 +528,10 @@ function SmallJobsWelcome() {
           ))}
         </div>
         <div className="mt-5 flex flex-col sm:flex-row gap-2.5 justify-center">
-          <a href="tel:9567713338" className="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow">
+          <a href="tel:5075805815" className="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow">
             {t.callBtn}
           </a>
-          <a href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20small%20repair%20I%20need%20help%20with." className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+          <a href="sms:+15075805815?body=Hi%20Tony!%20I%20have%20a%20small%20repair%20I%20need%20help%20with." className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm">
             {t.textBtn}
           </a>
         </div>
@@ -568,7 +568,7 @@ function Services() {
             </div>
             <p className="text-blue-200 text-sm leading-relaxed">{t.honeyDoDesc}</p>
           </div>
-          <a href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20Honey-Do%20list%20I%20need%20help%20with." className="shrink-0 bg-green-500 hover:bg-green-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+          <a href="sms:+15075805815?body=Hi%20Tony!%20I%20have%20a%20Honey-Do%20list%20I%20need%20help%20with." className="shrink-0 bg-green-500 hover:bg-green-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
             {t.honeyDoBtn}
           </a>
         </div>
@@ -591,10 +591,10 @@ function Services() {
         <div className="text-center">
           <p className="text-slate-500 text-sm mb-4">{t.footerNote}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="tel:9567713338" className="bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2 text-sm shadow">
+            <a href="tel:5075805815" className="bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2 text-sm shadow">
               {t.callBtn}
             </a>
-            <a href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20repair%20question." className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2 text-sm">
+            <a href="sms:+15075805815?body=Hi%20Tony!%20I%20have%20a%20repair%20question." className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2 text-sm">
               {t.textBtn}
             </a>
           </div>
@@ -660,7 +660,7 @@ function QuickRequest() {
           <p className="text-slate-400 text-sm">{t.successSub}</p>
           {hasPhotos && (
             <a
-              href="sms:+19567713338"
+              href="sms:+15075805815"
               className="inline-flex items-center gap-2 mt-6 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl transition text-sm"
             >
               📷 {t.textPhotoBtn}
@@ -918,10 +918,10 @@ function RecentProjects() {
           <p className="font-bold text-base md:text-lg mb-1">{t.ctaTitle}</p>
           <p className="text-blue-200 text-sm mb-5">{t.ctaSub}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="sms:+19567713338?body=Hi%20Tony!%20I%20have%20a%20project%20I%27d%20like%20your%20help%20with." className="bg-green-500 hover:bg-green-600 text-white font-bold px-7 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+            <a href="sms:+15075805815?body=Hi%20Tony!%20I%20have%20a%20project%20I%27d%20like%20your%20help%20with." className="bg-green-500 hover:bg-green-600 text-white font-bold px-7 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
               {t.ctaTextBtn}
             </a>
-            <a href="tel:9567713338" className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-7 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+            <a href="tel:5075805815" className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-7 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
               {t.ctaCallBtn}
             </a>
           </div>
@@ -960,8 +960,8 @@ function Footer() {
         </span>
         <p className="text-white text-lg font-semibold">{t.quote}</p>
         <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
-          <a href="tel:9567713338" className="bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base">
-            📞 956-771-3338
+          <a href="tel:5075805815" className="bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base">
+            📞 507-580-5815
           </a>
           <a href="mailto:fixngotoday@gmail.com" className="bg-white/10 hover:bg-white/15 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base border border-white/10">
             ✉️ fixngotoday@gmail.com
