@@ -296,7 +296,7 @@ const T = {
   },
 };
 import ceilingFanPhoto from "@assets/FIXNGO_ceilingfan_geotagged_rochester_1779990879047.jpg";
-import officialLogo from "@assets/LOGO1_1780081036730.png";
+import officialLogo from "@assets/LOGO2_1780081417831.png";
 
 async function submitLead(data: {
   name: string;
@@ -365,7 +365,7 @@ function Navbar() {
     <header className="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-100">
       <div className="max-w-6xl mx-auto px-4 py-2 flex justify-between items-center">
         <div className="flex items-center">
-          <img src={officialLogo} alt="FIX N GO Handyman" className="h-14 w-auto -my-1" />
+          <img src={officialLogo} alt="FIX N GO Handyman" className="h-12 w-auto" />
         </div>
         <div className="flex items-center gap-3">
           {/* Language toggle */}
