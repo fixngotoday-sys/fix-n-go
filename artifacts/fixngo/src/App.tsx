@@ -464,7 +464,7 @@ function Hero() {
     }
   }
 
-  const inputClass = "w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-900 bg-white";
+  const inputClass = "w-full px-3 py-2.5 border border-slate-400 rounded-xl text-sm text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-900 bg-white";
 
   return (
     <section id="request" className="bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white py-10 md:py-14 px-4">
@@ -533,7 +533,11 @@ function Hero() {
                   <button type="submit" disabled={submitting || !name.trim() || !phone.trim() || !email.trim() || !area.trim() || !desc.trim()} className="w-full bg-orange-500 hover:bg-orange-600 active:bg-orange-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg">
                     {submitting ? t.sending : t.formBtn}
                   </button>
-                  <p className="text-slate-500 text-xs leading-relaxed">{t.pricingNote}</p>
+                  <p className="text-slate-500 text-xs leading-relaxed">
+                    {t.pricingNote.split("$120").map((part, i) =>
+                      i === 0 ? part : <span key={i}><span className="text-blue-900">$120</span>{part}</span>
+                    )}
+                  </p>
                   <p className="text-center text-slate-400 text-xs">{t.requiredNote}</p>
                 </form>
               </>
