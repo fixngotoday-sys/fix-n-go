@@ -19,9 +19,9 @@ const T = {
     hero: {
       badge: "Local Handyman Services · Rochester, MN",
       h1a: "Small Home Repairs",
-      h1b: "Done Right in Rochester",
+      h1b: "No Hassle.",
       bullets: ["Fast Response", "Fair Pricing", "Small Jobs Welcome"] as const,
-      callLine: "Or call Tony directly:",
+      callLine: "Owner-Operated • Direct Communication • Local Service",
       formTitle: "Request Service",
       formSub: "Tell us what you need and we'll get back to you.",
       namePlaceholder: "Your name*",
@@ -173,9 +173,9 @@ const T = {
     hero: {
       badge: "Servicios de Mantenimiento · Rochester, MN",
       h1a: "Reparaciones del Hogar",
-      h1b: "Bien Hechas en Rochester",
+      h1b: "Sin Complicaciones.",
       bullets: ["Respuesta Rápida", "Precios Justos", "Trabajos Pequeños Bienvenidos"] as const,
-      callLine: "O llama a Tony directamente:",
+      callLine: "Negocio Propio • Comunicación Directa • Servicio Local",
       formTitle: "Solicitar Servicio",
       formSub: "Cuéntanos qué necesitas y te responderemos pronto.",
       namePlaceholder: "Tu nombre*",
@@ -389,7 +389,7 @@ function Navbar() {
     <header className="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-100">
       <div className="max-w-6xl mx-auto px-4 py-2 flex justify-between items-center">
         <div className="flex items-center">
-          <img src={officialLogo} alt="FIX N GO Handyman" className="h-20 w-auto" />
+          <img src={officialLogo} alt="FIX N GO Handyman" className="h-[90px] w-auto" />
         </div>
         <div className="flex items-center gap-3">
           {/* Language toggle */}
@@ -475,7 +475,7 @@ function Hero() {
             <p className="text-3xl md:text-4xl font-black text-green-400 leading-tight tracking-tight mb-7">
               {t.h1b}
             </p>
-            <ul className="space-y-3 mb-8 inline-block text-left">
+            <ul className="space-y-3 mb-5 inline-block text-left">
               {(t.bullets as readonly string[]).map((b) => (
                 <li key={b} className="flex items-center gap-3 text-base font-semibold text-white">
                   <span className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center shrink-0 text-white text-[11px] font-black">✓</span>
@@ -483,50 +483,46 @@ function Hero() {
                 </li>
               ))}
             </ul>
-            <div>
-              <a href="tel:5075805815" className="inline-flex items-center gap-2 text-blue-300 hover:text-white transition text-sm font-medium">
-                📞 {t.callLine} <span className="text-green-400 font-bold">507-580-5815</span>
-              </a>
-            </div>
+            <p className="text-blue-300/80 text-xs font-medium tracking-wide">{t.callLine}</p>
           </div>
 
           {/* ── RIGHT: form card ── */}
-          <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8">
+          <div className="bg-white rounded-2xl shadow-2xl p-5 md:p-6">
             {submitted ? (
-              <div className="text-center py-6">
-                <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="text-center py-4">
+                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
                   <span className="text-2xl">✅</span>
                 </div>
                 <h3 className="text-xl font-black text-blue-900 mb-1">{t.successTitle}</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">{t.successMsg}</p>
                 {photoNames.length > 0 && (
-                  <a href="sms:+15075805815" className="inline-flex items-center gap-2 mt-5 bg-green-600 hover:bg-green-700 text-white font-bold px-5 py-2.5 rounded-xl transition text-sm">
-                    📷 Text Photos to Tony
+                  <a href="sms:+15075805815" className="inline-flex items-center gap-2 mt-4 bg-orange-500 hover:bg-orange-600 text-white font-bold px-5 py-2.5 rounded-xl transition text-sm">
+                    📷 Text Photos Now
                   </a>
                 )}
               </div>
             ) : (
               <>
                 <h2 className="text-lg font-black text-blue-900 mb-0.5">{t.formTitle}</h2>
-                <p className="text-slate-500 text-xs mb-4 leading-relaxed">{t.formSub}</p>
-                <form onSubmit={handleSubmit} className="space-y-3">
-                  <div className="grid grid-cols-2 gap-3">
+                <p className="text-slate-500 text-xs mb-3 leading-relaxed">{t.formSub}</p>
+                <form onSubmit={handleSubmit} className="space-y-2.5">
+                  <div className="grid grid-cols-2 gap-2.5">
                     <input required type="text" placeholder={t.namePlaceholder} value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
                     <input required type="tel" placeholder={t.phonePlaceholder} value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} />
                   </div>
                   <input type="email" placeholder={t.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
-                  <textarea required rows={3} placeholder={t.descPlaceholder} value={desc} onChange={(e) => setDesc(e.target.value)} className={`${inputClass} resize-none`} />
-                  <label className="flex items-center gap-2.5 border border-dashed border-slate-300 hover:border-blue-400 rounded-xl px-4 py-2.5 cursor-pointer transition w-full">
-                    <span className="text-base shrink-0">📷</span>
+                  <textarea required rows={2} placeholder={t.descPlaceholder} value={desc} onChange={(e) => setDesc(e.target.value)} className={`${inputClass} resize-none`} />
+                  <label className="flex items-center gap-2 border border-dashed border-slate-300 hover:border-blue-400 rounded-xl px-3 py-2 cursor-pointer transition w-full">
+                    <span className="text-sm shrink-0">📷</span>
                     <span className={`text-sm ${photoNames.length > 0 ? "text-blue-900 font-medium" : "text-slate-400"}`}>
                       {photoNames.length > 0 ? `${photoNames.length} ${t.photoSelected}` : t.photoLabel}
                     </span>
                     <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => setPhotoNames(Array.from(e.target.files ?? []).map((f) => f.name))} />
                   </label>
                   {error && (
-                    <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-xl px-4 py-2.5">{t.errorMsg}</p>
+                    <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-xl px-3 py-2">{t.errorMsg}</p>
                   )}
-                  <button type="submit" disabled={submitting || !desc.trim() || !name.trim() || !phone.trim()} className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md">
+                  <button type="submit" disabled={submitting || !desc.trim() || !name.trim() || !phone.trim()} className="w-full bg-orange-500 hover:bg-orange-600 active:bg-orange-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg">
                     {submitting ? t.sending : t.formBtn}
                   </button>
                   <p className="text-center text-slate-400 text-xs">{t.requiredNote}</p>
