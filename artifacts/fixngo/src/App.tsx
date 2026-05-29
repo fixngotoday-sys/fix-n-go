@@ -296,6 +296,7 @@ const T = {
   },
 };
 import ceilingFanPhoto from "@assets/FIXNGO_ceilingfan_geotagged_rochester_1779990879047.jpg";
+import officialLogo from "@assets/LOGO1_1780081036730.png";
 
 async function submitLead(data: {
   name: string;
@@ -363,11 +364,8 @@ function Navbar() {
   return (
     <header className="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-100">
       <div className="max-w-6xl mx-auto px-4 py-2 flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <BrandIcon size={34} />
-          <span className="text-2xl font-black text-blue-900 tracking-tighter">
-            FIX<span className="bg-green-500 text-white px-1.5 py-0.5 rounded mx-1 text-xl font-bold">N</span>GO
-          </span>
+        <div className="flex items-center">
+          <img src={officialLogo} alt="FIX N GO Handyman" className="h-14 w-auto -my-1" />
         </div>
         <div className="flex items-center gap-3">
           {/* Language toggle */}
@@ -508,7 +506,10 @@ function SmallJobsWelcome() {
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-6">
           <span className="text-green-600 font-bold text-xs uppercase tracking-widest">{t.badge}</span>
-          <h2 className="text-3xl font-black text-blue-900 mt-2">{t.title}</h2>
+          <h2 className="text-3xl font-black text-blue-900 mt-2">
+            {t.title.split(' ').slice(0, -1).join(' ')}{' '}
+            <span className="text-orange-500">{t.title.split(' ').slice(-1)[0]}</span>
+          </h2>
           <p className="text-slate-500 mt-2 text-sm">{t.sub}</p>
         </div>
         <div className="flex items-center gap-3 bg-blue-900 text-white rounded-xl px-4 py-3 mb-3">
@@ -801,7 +802,10 @@ function WhyChoose() {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <span className="text-green-400 font-bold text-xs uppercase tracking-widest">{t.badge}</span>
-          <h2 className="text-3xl md:text-4xl font-black text-white mt-2">{t.title}</h2>
+          <h2 className="text-3xl md:text-4xl font-black text-white mt-2">
+            {t.title.split('FIX N GO')[0]}
+            <span className="text-orange-400">FIX N GO</span>
+          </h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {t.points.map((p) => (
@@ -879,7 +883,10 @@ function RecentProjects() {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <span className="text-green-600 font-bold text-xs uppercase tracking-widest">{t.badge}</span>
-          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">{t.title}</h2>
+          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">
+            <span className="text-orange-500">{t.title.split(' ')[0]}</span>{' '}
+            {t.title.split(' ').slice(1).join(' ')}
+          </h2>
           <p className="text-slate-500 mt-3 max-w-md mx-auto text-sm leading-relaxed">{t.sub}</p>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
