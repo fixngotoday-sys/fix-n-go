@@ -365,7 +365,7 @@ function Navbar() {
     <header className="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-100">
       <div className="max-w-6xl mx-auto px-4 py-2 flex justify-between items-center">
         <div className="flex items-center">
-          <img src={officialLogo} alt="FIX N GO Handyman" className="h-12 w-auto" />
+          <img src={officialLogo} alt="FIX N GO Handyman" className="h-16 w-auto" />
         </div>
         <div className="flex items-center gap-3">
           {/* Language toggle */}
