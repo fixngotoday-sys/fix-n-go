@@ -150,7 +150,7 @@ const T = {
       items: [
         { title: "Ceiling Fan Installation", tag: "Electrical" },
         { title: "Light Fixture Install", tag: "Electrical" },
-        { title: "Flooring Repair", tag: "Flooring" },
+        { title: "Furniture Assembly", tag: "Assembly" },
         { title: "TV Mounting", tag: "Installation" },
         { title: "Faucet Replacement", tag: "Plumbing" },
         { title: "Drywall Patch", tag: "Drywall" },
@@ -309,7 +309,7 @@ const T = {
       items: [
         { title: "Instalación de Ventilador de Techo", tag: "Eléctrico" },
         { title: "Instalación de Lámpara", tag: "Eléctrico" },
-        { title: "Reparación de Piso", tag: "Pisos" },
+        { title: "Ensamblaje de Muebles", tag: "Ensamblaje" },
         { title: "Montaje de TV", tag: "Instalación" },
         { title: "Cambio de Llave", tag: "Plomería" },
         { title: "Parche de Drywall", tag: "Drywall" },
@@ -962,12 +962,12 @@ const PROJECTS = [
     after:  { img: "https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=400&q=75", label: "New pendant" },
   },
   {
-    id: "flooring",
-    title: "Flooring Repair",
-    desc: "Squeaky, lifting laminate planks re-secured and a cracked tile replaced in the entryway.",
-    tag: "Flooring",
-    before: { img: "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=400&q=75", label: "Worn planks" },
-    after:  { img: "https://images.unsplash.com/photo-1515263487990-61b07816b324?w=400&q=75", label: "Solid & level" },
+    id: "furniture_assembly",
+    title: "Furniture Assembly",
+    desc: "Professional furniture assembly for homes and offices. Fast, accurate, and hassle-free setup.",
+    tag: "Assembly",
+    before: { img: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=75", label: "Flat-pack boxes" },
+    after:  { img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=75", label: "Fully assembled" },
   },
   {
     id: "tv_mount",
