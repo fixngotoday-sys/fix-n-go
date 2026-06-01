@@ -966,8 +966,8 @@ const PROJECTS = [
     title: "Furniture Assembly",
     desc: "Professional furniture assembly for homes and offices. Fast, accurate, and hassle-free setup.",
     tag: "Assembly",
-    before: { img: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=75", label: "Flat-pack boxes" },
-    after:  { img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=75", label: "Fully assembled" },
+    before: { img: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&q=75", label: "Unboxing parts" },
+    after:  { img: "https://images.unsplash.com/photo-1566837945700-30057527ade0?w=400&q=75", label: "Assembling" },
   },
   {
     id: "tv_mount",
@@ -975,7 +975,7 @@ const PROJECTS = [
     desc: "65\" TV wall-mounted on drywall with studs located, cables managed behind the wall.",
     tag: "Installation",
     before: { img: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&q=75", label: "On the stand" },
-    after:  { img: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=75", label: "Wall mounted" },
+    after:  { img: "https://images.unsplash.com/photo-1567177662154-dfeb4c93b6ae?w=400&q=75", label: "Being mounted" },
   },
   {
     id: "faucet",
@@ -983,15 +983,15 @@ const PROJECTS = [
     desc: "Leaking kitchen faucet removed and new pull-down sprayer installed. No mess, no drips.",
     tag: "Plumbing",
     before: { img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=75", label: "Old faucet" },
-    after:  { img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&q=75", label: "New fixture" },
+    after:  { img: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&q=75", label: "Installing new" },
   },
   {
     id: "drywall",
     title: "Drywall Patch",
     desc: "Door handle hole patched, textured, and primed to match the existing wall surface.",
     tag: "Drywall",
-    before: { img: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=75", label: "Wall damage" },
-    after:  { img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=75", label: "Smooth finish" },
+    before: { img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75", label: "Door-handle hole" },
+    after:  { img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=75", label: "Hands on patch" },
   },
 ];
 
