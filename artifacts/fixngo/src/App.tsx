@@ -1082,9 +1082,7 @@ function Footer() {
   return (
     <footer className="bg-blue-950 text-slate-400 py-14 px-4 border-t border-blue-900">
       <div className="max-w-4xl mx-auto text-center space-y-5">
-        <span className="text-3xl font-black text-white tracking-tighter">
-          FIX<span className="bg-green-500 text-white px-2 py-0.5 rounded mx-1 text-2xl font-bold">N</span>GO
-        </span>
+        <img src={officialLogo} alt="FIX N GO Handyman" className="h-16 w-auto mx-auto brightness-0 invert" />
         <p className="text-white text-lg font-semibold">{t.quote}</p>
         <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
           <a href="tel:5075805815" className="bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2 text-base">
