@@ -330,7 +330,7 @@ const T = {
   },
 };
 import ceilingFanPhoto from "@assets/FIXNGO_ceilingfan_geotagged_rochester_1779990879047.jpg";
-import officialLogo from "@assets/LOGO2_1780081417831.png";
+import officialLogo from "@assets/new_1780324710203.png";
 
 async function submitLead(data: {
   name: string;
