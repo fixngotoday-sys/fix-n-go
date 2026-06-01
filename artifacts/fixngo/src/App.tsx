@@ -139,23 +139,6 @@ const T = {
         { icon: "📍", title: "Local Rochester Service", desc: "Rochester-based and focused on your community." },
       ],
     },
-    projects: {
-      badge: "Real Work, Real Results",
-      title: "Recent Projects",
-      sub: "Every job — big or small — gets Tony's full attention. Here's a look at recent work around Rochester.",
-      ctaTitle: "Have a similar project?",
-      ctaSub: "Text Tony a photo of what you need fixed — he'll respond personally and let you know what's involved.",
-      ctaTextBtn: "💬 Text Tony a Photo",
-      ctaCallBtn: "📞 Call 507-580-5815",
-      items: [
-        { title: "Ceiling Fan Installation", tag: "Electrical" },
-        { title: "Light Fixture Install", tag: "Electrical" },
-        { title: "Furniture Assembly", tag: "Assembly" },
-        { title: "TV Mounting", tag: "Installation" },
-        { title: "Faucet Replacement", tag: "Plumbing" },
-        { title: "Drywall Patch", tag: "Drywall" },
-      ],
-    },
     serviceArea: {
       badge: "Where Tony Works",
       title: "Serving Rochester, MN",
@@ -296,23 +279,6 @@ const T = {
         { icon: "🤝", title: "Comunicación Honesta", desc: "Precios claros antes de comenzar cualquier trabajo. Sin sorpresas, siempre." },
         { icon: "📱", title: "Programación Moderna", desc: "Llama, escribe o envía un correo — Tony trabaja según tu horario." },
         { icon: "📍", title: "Servicio Local en Rochester", desc: "Con base en Rochester y enfocado en tu comunidad." },
-      ],
-    },
-    projects: {
-      badge: "Trabajo Real, Resultados Reales",
-      title: "Proyectos Recientes",
-      sub: "Cada trabajo — grande o pequeño — recibe la atención completa de Tony. Un vistazo al trabajo reciente en Rochester.",
-      ctaTitle: "¿Tienes un proyecto similar?",
-      ctaSub: "Envíale a Tony una foto de lo que necesitas arreglar — él responderá personalmente y te dirá qué implica.",
-      ctaTextBtn: "💬 Enviarle una Foto a Tony",
-      ctaCallBtn: "📞 Llamar al 507-580-5815",
-      items: [
-        { title: "Instalación de Ventilador de Techo", tag: "Eléctrico" },
-        { title: "Instalación de Lámpara", tag: "Eléctrico" },
-        { title: "Ensamblaje de Muebles", tag: "Ensamblaje" },
-        { title: "Montaje de TV", tag: "Instalación" },
-        { title: "Cambio de Llave", tag: "Plomería" },
-        { title: "Parche de Drywall", tag: "Drywall" },
       ],
     },
     serviceArea: {
@@ -943,116 +909,34 @@ function WhyChoose() {
   );
 }
 
-const PROJECTS = [
-  {
-    id: "ceiling_fan",
-    title: "Ceiling Fan Installation",
-    desc: "Old pull-chain fixture swapped for a modern remote-control ceiling fan. Done in under 2 hours.",
-    tag: "Electrical",
-    compositeImg: ceilingFanPhoto,
-    before: { img: "", label: "" },
-    after:  { img: "", label: "" },
-  },
-  {
-    id: "light_fixture",
-    title: "Light Fixture Install",
-    desc: "Builder-grade fixture replaced with a brushed nickel pendant light in the dining area.",
-    tag: "Electrical",
-    before: { img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=75", label: "Builder-grade" },
-    after:  { img: "https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=400&q=75", label: "New pendant" },
-  },
-  {
-    id: "furniture_assembly",
-    title: "Furniture Assembly",
-    desc: "Professional furniture assembly for homes and offices. Fast, accurate, and hassle-free setup.",
-    tag: "Assembly",
-    before: { img: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&q=75", label: "Unboxing parts" },
-    after:  { img: "https://images.unsplash.com/photo-1566837945700-30057527ade0?w=400&q=75", label: "Assembling" },
-  },
-  {
-    id: "tv_mount",
-    title: "TV Mounting",
-    desc: "65\" TV wall-mounted on drywall with studs located, cables managed behind the wall.",
-    tag: "Installation",
-    before: { img: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&q=75", label: "On the stand" },
-    after:  { img: "https://images.unsplash.com/photo-1567177662154-dfeb4c93b6ae?w=400&q=75", label: "Being mounted" },
-  },
-  {
-    id: "faucet",
-    title: "Faucet Replacement",
-    desc: "Leaking kitchen faucet removed and new pull-down sprayer installed. No mess, no drips.",
-    tag: "Plumbing",
-    before: { img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=75", label: "Old faucet" },
-    after:  { img: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&q=75", label: "Installing new" },
-  },
-  {
-    id: "drywall",
-    title: "Drywall Patch",
-    desc: "Door handle hole patched, textured, and primed to match the existing wall surface.",
-    tag: "Drywall",
-    before: { img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75", label: "Door-handle hole" },
-    after:  { img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=75", label: "Hands on patch" },
-  },
+const COMMON_SERVICES = [
+  "Ceiling Fan Installation",
+  "Light Fixture Installation",
+  "Faucet Replacement",
+  "TV Mounting",
+  "Furniture Assembly",
+  "Door Hardware Installation",
+  "Minor Drywall Repairs",
 ];
 
-function RecentProjects() {
-  const { lang } = useSiteLang();
-  const t = T[lang].projects;
+function CommonServices() {
   return (
-    <section className="py-16 px-4 bg-slate-50 border-t border-slate-200" id="projects">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-12">
-          <span className="text-green-600 font-bold text-xs uppercase tracking-widest">{t.badge}</span>
-          <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">
-            <span className="text-orange-500">{t.title.split(' ')[0]}</span>{' '}
-            {t.title.split(' ').slice(1).join(' ')}
-          </h2>
-          <p className="text-slate-500 mt-3 max-w-md mx-auto text-sm leading-relaxed">{t.sub}</p>
+    <section className="py-16 px-4 bg-slate-50 border-t border-slate-200" id="services-list">
+      <div className="max-w-2xl mx-auto">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-black text-blue-900">Common Services</h2>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-          {PROJECTS.map((p, i) => {
-            const ti = t.items[i];
-            return (
-              <div key={p.id} className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
-                <div className="flex h-36 md:h-44 shrink-0">
-                  {p.compositeImg ? (
-                    <div className="flex-1 relative overflow-hidden">
-                      <img src={p.compositeImg} alt={ti.title} className="w-full h-full object-cover object-top" loading="lazy" />
-                    </div>
-                  ) : (
-                    <>
-                      <div className="flex-1 relative overflow-hidden">
-                        <img src={p.before.img} alt={p.before.label} className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                      <div className="w-px bg-slate-200 shrink-0" />
-                      <div className="flex-1 relative overflow-hidden">
-                        <img src={p.after.img} alt={p.after.label} className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    </>
-                  )}
-                </div>
-                <div className="p-3 md:p-4 flex flex-col gap-1.5 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-black text-blue-900 text-sm md:text-base leading-tight">{ti.title}</h3>
-                    <span className="shrink-0 bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-100">{ti.tag}</span>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <div className="mt-10 bg-blue-900 rounded-2xl p-6 md:p-8 text-center text-white">
-          <p className="font-bold text-base md:text-lg mb-1">{t.ctaTitle}</p>
-          <p className="text-blue-200 text-sm mb-5">{t.ctaSub}</p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="sms:+15075805815?body=Hi%20Tony!%20I%20have%20a%20project%20I%27d%20like%20your%20help%20with." className="bg-green-500 hover:bg-green-600 text-white font-bold px-7 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
-              {t.ctaTextBtn}
-            </a>
-            <a href="tel:5075805815" className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-7 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
-              {t.ctaCallBtn}
-            </a>
-          </div>
-        </div>
+        <ul className="space-y-3 mb-8">
+          {COMMON_SERVICES.map((service) => (
+            <li key={service} className="flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-5 py-4 shadow-sm">
+              <span className="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0" />
+              <span className="text-blue-900 font-semibold text-base">{service}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-center text-slate-500 text-sm leading-relaxed">
+          Need something not listed? Send a photo and I'll let you know if I can help.
+        </p>
       </div>
     </section>
   );
@@ -1114,7 +998,7 @@ export default function App() {
         <HowItWorks />
         <Services />
         <WhyChoose />
-        <RecentProjects />
+        <CommonServices />
         <ServiceArea />
         <Footer />
       </div>
