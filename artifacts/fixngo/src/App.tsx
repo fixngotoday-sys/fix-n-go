@@ -523,11 +523,6 @@ function Hero() {
                 </div>
                 <h3 className="text-xl font-black text-blue-900 mb-1">{t.successTitle}</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">{t.successMsg}</p>
-                {photoNames.length > 0 && (
-                  <a href="sms:+15075805815" className="inline-flex items-center gap-2 mt-4 bg-orange-500 hover:bg-orange-600 text-white font-bold px-5 py-2.5 rounded-xl transition text-sm">
-                    📷 Text Photos Now
-                  </a>
-                )}
               </div>
             ) : (
               <>
