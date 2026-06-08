@@ -945,8 +945,8 @@ function CommonServices() {
             </li>
           ))}
         </ul>
-        <p className="text-center text-slate-500 text-sm leading-relaxed">
-          Need something not listed? Send a photo and I'll let you know if I can help.
+        <p className="text-center text-slate-400 text-sm leading-relaxed max-w-md mx-auto">
+          Don't see your project listed? Just ask. Many small and medium-sized home repair and improvement projects can be accommodated.
         </p>
       </div>
     </section>
