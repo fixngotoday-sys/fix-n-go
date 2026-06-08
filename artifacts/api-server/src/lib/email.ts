@@ -45,64 +45,76 @@ export async function sendLeadEmail(opts: LeadEmailOptions): Promise<void> {
   });
 }
 
-function row(label: string, value: string): string {
-  if (!value) return "";
+function field(label: string, value: string): string {
+  if (!value || value === "—") return "";
   return `
-    <tr>
-      <td style="padding:10px 14px;font-weight:700;color:#1e3a5f;width:170px;vertical-align:top;font-size:13px;background:#f8fafc;border-bottom:1px solid #e2e8f0">${label}</td>
-      <td style="padding:10px 14px;color:#334155;font-size:13px;border-bottom:1px solid #e2e8f0;word-break:break-word">${value}</td>
-    </tr>`;
+    <div style="padding:14px 0;border-bottom:1px solid #e2e8f0">
+      <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:4px">${label}</div>
+      <div style="font-size:15px;color:#1e293b;word-break:break-word;line-height:1.4">${value}</div>
+    </div>`;
 }
 
 function buildHtml(opts: LeadEmailOptions): string {
-  const photoNote =
-    opts.attachments && opts.attachments.length > 0
-      ? `<p style="margin:20px 0 0;font-size:13px;color:#475569">📷 <strong>${opts.attachments.length} photo(s)</strong> are attached to this email.</p>`
-      : `<p style="margin:20px 0 0;font-size:13px;color:#94a3b8">No photos were uploaded with this request.</p>`;
+  const hasPhotos = opts.attachments && opts.attachments.length > 0;
+  const photoNote = hasPhotos
+    ? `<div style="margin-top:20px;padding:14px 16px;background:#eff6ff;border-radius:8px;border:1px solid #bfdbfe;font-size:14px;color:#1d4ed8">📷 <strong>${opts.attachments!.length} photo(s)</strong> attached to this email.</div>`
+    : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"/></head>
-<body style="margin:0;padding:0;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-  <div style="max-width:580px;margin:32px auto 48px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 4px 24px rgba(0,0,0,0.07)">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%">
+  <div style="max-width:520px;margin:0 auto;padding:20px 12px 48px">
 
-    <div style="background:#1e3a5f;padding:28px 32px">
-      <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:-0.5px">
-        FIX N<span style="background:#22c55e;color:#fff;padding:1px 8px;border-radius:6px;margin:0 4px;font-size:20px">GO</span>
+    <!-- Card -->
+    <div style="background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0">
+
+      <!-- Header -->
+      <div style="background:#1e3a5f;padding:20px 24px">
+        <div style="font-size:20px;font-weight:900;color:#ffffff;letter-spacing:-0.5px">
+          FIX N<span style="background:#22c55e;color:#fff;padding:1px 7px;border-radius:5px;margin:0 3px;font-size:18px">GO</span>
+        </div>
+        <div style="color:#93c5fd;font-size:11px;margin-top:5px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase">New Lead Notification</div>
       </div>
-      <div style="color:#93c5fd;font-size:12px;margin-top:6px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase">New Lead Notification</div>
-    </div>
 
-    <div style="padding:28px 32px 8px">
-      <h2 style="margin:0 0 4px;font-size:20px;color:#1e3a5f;font-weight:800">New request from ${opts.name}</h2>
-      <p style="margin:0 0 20px;font-size:13px;color:#64748b">Received ${opts.date} (Central Time)</p>
+      <!-- Body -->
+      <div style="padding:20px 24px">
 
-      <table style="width:100%;border-collapse:collapse;border-radius:8px;overflow:hidden;border:1px solid #e2e8f0">
-        <tbody>
-          ${row("Name", opts.name)}
-          ${row("Phone", opts.phone)}
-          ${row("Email", opts.email ?? "—")}
-          ${row("Area / Neighborhood", opts.area ?? "—")}
-          ${row("Service Requested", opts.service ?? "—")}
-          ${row("Notes / Description", opts.notes ?? "—")}
-          ${row("Preferred Contact", opts.preferredContact ?? "—")}
-          ${row("Source", opts.source)}
-        </tbody>
-      </table>
+        <div style="font-size:18px;font-weight:800;color:#1e3a5f;margin-bottom:2px">New request from ${opts.name}</div>
+        <div style="font-size:12px;color:#94a3b8;margin-bottom:20px">${opts.date} · Central Time</div>
 
-      ${photoNote}
+        <!-- Stacked fields -->
+        <div style="border-top:1px solid #e2e8f0">
+          ${field("Name", opts.name)}
+          ${field("Phone", opts.phone)}
+          ${field("Email", opts.email ?? "")}
+          ${field("Area / Neighborhood", opts.area ?? "")}
+          ${field("Service Requested", opts.service ?? "")}
+          ${field("Notes / Description", opts.notes ?? "")}
+          ${field("Preferred Contact", opts.preferredContact ?? "")}
+          ${field("Source", opts.source)}
+        </div>
 
-      <div style="margin:24px 0 0;padding:16px;background:#f0fdf4;border-radius:8px;border:1px solid #bbf7d0">
-        <p style="margin:0;font-size:13px;color:#166534;line-height:1.5">
-          <strong>Quick reply:</strong> Call or text ${opts.phone} to follow up.${opts.email ? ` You can also reply to this email to reach ${opts.email}.` : ""}
-        </p>
+        ${photoNote}
+
+        <!-- CTA -->
+        <div style="margin-top:20px;padding:14px 16px;background:#f0fdf4;border-radius:8px;border:1px solid #bbf7d0">
+          <div style="font-size:13px;color:#166534;line-height:1.6">
+            <strong>Follow up:</strong> Call or text <a href="tel:${opts.phone.replace(/\D/g, "")}" style="color:#166534">${opts.phone}</a>${opts.email ? ` &nbsp;·&nbsp; Reply to this email to reach the customer directly.` : ""}
+          </div>
+        </div>
+
       </div>
-    </div>
 
-    <div style="padding:20px 32px;border-top:1px solid #e2e8f0;margin-top:28px">
-      <p style="margin:0;font-size:11px;color:#94a3b8">FIX N GO Small Home Repairs &bull; Rochester, MN &bull; 507-580-5815</p>
-    </div>
+      <!-- Footer -->
+      <div style="padding:14px 24px;background:#f8fafc;border-top:1px solid #e2e8f0">
+        <div style="font-size:11px;color:#94a3b8">FIX N GO Small Home Repairs &bull; Rochester, MN &bull; 507-580-5815</div>
+      </div>
 
+    </div>
   </div>
 </body>
 </html>`;
