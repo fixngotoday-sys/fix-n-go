@@ -69,7 +69,7 @@ router.post("/leads", upload.array("photos", 5), async (req, res) => {
   const files = (req.files as Express.Multer.File[] | undefined) ?? [];
   const attachments = files.map((f) => ({
     filename: f.originalname,
-    content: f.buffer.toString("base64"),
+    content: f.buffer,
   }));
 
   sendLeadEmail({

@@ -1,8 +1,8 @@
-import { ReplitConnectors } from "@replit/connectors-sdk";
+import nodemailer from "nodemailer";
 
 export interface LeadEmailAttachment {
   filename: string;
-  content: string; // base64
+  content: Buffer;
 }
 
 export interface LeadEmailOptions {
@@ -18,31 +18,31 @@ export interface LeadEmailOptions {
   attachments?: LeadEmailAttachment[];
 }
 
-export async function sendLeadEmail(opts: LeadEmailOptions): Promise<void> {
-  const connectors = new ReplitConnectors();
+function getTransporter() {
+  const pass = process.env["GMAIL_APP_PASSWORD"];
+  if (!pass) throw new Error("GMAIL_APP_PASSWORD secret is not set");
+  return nodemailer.createTransport({
+    service: "gmail",
+    auth: { user: "fixngotoday@gmail.com", pass },
+  });
+}
 
-  const body: Record<string, unknown> = {
-    from: "FIX N GO Leads <onboarding@resend.dev>",
+export async function sendLeadEmail(opts: LeadEmailOptions): Promise<void> {
+  const transporter = getTransporter();
+
+  const attachments = (opts.attachments ?? []).map((a) => ({
+    filename: a.filename,
+    content: a.content,
+  }));
+
+  await transporter.sendMail({
+    from: '"FIX N GO Leads" <fixngotoday@gmail.com>',
     to: "fixngotoday@gmail.com",
-    reply_to: opts.email || undefined,
+    replyTo: opts.email || undefined,
     subject: `New Lead: ${opts.name}${opts.area ? ` — ${opts.area}` : ""}`,
     html: buildHtml(opts),
-  };
-
-  if (opts.attachments && opts.attachments.length > 0) {
-    body.attachments = opts.attachments;
-  }
-
-  const res = await connectors.proxy("resend", "/emails", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    attachments,
   });
-
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Resend API error ${res.status}: ${text}`);
-  }
 }
 
 function row(label: string, value: string): string {
@@ -62,9 +62,9 @@ function buildHtml(opts: LeadEmailOptions): string {
 
   return `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/></head>
+<head><meta charset="UTF-8"/></head>
 <body style="margin:0;padding:0;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-  <div style="max-width:580px;margin:32px auto 48px;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 4px 24px rgba(0,0,0,0.07)">
+  <div style="max-width:580px;margin:32px auto 48px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 4px 24px rgba(0,0,0,0.07)">
 
     <div style="background:#1e3a5f;padding:28px 32px">
       <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:-0.5px">
@@ -94,14 +94,13 @@ function buildHtml(opts: LeadEmailOptions): string {
 
       <div style="margin:24px 0 0;padding:16px;background:#f0fdf4;border-radius:8px;border:1px solid #bbf7d0">
         <p style="margin:0;font-size:13px;color:#166534;line-height:1.5">
-          <strong>Quick reply:</strong> Call or text ${opts.phone} to follow up.
-          ${opts.email ? `You can also reply to this email to reach ${opts.email}.` : ""}
+          <strong>Quick reply:</strong> Call or text ${opts.phone} to follow up.${opts.email ? ` You can also reply to this email to reach ${opts.email}.` : ""}
         </p>
       </div>
     </div>
 
     <div style="padding:20px 32px;border-top:1px solid #e2e8f0;margin-top:28px">
-      <p style="margin:0;font-size:11px;color:#94a3b8">FIX N GO Small Home Repairs &bull; Rochester, MN &bull; 507-580-5815 &bull; fixngotoday@gmail.com</p>
+      <p style="margin:0;font-size:11px;color:#94a3b8">FIX N GO Small Home Repairs &bull; Rochester, MN &bull; 507-580-5815</p>
     </div>
 
   </div>
