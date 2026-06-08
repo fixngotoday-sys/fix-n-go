@@ -298,22 +298,34 @@ const T = {
 import ceilingFanPhoto from "@assets/FIXNGO_ceilingfan_geotagged_rochester_1779990879047.jpg";
 import officialLogo from "@assets/new_1780324710203.png";
 
-async function submitLead(data: {
-  name: string;
-  phone: string;
-  email?: string;
-  area?: string;
-  service?: string;
-  notes?: string;
-  preferredContact?: string;
-  source: "Chat" | "Form" | "Text" | "Call";
-  updatesOptIn?: boolean;
-}): Promise<void> {
-  const res = await fetch("/api/leads", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
+async function submitLead(
+  data: {
+    name: string;
+    phone: string;
+    email?: string;
+    area?: string;
+    service?: string;
+    notes?: string;
+    preferredContact?: string;
+    source: "Chat" | "Form" | "Text" | "Call";
+    updatesOptIn?: boolean;
+  },
+  files?: FileList | null,
+): Promise<void> {
+  const fd = new FormData();
+  fd.append("name", data.name);
+  fd.append("phone", data.phone);
+  if (data.email) fd.append("email", data.email);
+  if (data.area) fd.append("area", data.area);
+  if (data.service) fd.append("service", data.service);
+  if (data.notes) fd.append("notes", data.notes);
+  if (data.preferredContact) fd.append("preferredContact", data.preferredContact);
+  fd.append("source", data.source);
+  if (data.updatesOptIn !== undefined) fd.append("updatesOptIn", String(data.updatesOptIn));
+  if (files) {
+    Array.from(files).forEach((f) => fd.append("photos", f));
+  }
+  const res = await fetch("/api/leads", { method: "POST", body: fd });
   if (!res.ok) throw new Error(`Lead submission failed: ${res.status}`);
 }
 
@@ -412,6 +424,7 @@ function Hero() {
   const [desc, setDesc] = useState("");
   const [photoNames, setPhotoNames] = useState<string[]>([]);
   const [photoError, setPhotoError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
@@ -453,14 +466,17 @@ function Hero() {
     setSubmitting(true);
     setError(false);
     try {
-      await submitLead({
-        name: name.trim(),
-        phone: phone.trim(),
-        email: email.trim(),
-        area: area.trim(),
-        service: desc.trim(),
-        source: "Form",
-      });
+      await submitLead(
+        {
+          name: name.trim(),
+          phone: phone.trim(),
+          email: email.trim(),
+          area: area.trim(),
+          service: desc.trim(),
+          source: "Form",
+        },
+        fileInputRef.current?.files,
+      );
       setSubmitted(true);
     } catch {
       setError(true);
@@ -530,7 +546,7 @@ function Hero() {
                     <span className={`text-sm ${photoNames.length > 0 ? "text-blue-900 font-medium" : "text-slate-400"}`}>
                       {photoNames.length > 0 ? `${photoNames.length} ${t.photoSelected}` : t.photoLabel}
                     </span>
-                    <input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple className="hidden" onChange={handlePhotoChange} />
+                    <input ref={fileInputRef} type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple className="hidden" onChange={handlePhotoChange} />
                   </label>
                   {photoError && (
                     <p className="text-amber-700 text-xs bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">{photoError}</p>
