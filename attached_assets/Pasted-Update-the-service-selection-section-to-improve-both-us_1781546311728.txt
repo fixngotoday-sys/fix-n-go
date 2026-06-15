@@ -1,0 +1,55 @@
+Update the service selection section to improve both user experience and lead qualification.
+
+PRIORITY: Mobile-first design. The section must look extremely clean and easy to use on phones, while still taking advantage of wider layouts on desktop.
+
+Move the interactive service selector BELOW the estimate request form and ABOVE the "How It Works" section.
+
+DESKTOP:
+
+Display services in 2 rows of 5 items (10 total).
+Use cards or pill-style buttons with generous spacing.
+Maintain a clean, premium appearance consistent with the existing Fix N Go branding.
+
+MOBILE:
+
+Stack services vertically in a compact but highly touch-friendly layout.
+Avoid clutter.
+Ensure text remains large and readable.
+Keep the section visually balanced without excessive scrolling.
+
+INTERACTION:
+
+Each service acts like a selectable option.
+On hover (desktop), cards should lift slightly with a subtle shadow effect.
+On tap/click, the circular indicator fills with Fix N Go green.
+Play a very soft, short "confirmation ding" sound (similar to a small bell or notification tone, elegant and not annoying).
+Multiple selections must be allowed.
+Selected services should automatically populate the estimate form field so Tony instantly knows what the customer is requesting.
+
+ANALYTICS:
+
+Send a Microsoft Clarity custom event whenever a service is selected.
+Track exactly which services visitors interact with most.
+Preserve functionality even if Clarity is unavailable.
+
+SERVICE LIST:
+
+Painting
+Ceiling Fan Installation
+Light Fixture Installation
+Faucet Repair / Replacement
+Furniture Assembly
+Minor Home Repairs
+Exterior Maintenance
+Deck Maintenance
+Odd Jobs
+TV Mounting
+
+DESIGN NOTES:
+
+The section should feel helpful, not overwhelming.
+Visitors should quickly recognize common services without needing to read long descriptions.
+The goal is to reduce friction and encourage estimate requests.
+Maintain a trustworthy, friendly handyman appearance rather than a corporate software look.
+
+Keep all current functionality intact and ensure the site remains fast-loading and responsive.
