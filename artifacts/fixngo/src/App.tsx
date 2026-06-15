@@ -959,15 +959,36 @@ function WhyChoose() {
   );
 }
 
-const COMMON_SERVICES = [
+// ── Primary services: interactive, selectable, tracked via Clarity ─────────────
+const PRIMARY_SERVICES = [
+  "Minor Home Repairs",
+  "Small Painting Projects",
   "Ceiling Fan Installation",
   "Light Fixture Installation",
   "Faucet Replacement",
+  "Minor Drywall Repairs",
+  "Seal & Caulk Renewal",
+  "Exterior Maintenance",
+  "Deck Maintenance",
+  "Odd Jobs",
+];
+
+// ── Secondary services: informational only, not selectable ─────────────────────
+const SECONDARY_SERVICES = [
   "TV Mounting",
   "Furniture Assembly",
-  "Door Hardware Installation",
-  "Minor Drywall Repairs",
+  "Shelving Installation",
+  "Small Moving Help",
 ];
+
+// Checkmark SVG — reused for both the card indicator and the summary badge
+function CheckIcon({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 12 10" className={className} fill="none" stroke="currentColor" strokeWidth="2">
+      <polyline points="1,5 4.5,9 11,1" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 function CommonServices({
   selectedServices,
@@ -978,12 +999,14 @@ function CommonServices({
 }) {
   const hasSelection = selectedServices.length > 0;
 
-  // ── Handle a service card tap/click ────────────────────────────────────────
+  // ── Handle a primary service card tap/click ────────────────────────────────
   function handleTap(service: string) {
-    // Play soft ding on selection only (not deselection) — unobtrusive feedback
-    if (!selectedServices.includes(service)) {
+    const wasSelected = selectedServices.includes(service);
+    // Play soft ding on selection only — elegant feedback, not on deselection
+    if (!wasSelected) {
       playDing();
-      // Fire Microsoft Clarity custom event (no-op if Clarity isn't loaded)
+      // Fire Microsoft Clarity custom event so you can track customer interest
+      // No-op if Clarity script hasn't loaded (e.g. in local dev)
       window.clarity?.("event", service);
     }
     onToggle(service);
@@ -993,55 +1016,50 @@ function CommonServices({
     <section className="py-16 px-4 bg-slate-50 border-t border-slate-200" id="services-list">
       <div className="max-w-2xl mx-auto">
 
-        {/* Section heading */}
-        <div className="text-center mb-3">
-          <h2 className="text-3xl md:text-4xl font-black text-blue-900">Common Services</h2>
+        {/* ── Section heading ── */}
+        <div className="text-center mb-2">
+          <h2 className="text-3xl md:text-4xl font-black text-blue-900">Services</h2>
         </div>
-
-        {/* Instruction line — friendly, visible, not dominant */}
         <p className="text-center text-slate-500 text-sm mb-8">
-          Tap any service to add it to your request form.
+          Tap the services you need — they'll be added to your request form automatically.
         </p>
 
-        {/* ── Selectable service cards ── */}
+        {/* ── PRIMARY: interactive checklist cards ── */}
         <ul className="space-y-3 mb-6">
-          {COMMON_SERVICES.map((service) => {
+          {PRIMARY_SERVICES.map((service) => {
             const isSelected = selectedServices.includes(service);
             return (
               <li key={service}>
                 {/*
-                  Large tap target — full-width button.
-                  Selected state: blue-900 background + green border + white text.
-                  Unselected state: white background + slate border + blue text.
-                  Transition is subtle — no distracting animation for older users.
+                  Full-width button — large tap target for mobile and older users.
+                  Desktop: subtle lift + shadow on hover via Tailwind group utilities.
+                  Selected: dark blue fill + green border + white text.
+                  Unselected: white + slate border; lifts on hover.
+                  Transitions are short (150ms) — responsive but not flashy.
                 */}
                 <button
                   type="button"
                   onClick={() => handleTap(service)}
                   aria-pressed={isSelected}
                   className={[
-                    "w-full flex items-center gap-4 rounded-xl px-5 py-4 shadow-sm",
-                    "border-2 transition-colors duration-150 text-left cursor-pointer",
+                    "group w-full flex items-center gap-4 rounded-xl px-5 py-4 text-left",
+                    "border-2 transition-all duration-150 cursor-pointer",
                     isSelected
-                      ? "bg-blue-900 border-green-500 text-white"
-                      : "bg-white border-slate-200 text-blue-900 hover:border-blue-300 hover:bg-blue-50",
+                      ? "bg-blue-900 border-green-500 text-white shadow-md"
+                      : "bg-white border-slate-200 text-blue-900 shadow-sm hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300",
                   ].join(" ")}
                 >
-                  {/* Checkmark circle — filled green when selected, outlined when not */}
+                  {/* Circular indicator — outlined when unselected, green-filled with checkmark when selected */}
                   <span
                     className={[
-                      "w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors duration-150",
+                      "w-7 h-7 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors duration-150",
                       isSelected
-                        ? "bg-green-500 border-green-500 text-white"
-                        : "border-slate-300 bg-white",
+                        ? "bg-green-500 border-green-500"
+                        : "border-slate-300 bg-white group-hover:border-blue-400",
                     ].join(" ")}
                     aria-hidden="true"
                   >
-                    {isSelected && (
-                      <svg viewBox="0 0 12 10" className="w-3 h-3 fill-none stroke-white stroke-2">
-                        <polyline points="1,5 4.5,9 11,1" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    )}
+                    {isSelected && <CheckIcon className="w-3.5 h-3.5 stroke-white" />}
                   </span>
 
                   <span className="font-semibold text-base leading-snug">{service}</span>
@@ -1051,13 +1069,11 @@ function CommonServices({
           })}
         </ul>
 
-        {/* Selected summary badge — appears when at least one service is chosen */}
+        {/* ── Selection summary badge — appears once ≥1 service is chosen ── */}
         {hasSelection && (
-          <div className="mb-6 flex items-center justify-center gap-2 text-sm text-green-700 font-semibold bg-green-50 border border-green-200 rounded-xl px-4 py-3">
+          <div className="mb-8 flex items-center justify-center gap-2.5 text-sm text-green-700 font-semibold bg-green-50 border border-green-200 rounded-xl px-4 py-3">
             <span className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 12 10" className="w-3 h-3 fill-none stroke-white stroke-2">
-                <polyline points="1,5 4.5,9 11,1" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <CheckIcon className="w-3 h-3 stroke-white" />
             </span>
             {selectedServices.length === 1
               ? "1 service added to your form — scroll up to submit."
@@ -1065,10 +1081,28 @@ function CommonServices({
           </div>
         )}
 
-        {/* Friendly custom-job note */}
-        <p className="text-center text-slate-400 text-sm leading-relaxed max-w-md mx-auto">
-          Don't see your project listed? Just ask. Many small and medium-sized home repair and improvement projects can be accommodated.
+        {/* ── Divider before secondary list ── */}
+        <div className="border-t border-slate-200 pt-8 mb-6">
+          <h3 className="text-base font-bold text-blue-900 mb-4">Other Services Available</h3>
+          {/*
+            Secondary services are informational only — no checkboxes, no Clarity events.
+            They show what else Tony can do, without cluttering the primary selector.
+          */}
+          <ul className="space-y-2">
+            {SECONDARY_SERVICES.map((service) => (
+              <li key={service} className="flex items-center gap-3 bg-white border border-slate-100 rounded-xl px-5 py-3.5">
+                <span className="w-2 h-2 rounded-full bg-slate-300 shrink-0" aria-hidden="true" />
+                <span className="text-slate-600 text-sm font-medium">{service}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Friendly catch-all invitation */}
+        <p className="text-center text-slate-400 text-sm leading-relaxed">
+          Don't see your project listed? Just ask.
         </p>
+
       </div>
     </section>
   );

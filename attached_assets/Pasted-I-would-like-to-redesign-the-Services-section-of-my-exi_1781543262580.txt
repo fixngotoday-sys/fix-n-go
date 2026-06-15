@@ -1,0 +1,92 @@
+I would like to redesign the "Services" section of my existing handyman landing page while keeping it as a single-page experience.
+
+Please implement the following changes:
+
+GOAL:
+Create a clean, friendly, interactive service selector that is especially easy to use for older homeowners while allowing me to track customer interests using Microsoft Clarity.
+
+PRIMARY SERVICES (interactive checklist):
+
+• Minor Home Repairs
+• Small Painting Projects
+• Ceiling Fan Installation
+• Light Fixture Installation
+• Faucet Replacement
+• Minor Drywall Repairs
+• Seal & Caulk Renewal
+• Exterior Maintenance
+• Deck Maintenance
+• Odd Jobs
+
+SECONDARY SERVICES (informational list only, not selectable):
+
+• TV Mounting
+• Furniture Assembly
+• Shelving Installation
+• Small Moving Help
+
+INTERACTION REQUIREMENTS:
+
+1. The PRIMARY SERVICES should appear as large tap-friendly cards or checklist items.
+
+2. When hovering over a service (desktop):
+
+   * The card should slightly lift upward.
+   * Add a subtle shadow effect.
+   * Smooth transition animations only.
+
+3. When clicking/tapping a PRIMARY SERVICE:
+
+   * Toggle a checkmark (✓) on or off.
+   * Fill the circular indicator with the brand accent color.
+   * Change the appearance of the card to indicate selection.
+   * Play a very soft, short confirmation sound (a subtle "ding" or gentle completion chime). The sound should feel elegant and reassuring, not playful or intrusive.
+   * The sound should only play when a service becomes selected.
+
+4. Allow multiple services to be selected simultaneously.
+
+5. Automatically populate the estimate/contact form with all selected services.
+
+Example:
+
+Services Requested:
+
+• Ceiling Fan Installation
+• Minor Drywall Repairs
+• Exterior Maintenance
+
+6. If a service is deselected, automatically remove it from the form.
+
+7. Trigger a Microsoft Clarity custom event whenever a PRIMARY SERVICE is selected.
+
+Examples:
+
+clarity("event", "Ceiling Fan Installation");
+
+clarity("event", "Minor Home Repairs");
+
+clarity("event", "Deck Maintenance");
+
+8. Maintain the current landing page structure.
+   Do NOT create separate pages, redirects, popups, or modal windows.
+
+9. The SECONDARY SERVICES should remain visible under a heading such as:
+
+"Other Services Available"
+
+These should not be interactive.
+
+10. Add a short message below the secondary services:
+
+"Don't see your project listed? Just ask."
+
+11. Ensure the entire experience is:
+
+* Mobile friendly
+* Senior friendly
+* Fast loading
+* Visually clean
+* Consistent with the existing Fix N Go branding
+
+12. Use clean, well-commented HTML, CSS, and JavaScript.
+    Please specify exactly where each code block should be placed within the existing Replit project structure.
