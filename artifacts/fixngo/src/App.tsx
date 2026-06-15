@@ -1135,17 +1135,43 @@ function Footer() {
 
 
 function FloatingCallButton() {
+  // Shared pill styles — same shape, shadow depth, and hover lift for both buttons
+  const pillBase =
+    "flex items-center gap-2 font-bold text-sm px-4 py-3 rounded-full shadow-lg transition-all duration-150 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 text-white";
+
   return (
-    <a
-      href="tel:5075805815"
-      aria-label="Call FIX N GO now"
-      className="fixed bottom-6 right-5 z-50 flex items-center gap-2.5 bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-bold text-sm px-5 py-3.5 rounded-full shadow-lg shadow-green-500/30 transition-all hover:shadow-xl hover:shadow-green-500/40 hover:-translate-y-0.5"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0">
-        <path fillRule="evenodd" d="M1.5 4.5a3 3 0 013-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 01-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 006.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 011.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 01-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5z" clipRule="evenodd" />
-      </svg>
-      Call Now
-    </a>
+    /*
+      Fixed group — bottom-right, stacks vertically on very small screens,
+      horizontal on everything wider. z-50 keeps it above all page content.
+    */
+    <div className="fixed bottom-5 right-4 z-50 flex flex-col sm:flex-row items-end sm:items-center gap-2">
+
+      {/* ── Text Tony ── */}
+      <a
+        href="sms:5075805815"
+        aria-label="Text Tony at FIX N GO"
+        className={`${pillBase} bg-blue-900 hover:bg-blue-800 shadow-blue-900/30 hover:shadow-blue-900/40`}
+      >
+        {/* Chat bubble icon */}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0">
+          <path fillRule="evenodd" d="M4.848 2.771A49.144 49.144 0 0112 2.25c2.43 0 4.817.178 7.152.52 1.978.292 3.348 2.024 3.348 3.97v6.02c0 1.946-1.37 3.678-3.348 3.97a48.901 48.901 0 01-3.476.383.39.39 0 00-.297.17l-2.755 4.133a.75.75 0 01-1.248 0l-2.755-4.133a.39.39 0 00-.297-.17 48.9 48.9 0 01-3.476-.384c-1.978-.29-3.348-2.024-3.348-3.97V6.741c0-1.946 1.37-3.68 3.348-3.97z" clipRule="evenodd" />
+        </svg>
+        Text Tony
+      </a>
+
+      {/* ── Call Tony ── */}
+      <a
+        href="tel:5075805815"
+        aria-label="Call FIX N GO now"
+        className={`${pillBase} bg-green-500 hover:bg-green-600 shadow-green-500/30 hover:shadow-green-500/40`}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0">
+          <path fillRule="evenodd" d="M1.5 4.5a3 3 0 013-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 01-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 006.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 011.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 01-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5z" clipRule="evenodd" />
+        </svg>
+        Call Tony
+      </a>
+
+    </div>
   );
 }
 
