@@ -125,9 +125,9 @@ const T = {
       callBtn: "📞 Call Tony — 507-580-5815",
       textBtn: "💬 Send a Text",
       groups: [
-        { label: "Installations", items: [{ icon: "🔄", name: "Ceiling Fans" }, { icon: "💡", name: "Light Fixtures" }, { icon: "📺", name: "TV Mounting" }, { icon: "🔑", name: "Door Hardware" }] },
-        { label: "Repairs", items: [{ icon: "🖼️", name: "Drywall Patches" }, { icon: "🚰", name: "Faucet Repairs" }, { icon: "🪵", name: "Flooring Touch-Ups" }, { icon: "🔧", name: "Minor Home Repairs" }] },
-        { label: "Home Help", items: [{ icon: "🪑", name: "Furniture Assembly" }, { icon: "📦", name: "Small Moving Help" }, { icon: "🗂️", name: "Shelving & Removal" }, { icon: "🧰", name: "Odd Jobs" }] },
+        { label: "Installations", items: [{ icon: "🔄", name: "Ceiling Fans" }, { icon: "💡", name: "Light Fixtures" }, { icon: "🎨", name: "Painting" }, { icon: "📺", name: "TV Mounting" }] },
+        { label: "Repairs", items: [{ icon: "🖼️", name: "Drywall Patches" }, { icon: "🚰", name: "Faucet Repairs" }, { icon: "🔧", name: "Minor Home Repairs" }, { icon: "🏠", name: "Exterior Maintenance" }] },
+        { label: "Home Help", items: [{ icon: "🪑", name: "Furniture Assembly" }, { icon: "🪵", name: "Deck Maintenance" }, { icon: "🧰", name: "Odd Jobs" }, { icon: "🤝", name: "Senior Home Help" }] },
       ],
     },
     quickRequest: {
@@ -267,9 +267,9 @@ const T = {
       callBtn: "📞 Llamar a Tony — 507-580-5815",
       textBtn: "💬 Enviar Mensaje",
       groups: [
-        { label: "Instalaciones", items: [{ icon: "🔄", name: "Ventiladores de Techo" }, { icon: "💡", name: "Lámparas y Luces" }, { icon: "📺", name: "Montaje de TV" }, { icon: "🔑", name: "Cerraduras y Manijas" }] },
-        { label: "Reparaciones", items: [{ icon: "🖼️", name: "Parches de Drywall" }, { icon: "🚰", name: "Reparación de Llaves" }, { icon: "🪵", name: "Pisos y Laminados" }, { icon: "🔧", name: "Reparaciones Menores" }] },
-        { label: "Ayuda en Casa", items: [{ icon: "🪑", name: "Ensamble de Muebles" }, { icon: "📦", name: "Mudanzas Pequeñas" }, { icon: "🗂️", name: "Estantes y Desmontaje" }, { icon: "🧰", name: "Trabajos Varios" }] },
+        { label: "Instalaciones", items: [{ icon: "🔄", name: "Ventiladores de Techo" }, { icon: "💡", name: "Lámparas y Luces" }, { icon: "🎨", name: "Pintura" }, { icon: "📺", name: "Montaje de TV" }] },
+        { label: "Reparaciones", items: [{ icon: "🖼️", name: "Parches de Drywall" }, { icon: "🚰", name: "Reparación de Llaves" }, { icon: "🔧", name: "Reparaciones Menores" }, { icon: "🏠", name: "Mantenimiento Exterior" }] },
+        { label: "Ayuda en Casa", items: [{ icon: "🪑", name: "Ensamble de Muebles" }, { icon: "🪵", name: "Mantenimiento de Terraza" }, { icon: "🧰", name: "Trabajos Varios" }, { icon: "🤝", name: "Ayuda para Mayores" }] },
       ],
     },
     quickRequest: {
@@ -1172,8 +1172,8 @@ export default function App() {
         <Navbar />
         <Hero selectedServices={selectedServices} />
         <CommonServices selectedServices={selectedServices} onToggle={toggleService} />
-        <HowItWorks />
         <Services />
+        <HowItWorks />
         <WhyChoose />
         <ServiceArea />
         <Footer />
