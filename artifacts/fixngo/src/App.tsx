@@ -692,8 +692,8 @@ function Services() {
         <div className="text-center mb-8">
           <span className="text-green-600 font-bold text-xs uppercase tracking-widest">{t.badge}</span>
           <h2 className="text-3xl md:text-4xl font-black text-blue-900 mt-2">{t.title}</h2>
-          <p className="text-slate-500 mt-2 max-w-lg mx-auto text-sm">
-            {t.sub} <strong className="text-blue-900">{t.subHighlight}</strong> {t.subEnd}
+          <p className="text-orange-600 font-medium mt-2 max-w-lg mx-auto text-sm">
+            {t.sub} <strong className="text-orange-700">{t.subHighlight}</strong> {t.subEnd}
           </p>
         </div>
         <div className="mb-6 bg-blue-900 text-white rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
@@ -724,9 +724,9 @@ function Services() {
             </div>
           ))}
         </div>
-        <p className="text-center text-slate-400 text-xs mb-6">{t.seniorNote}</p>
+        <p className="text-center text-blue-700 font-medium text-xs mb-6">{t.seniorNote}</p>
         <div className="text-center">
-          <p className="text-slate-500 text-sm mb-4">{t.footerNote}</p>
+          <p className="text-orange-600 font-medium text-sm mb-4">{t.footerNote}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a href="tel:5075805815" className="bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-3 rounded-2xl transition flex items-center justify-center gap-2 text-sm shadow">
               {t.callBtn}
@@ -1080,7 +1080,7 @@ function CommonServices({
         )}
 
         {/* Catch-all note */}
-        <p className="text-center text-slate-400 text-sm mt-4">
+        <p className="text-center text-orange-600 font-medium text-sm mt-4">
           Don't see your project listed? Just ask.
         </p>
 
@@ -1101,7 +1101,7 @@ function ServiceArea() {
         <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 text-blue-900 font-semibold text-sm px-6 py-3 rounded-full">
           {t.pill}
         </div>
-        <p className="text-slate-400 text-xs mt-4">{t.footerNote}</p>
+        <p className="text-orange-600 font-medium text-xs mt-4">{t.footerNote}</p>
       </div>
     </section>
   );
