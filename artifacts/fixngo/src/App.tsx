@@ -1,5 +1,32 @@
 import { useState, useRef, useEffect, createContext, useContext } from "react";
 
+// ─── Microsoft Clarity global type (loaded via script tag) ────────────────────
+declare global {
+  interface Window { clarity?: (action: string, value: string) => void; }
+}
+
+// ─── Soft confirmation ding using Web Audio API (no external file needed) ─────
+// Plays a brief ~880 Hz sine wave tone at low volume. Fails silently if the
+// browser blocks audio (e.g. no prior user interaction on very old browsers).
+function playDing() {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, ctx.currentTime);        // A5 — clear, soft tone
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);           // low volume
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22); // quick fade
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.22);
+  } catch {
+    // Audio not supported or blocked — silently skip
+  }
+}
+
 // ─── Site language context ────────────────────────────────────────────────────
 type SiteLang = "en" | "es";
 const SiteLangCtx = createContext<{ lang: SiteLang; setLang: (l: SiteLang) => void }>({
@@ -414,7 +441,7 @@ function Navbar() {
   );
 }
 
-function Hero() {
+function Hero({ selectedServices }: { selectedServices: string[] }) {
   const { lang } = useSiteLang();
   const t = T[lang].hero;
   const [name, setName] = useState("");
@@ -422,6 +449,18 @@ function Hero() {
   const [email, setEmail] = useState("");
   const [area, setArea] = useState("");
   const [desc, setDesc] = useState("");
+
+  // ── Auto-populate the description field from selected services ──────────────
+  // When the user selects/deselects a service card above, we rebuild the bullet
+  // list here. If no services are selected, the field is cleared (user can still
+  // type freely at any time).
+  useEffect(() => {
+    if (selectedServices.length === 0) {
+      setDesc("");
+    } else {
+      setDesc(selectedServices.map((s) => `• ${s}`).join("\n"));
+    }
+  }, [selectedServices]);
   const [photoNames, setPhotoNames] = useState<string[]>([]);
   const [photoError, setPhotoError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -930,21 +969,103 @@ const COMMON_SERVICES = [
   "Minor Drywall Repairs",
 ];
 
-function CommonServices() {
+function CommonServices({
+  selectedServices,
+  onToggle,
+}: {
+  selectedServices: string[];
+  onToggle: (service: string) => void;
+}) {
+  const hasSelection = selectedServices.length > 0;
+
+  // ── Handle a service card tap/click ────────────────────────────────────────
+  function handleTap(service: string) {
+    // Play soft ding on selection only (not deselection) — unobtrusive feedback
+    if (!selectedServices.includes(service)) {
+      playDing();
+      // Fire Microsoft Clarity custom event (no-op if Clarity isn't loaded)
+      window.clarity?.("event", service);
+    }
+    onToggle(service);
+  }
+
   return (
     <section className="py-16 px-4 bg-slate-50 border-t border-slate-200" id="services-list">
       <div className="max-w-2xl mx-auto">
-        <div className="text-center mb-10">
+
+        {/* Section heading */}
+        <div className="text-center mb-3">
           <h2 className="text-3xl md:text-4xl font-black text-blue-900">Common Services</h2>
         </div>
-        <ul className="space-y-3 mb-8">
-          {COMMON_SERVICES.map((service) => (
-            <li key={service} className="flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-5 py-4 shadow-sm">
-              <span className="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0" />
-              <span className="text-blue-900 font-semibold text-base">{service}</span>
-            </li>
-          ))}
+
+        {/* Instruction line — friendly, visible, not dominant */}
+        <p className="text-center text-slate-500 text-sm mb-8">
+          Tap any service to add it to your request form.
+        </p>
+
+        {/* ── Selectable service cards ── */}
+        <ul className="space-y-3 mb-6">
+          {COMMON_SERVICES.map((service) => {
+            const isSelected = selectedServices.includes(service);
+            return (
+              <li key={service}>
+                {/*
+                  Large tap target — full-width button.
+                  Selected state: blue-900 background + green border + white text.
+                  Unselected state: white background + slate border + blue text.
+                  Transition is subtle — no distracting animation for older users.
+                */}
+                <button
+                  type="button"
+                  onClick={() => handleTap(service)}
+                  aria-pressed={isSelected}
+                  className={[
+                    "w-full flex items-center gap-4 rounded-xl px-5 py-4 shadow-sm",
+                    "border-2 transition-colors duration-150 text-left cursor-pointer",
+                    isSelected
+                      ? "bg-blue-900 border-green-500 text-white"
+                      : "bg-white border-slate-200 text-blue-900 hover:border-blue-300 hover:bg-blue-50",
+                  ].join(" ")}
+                >
+                  {/* Checkmark circle — filled green when selected, outlined when not */}
+                  <span
+                    className={[
+                      "w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors duration-150",
+                      isSelected
+                        ? "bg-green-500 border-green-500 text-white"
+                        : "border-slate-300 bg-white",
+                    ].join(" ")}
+                    aria-hidden="true"
+                  >
+                    {isSelected && (
+                      <svg viewBox="0 0 12 10" className="w-3 h-3 fill-none stroke-white stroke-2">
+                        <polyline points="1,5 4.5,9 11,1" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    )}
+                  </span>
+
+                  <span className="font-semibold text-base leading-snug">{service}</span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
+
+        {/* Selected summary badge — appears when at least one service is chosen */}
+        {hasSelection && (
+          <div className="mb-6 flex items-center justify-center gap-2 text-sm text-green-700 font-semibold bg-green-50 border border-green-200 rounded-xl px-4 py-3">
+            <span className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 12 10" className="w-3 h-3 fill-none stroke-white stroke-2">
+                <polyline points="1,5 4.5,9 11,1" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            {selectedServices.length === 1
+              ? "1 service added to your form — scroll up to submit."
+              : `${selectedServices.length} services added to your form — scroll up to submit.`}
+          </div>
+        )}
+
+        {/* Friendly custom-job note */}
         <p className="text-center text-slate-400 text-sm leading-relaxed max-w-md mx-auto">
           Don't see your project listed? Just ask. Many small and medium-sized home repair and improvement projects can be accommodated.
         </p>
@@ -1015,16 +1136,30 @@ function FloatingCallButton() {
 
 export default function App() {
   const [siteLang, setSiteLang] = useState<SiteLang>("en");
+
+  // ── Selected services — lifted here so CommonServices and Hero can share it ─
+  // CommonServices reads and toggles this list; Hero auto-populates its textarea
+  // from it via a useEffect.
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+
+  function toggleService(service: string) {
+    setSelectedServices((prev) =>
+      prev.includes(service)
+        ? prev.filter((s) => s !== service)  // deselect
+        : [...prev, service]                  // select
+    );
+  }
+
   return (
     <SiteLangCtx.Provider value={{ lang: siteLang, setLang: setSiteLang }}>
       <div className="min-h-screen">
         <TopBar />
         <Navbar />
-        <Hero />
+        <Hero selectedServices={selectedServices} />
         <HowItWorks />
         <Services />
         <WhyChoose />
-        <CommonServices />
+        <CommonServices selectedServices={selectedServices} onToggle={toggleService} />
         <ServiceArea />
         <Footer />
         <FloatingCallButton />
